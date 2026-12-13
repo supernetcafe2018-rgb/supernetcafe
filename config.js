@@ -1,7 +1,11 @@
 /* Public Supabase settings. */
 window.SNC_CONFIG={
-  url:"https://www.instagram.com/supernetcafe?hvrq=YnFuaml6NnM5YzRz",
-  key:"https://www.instagram.com/supernetcafe?hvrq=YnFuaml6NnM5YzRz",
+  url:"https://tydmpzbvgijvpesfivwi.supabase.co",
+  key:"sb_publishable__UGX8N2oDpNwSGMDK5pnPg_kpBdIfkp",
+
+  /* Social links shown in the footer of the home page. Paste your full link between the quotes
+     (e.g. "https://www.instagram.com/yourname"). Leave "" to hide that button. */
+  social:{ instagram:"", youtube:"" },
 
   /* SKIP THE EMAIL/PASSWORD SCREEN: type your shop login (the user you made in Supabase) here.
      Warning: anyone who can open your website's files can read this password and then read/change ALL your data.
