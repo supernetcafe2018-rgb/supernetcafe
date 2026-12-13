@@ -1,6 +1,6 @@
 /* Public Supabase settings. */
 window.SNC_CONFIG={
-  url:"https://tydmpzbvgijvpesfivwi.supabase.co",
+  url:"https://www.instagram.com/supernetcafe?hvrq=YnFuaml6NnM5YzRz",
   key:"sb_publishable__UGX8N2oDpNwSGMDK5pnPg_kpBdIfkp",
 
   /* SKIP THE EMAIL/PASSWORD SCREEN: type your shop login (the user you made in Supabase) here.
