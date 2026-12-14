@@ -103,14 +103,18 @@ async function doAuth(kind){const er=$("aerr");er.textContent="";
 function setCust(r){CU={name:r.name,mobile:r.mobile,address:r.address||""};CT=r.token;ls.set("snc_ctok",CT);ST=null;STK=null;ls.del("snc_stok");LASTDET.name=LASTDET.mobile=LASTDET.address=""}
 async function logout(){try{if(CT)await rpc("customer_logout",{p_token:CT})}catch(_){}try{if(STK)await rpc("customer_logout",{p_token:STK})}catch(_){}
  CU=ST=CT=STK=null;ls.del("snc_ctok");ls.del("snc_stok");VIEW="shop";render()}
-const IDLE=10*60*1000,LK="snc_last_o",lastAct=()=>{try{return+ls.get(LK)||0}catch(_){return 0}};
-let _lw=0,NOTE="";function touch(){const n=Date.now();if(n-_lw>3000){_lw=n;ls.set(LK,String(n))}}
-["mousemove","mousedown","keydown","touchstart","scroll","click"].forEach(ev=>addEventListener(ev,touch,{passive:true,capture:true}));
-function showNote(){const n=$("note");if(n)n.innerHTML=NOTE?'<div class="c" style="background:#fff7ed;border-color:#fdba74;display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:10px"><span>'+esc(NOTE)+'</span><button class="ghost sm" onclick="NOTE=\'\';showNote()">OK</button></div>':""}
-async function idleLogout(){if(!CU&&!ST)return;closeM();await logout();NOTE="You were logged out after 10 minutes of inactivity. Please login again.";showNote()}
-setInterval(()=>{if(Date.now()-lastAct()>IDLE)idleLogout()},15000);
+const IDLE=(+((window.SNC_CONFIG||{}).idleMinutes)||10)*60*1000,LK="snc_last_o";let MEMACT=0;
+const lastAct=()=>Math.max(+ls.get(LK)||0,MEMACT);
+let _lw=0,NOTE="";function touch(){const n=Date.now();MEMACT=n;if(n-_lw>2000){_lw=n;ls.set(LK,String(n))}}
+["mousemove","mousedown","keydown","touchstart","touchmove","scroll","wheel","click","input"].forEach(ev=>addEventListener(ev,touch,{passive:true,capture:true}));
+function showNote(){const n=$("note");if(n)n.innerHTML=NOTE?'<div class="c" style="background:#fff7ed;border-color:#fdba74;color:#7c2d12;display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:10px"><span>'+esc(NOTE)+'</span><button class="ghost sm" style="color:#7c2d12" onclick="NOTE=\'\';showNote()">OK</button></div>':""}
+let _idling=false;async function idleLogout(){if(_idling||(!CU&&!ST))return;_idling=true;try{closeM();await logout();NOTE="You were logged out after "+Math.round(IDLE/60000)+" minutes of inactivity. Please login again.";showNote()}finally{_idling=false}}
+function idleCheck(){const left=IDLE-(Date.now()-lastAct());if((CU||ST)&&left<=0)idleLogout();
+ let b=$("idlebadge");if(!b){b=document.createElement("div");b.id="idlebadge";b.style.cssText="position:fixed;left:8px;bottom:8px;z-index:50;background:#0b2a5b;color:#fff;font:12px system-ui;padding:4px 9px;border-radius:99px;opacity:.85;pointer-events:none";document.body.appendChild(b)}
+ const on=!!(CU||ST)&&left>0;b.style.display=on?"block":"none";if(on){const t=Math.ceil(left/1000);b.textContent="Auto logout in "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}}
+setInterval(idleCheck,1000);document.addEventListener("visibilitychange",idleCheck);addEventListener("pageshow",idleCheck);addEventListener("focus",idleCheck);
 async function restore(){
- if(Date.now()-lastAct()>IDLE&&(CT||STK)){try{if(CT)await rpc("customer_logout",{p_token:CT})}catch(_){}try{if(STK)await rpc("customer_logout",{p_token:STK})}catch(_){}CT=STK=null;ls.del("snc_ctok");ls.del("snc_stok");NOTE="You were logged out after 10 minutes of inactivity. Please login again."}
+ if(Date.now()-lastAct()>IDLE&&(CT||STK)){try{if(CT)await rpc("customer_logout",{p_token:CT})}catch(_){}try{if(STK)await rpc("customer_logout",{p_token:STK})}catch(_){}CT=STK=null;ls.del("snc_ctok");ls.del("snc_stok");NOTE="You were logged out after "+Math.round(IDLE/60000)+" minutes of inactivity. Please login again."}
  touch();try{if(CT){const r=await rpc("customer_me",{p_token:CT});if(r)CU=r;else{CT=null;ls.del("snc_ctok")}}}catch(_){}
  try{if(!CU&&STK){const r=await rpc("staff_requests",{p_token:STK});ST={token:STK,name:"Staff",role:""};ST.ok=!!r;const nm=ls.get("snc_sname");if(nm){const o=JSON.parse(nm);ST.name=o.name;ST.role=o.role}}}catch(_){STK=null;ls.del("snc_stok")}}
 

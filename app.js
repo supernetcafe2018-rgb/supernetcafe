@@ -369,12 +369,16 @@ function reqWa(id){const r=REQ.find(x=>x.id==id);if(r)waShare(r.mobile,"Hello "+
 V.req=()=>{const url=location.href.split("#")[0].split("?")[0].replace(/[^/]*$/,"")+"index.html",col={New:"w",Converted:"p",Rejected:"u"};
  return `<h2>Online Order Requests</h2><div class="c" style="margin-bottom:12px"><b>Customer order form link</b><div class="row" style="margin-top:6px"><input readonly value="${e(url)}" style="flex:1;min-width:220px" onclick="this.select()"><button onclick="navigator.clipboard&&navigator.clipboard.writeText('${e(url)}');toast('Link copied')">Copy link</button></div><small style="color:var(--mu)">Send this link to customers on WhatsApp. Their request appears here; open it and press Create order.</small></div>
  ${tbl(["Ref","Date","Customer","Items","Total","Details","Deadline","Status","Action"],REQ.map(r=>`<tr><td>REQ-${r.id}</td><td>${e(String(r.created_at).slice(0,16).replace("T"," "))}</td><td>${e(r.name)}<br><small>${e(r.mobile)}</small>${r.address?"<br><small>"+e(r.address)+"</small>":""}</td><td style="white-space:normal;min-width:140px">${e(r.product)}</td><td>${r.total>0?inr(r.total)+(r.pay_now>0?"<br><small>Paying now "+inr(r.pay_now)+(r.utr?"<br>UTR "+e(r.utr):"")+"</small>":""):""}</td><td style="white-space:normal;min-width:160px">${e(r.details||"")}</td><td>${e(r.deadline||"")}</td><td><span class="b ${col[r.status]||""}">${e(r.status)}${r.order_no?" · "+e(r.order_no):""}</span></td><td>${r.status=="New"?`<button onclick="reqToOrder(${r.id})">Create order</button><button class="o" onclick="reqWa(${r.id})">WhatsApp</button><button class="d" onclick="setReq(${r.id},'Rejected')">Reject</button>`:`<button class="o" onclick="reqWa(${r.id})">WhatsApp</button>`}</td></tr>`))}`};
-/* Auto logout after 10 minutes without activity (shop login + staff PIN login) */
-const IDLE_MS=10*60*1000,LK="snc_last";
-const lastAct=()=>{try{return+localStorage.getItem(LK)||0}catch(_){return 0}};
-let _lw=0;function touch(){const n=Date.now();if(n-_lw>3000){_lw=n;try{localStorage.setItem(LK,String(n))}catch(_){}}}
-["mousemove","mousedown","keydown","touchstart","scroll","click"].forEach(ev=>addEventListener(ev,touch,{passive:true,capture:true}));
+/* Auto logout after 10 minutes without activity (shop login + staff PIN login). Change minutes in config.js: idleMinutes */
+const IDLE_MS=(+((window.SNC_CONFIG||{}).idleMinutes)||10)*60*1000,LK="snc_last";
+let MEMACT=0;
+const lastAct=()=>{let s=0;try{s=+localStorage.getItem(LK)||0}catch(_){}return Math.max(s,MEMACT)};
+let _lw=0;function touch(){const n=Date.now();MEMACT=n;if(n-_lw>2000){_lw=n;try{localStorage.setItem(LK,String(n))}catch(_){}}}
+["mousemove","mousedown","keydown","touchstart","touchmove","scroll","wheel","click","input"].forEach(ev=>addEventListener(ev,touch,{passive:true,capture:true}));
 function idleOut(){if(!U&&!SES)return;U=null;if(!hasAuto()){SES=null;S=null;LOADED=true;try{localStorage.removeItem("snc_ses")}catch(_){}}
- try{$("md").style.display="none";$("md").innerHTML=""}catch(_){}render();toast("Logged out after 10 minutes of inactivity. Please login again.")}
-setInterval(()=>{if(Date.now()-lastAct()>IDLE_MS)idleOut()},15000);
+ try{$("md").style.display="none";$("md").innerHTML=""}catch(_){}render();toast("Logged out after "+Math.round(IDLE_MS/60000)+" minutes of inactivity. Please login again.")}
+function idleCheck(){const left=IDLE_MS-(Date.now()-lastAct());if((U||SES)&&left<=0)idleOut();
+ let b=$("idlebadge");if(!b){b=document.createElement("div");b.id="idlebadge";b.style.cssText="position:fixed;left:8px;bottom:8px;z-index:50;background:#0b2a5b;color:#fff;font:12px system-ui;padding:4px 9px;border-radius:99px;opacity:.85;pointer-events:none";document.body.appendChild(b)}
+ const on=!!(U||SES)&&left>0;b.style.display=on?"block":"none";if(on){const s=Math.ceil(left/1000);b.textContent="Auto logout in "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}}
+setInterval(idleCheck,1000);document.addEventListener("visibilitychange",idleCheck);addEventListener("pageshow",idleCheck);addEventListener("focus",idleCheck);
 init();

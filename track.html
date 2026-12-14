@@ -15,7 +15,7 @@ button{width:100%;background:var(--or);color:#fff;border:0;border-radius:8px;pad
 <button id="btn" onclick="look()">Track</button><div class="err" id="err"></div></div>
 <div id="out"></div>
 <div style="text-align:center;margin-top:14px"><a href="index.html">← Back to shop</a></div></div>
-<script src="config.js"></script><script>
+<script src="config.js?v=8"></script><script>
 const ST=["Order Received","Design Pending","Design Approval Pending","Design Approved","Printing Pending","Printing in Process","Order Completed","Ready for Delivery","Delivered"];
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const qs=new URLSearchParams(location.search),tk=(qs.get("t")||"").trim();

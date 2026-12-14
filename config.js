@@ -5,6 +5,9 @@ window.SNC_CONFIG={
 
   /* Social links shown in the footer of the home page. Paste your full link between the quotes
      (e.g. "https://www.instagram.com/yourname"). Leave "" to hide that button. */
+  /* Auto logout after this many minutes without any activity (all logins). */
+  idleMinutes: 10,
+
   social:{ instagram:"", youtube:"" },
 
   /* SKIP THE EMAIL/PASSWORD SCREEN: type your shop login (the user you made in Supabase) here.
