@@ -9,9 +9,4 @@ window.SNC_CONFIG={
   idleMinutes: 10,
 
   social:{ instagram:"", youtube:"" },
-
-  /* SKIP THE EMAIL/PASSWORD SCREEN: type your shop login (the user you made in Supabase) here.
-     Warning: anyone who can open your website's files can read this password and then read/change ALL your data.
-     Leave both empty ("") to keep the login screen. */
-  auto:{ email:"", password:"" }
 };

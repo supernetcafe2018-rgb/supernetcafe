@@ -29,7 +29,7 @@ button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd);f
 .md .x{position:absolute;right:10px;top:10px;background:#dc2626;color:#fff;font-size:20px;line-height:1;width:36px;height:36px;padding:0;border-radius:50%;box-shadow:0 2px 8px rgba(220,38,38,.45);border:2px solid #fff;z-index:2}.md .x:hover,.md .x:focus-visible{background:#b91c1c;outline:3px solid rgba(220,38,38,.35)}.md{padding-top:54px}
 .tabs{display:flex;gap:6px;margin:6px 0 12px;flex-wrap:wrap}.tabs button{flex:1;padding:8px;font-size:13px}.tabs button:not(.on){background:transparent;color:var(--tx);border:1px solid var(--bd)}
 .desc{white-space:pre-wrap;word-break:break-word;margin:8px 0}.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;background:#e8ecf3;color:#334}
-.tag.New{background:#fff1e0;color:#b45309}.tag.Converted{background:#dcfce7;color:#166534}.tag.Rejected{background:#fee2e2;color:#991b1b}
+.tag.Accepted{background:#dbeafe;color:#1e40af}.tag.New{background:#fff1e0;color:#b45309}.tag.Converted{background:#dcfce7;color:#166534}.tag.Rejected{background:#fee2e2;color:#991b1b}
 .ft{margin-top:24px;padding:18px;border-top:3px solid var(--or);background:var(--card);border-radius:14px}.ft h3{margin:0 0 10px;color:var(--navy)}@media(prefers-color-scheme:dark){.ft h3{color:#fff}}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.ft a{color:var(--navy);font-weight:600}@media(prefers-color-scheme:dark){.ft a{color:#9cc2ff}}
 .sb{display:inline-block;margin:4px 6px 0 0;padding:8px 14px;border-radius:8px;color:#fff!important;text-decoration:none;font-weight:700}.sb.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.sb.yt{background:#ff0000}
@@ -103,7 +103,7 @@ async function doAuth(kind){const er=$("aerr");er.textContent="";
 function setCust(r){CU={name:r.name,mobile:r.mobile,address:r.address||""};CT=r.token;ls.set("snc_ctok",CT);ST=null;STK=null;ls.del("snc_stok");LASTDET.name=LASTDET.mobile=LASTDET.address=""}
 async function logout(){try{if(CT)await rpc("customer_logout",{p_token:CT})}catch(_){}try{if(STK)await rpc("customer_logout",{p_token:STK})}catch(_){}
  CU=ST=CT=STK=null;ls.del("snc_ctok");ls.del("snc_stok");VIEW="shop";render()}
-const IDLE=(+((window.SNC_CONFIG||{}).idleMinutes)||10)*60*1000,LK="snc_last_o";let MEMACT=0;
+const IDLE=(+((window.SNC_CONFIG||{}).idleMinutes)||10)*60*1000,LK="snc_last";let MEMACT=0;
 const lastAct=()=>Math.max(+ls.get(LK)||0,MEMACT);
 let _lw=0,NOTE="";function touch(){const n=Date.now();MEMACT=n;if(n-_lw>2000){_lw=n;ls.set(LK,String(n))}}
 ["mousemove","mousedown","keydown","touchstart","touchmove","scroll","wheel","click","input"].forEach(ev=>addEventListener(ev,touch,{passive:true,capture:true}));
@@ -145,7 +145,8 @@ function vDetails(){const d={name:CU?CU.name:"",mobile:CU?CU.mobile:"",address:C
  '<label>Mobile number * (10 digits)<input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel" value="'+esc(d.mobile)+'" oninput="pay()"></label>'+
  '<label>Address<input id="address" maxlength="200" autocomplete="street-address" value="'+esc(d.address)+'"></label>'+
  '<label>Anything else you need? (item not in the list)<input id="other" maxlength="200" value="'+esc(d.other)+'"></label>'+
- '<label>Size, colour, design and other details<textarea id="details" rows="3" maxlength="1000">'+esc(d.details)+'</textarea></label>'+
+ '<label>Attach files (optional) – design, photo, PDF, CorelDRAW etc. Up to 3 files, 4 MB each<input id="fpick" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.rar,.cdr,.ai,.psd,.eps,.svg" onchange="pickFiles(this)"></label><div id="flist" style="margin:-4px 0 10px"></div>'+
+ '<label>Description<textarea id="details" rows="3" maxlength="1000" placeholder="Size, colour, design and other details">'+esc(d.details)+'</textarea></label>'+
  '<label>Needed by (date)<input id="deadline" type="date" value="'+esc(d.deadline)+'"></label></div>'+
  '<div class="hp"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>'+
  '<div class="c"><button id="btn" class="full" onclick="send()">Send order request</button><button class="full ghost" style="margin-top:8px" onclick="saveDet();go(\'shop\')">← Back to cart</button><div class="err" id="err"></div></div></div>'+
@@ -155,7 +156,20 @@ function vDetails(){const d={name:CU?CU.name:"",mobile:CU?CU.mobile:"",address:C
  '<div style="text-align:center"><div id="qr"></div></div><a class="btn" id="upilink" href="#">Open in UPI app</a>'+
  '<label style="margin-top:12px">UPI transaction ID (after you pay, optional)<input id="utr" maxlength="40" value="'+esc(d.utr)+'"></label>'+
  '<div class="mu" style="font-size:12px">We confirm your payment in our bank app before starting the order.</div></div></div></div>';
- payEdited=!!d.payamt;drawSummary()}
+ payEdited=!!d.payamt;drawSummary();drawFiles()}
+let FILES=[];const FEXT=["jpg","jpeg","png","webp","gif","pdf","doc","docx","xls","xlsx","ppt","pptx","txt","csv","zip","rar","cdr","ai","psd","eps","svg"],FMAX=4*1024*1024;
+const fsz=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+function readB64(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=()=>no(r.error);r.readAsDataURL(f)})}
+async function pickFiles(inp){const er=$("err");if(er)er.textContent="";const msgs=[];
+ for(const f of Array.from(inp.files)){const ext=(f.name.split(".").pop()||"").toLowerCase();
+  if(FILES.length>=3){msgs.push("Only 3 files can be attached.");break}
+  if(!FEXT.includes(ext)){msgs.push(f.name+": this file type is not allowed.");continue}
+  if(f.size>FMAX){msgs.push(f.name+" is bigger than 4 MB. Please send it on WhatsApp (8005007742).");continue}
+  if(f.size<1){msgs.push(f.name+" is empty.");continue}
+  try{FILES.push({name:f.name,type:f.type,size:f.size,b64:await readB64(f)})}catch(_){msgs.push("Could not read "+f.name)}}
+ inp.value="";drawFiles();if(msgs.length&&$("err"))$("err").textContent=msgs.join(" ")}
+function rmFile(i){FILES.splice(i,1);drawFiles()}
+function drawFiles(){const l=$("flist");if(!l)return;l.innerHTML=FILES.map((f,i)=>'<div class="l" style="display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;padding:3px 0"><span style="word-break:break-all">\u{1F4CE} '+esc(f.name)+' <span class="mu">('+fsz(f.size)+')</span></span><button class="rm" onclick="rmFile('+i+')">Remove</button></div>').join("")}
 function saveDet(){if(!$("name"))return;LASTDET={name:v("name"),mobile:v("mobile"),address:v("address"),other:v("other"),details:v("details"),deadline:v("deadline"),payamt:v("payamt"),utr:v("utr")}}
 function drawSummary(){const L=lines(),t=total(),s=$("sum");if(!s)return;
  s.innerHTML=(L.length?L.map(x=>'<div class="l"><span>'+esc(x.name)+' × '+Q[x.id]+'</span><span>'+inr(x.rate*Q[x.id])+'</span></div>').join("")+'<div class="l" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:6px"><b>Total</b><b>'+inr(t)+'</b></div>':'<div class="mu">No products in cart. Type what you need in “Anything else you need?”.</div>')+
@@ -169,20 +183,26 @@ function pay(){if(!$("payamt"))return;const t=total();let a=+$("payamt").value||
 async function send(){const er=$("err");er.textContent="";const items=lines().map(x=>({id:x.id,qty:Q[x.id]}));
  if(v("name").length<2)return er.textContent="Please enter your name.";
  if(!/^\d{10}$/.test(v("mobile")))return er.textContent="Enter a 10 digit mobile number.";
- if(!items.length&&v("other").length<2)return er.textContent="Your cart is empty. Add a product or type what you need.";
+ if(!items.length&&v("other").length<2&&!FILES.length)return er.textContent="Your cart is empty. Add a product or type what you need.";
  if(v("website")){$("box").innerHTML='<div class="c"><b>Thank you!</b><p>Your request was received.</p></div>';return}
- saveDet();const t=total(),pn=Math.min(+v("payamt")||0,t),paying=$("paybox").style.display=="block";$("btn").disabled=true;
- try{const id=await rpc("submit_order_request3",{p_name:v("name"),p_mobile:v("mobile"),p_address:v("address"),p_details:v("details"),p_deadline:v("deadline"),p_items:items,p_other:v("other"),p_pay:paying?pn:0,p_utr:v("utr"),p_token:CT||null});
-  Q={};saveCart();LASTDET={};VIEW="done";drawTop();
-  $("box").innerHTML='<div class="c" style="max-width:560px;margin:14px auto"><b style="color:var(--ok);font-size:18px">✅ Request received</b><p>Your reference number is <b>REQ-'+String(id).replace(/[^0-9]/g,"")+'</b>.</p>'+(t>0?'<p>Order value: <b>'+inr(t)+'</b></p>':'')+'<p>We will contact you on <b>'+esc(d_m())+'</b> shortly to confirm.</p>'+(CU?'<button class="ghost" onclick="myReq()">View my requests</button> ':'')+'<button onclick="go(\'shop\')">Place another order</button><p class="mu">Super Net Cafe &amp; Printing Press · Sultanpur Road Para Chauraha Sultanpur UP · 800-500-7742</p></div>'
- }catch(x){$("btn").disabled=false;er.textContent=/too many/i.test(x.message)?"Too many requests right now. Please call 800-500-7742.":/invalid product/i.test(x.message)?"The product list was just updated. Please reload the page and try again.":"Could not send right now. Please try again or call 800-500-7742."}}
+ saveDet();const t=total(),pn=Math.min(+v("payamt")||0,t),paying=$("paybox").style.display=="block",mob=v("mobile");$("btn").disabled=true;
+ try{const res=await rpc("submit_order_request4",{p_name:v("name"),p_mobile:v("mobile"),p_address:v("address"),p_details:v("details"),p_deadline:v("deadline"),p_items:items,p_other:v("other"),p_pay:paying?pn:0,p_utr:v("utr"),p_token:CT||null});
+  const id=res.id,bad=[];let ok=0;
+  for(let i=0;i<FILES.length;i++){$("btn").textContent="Uploading file "+(i+1)+" of "+FILES.length+"…";const f=FILES[i];
+   try{await rpc("upload_request_file",{p_id:id,p_key:res.key,p_name:f.name,p_mime:f.type,p_data:f.b64});ok++}catch(_){bad.push(f.name)}}
+  const nf=FILES.length;FILES=[];Q={};saveCart();LASTDET={};VIEW="done";drawTop();
+  $("box").innerHTML='<div class="c" style="max-width:560px;margin:14px auto"><b style="color:var(--ok);font-size:18px">\u2705 Request received</b><p>Your reference number is <b>REQ-'+String(id).replace(/[^0-9]/g,"")+'</b>.</p>'+(t>0?'<p>Order value: <b>'+inr(t)+'</b></p>':'')+(nf?'<p>\u{1F4CE} '+ok+' of '+nf+' file(s) attached.'+(bad.length?' <span style="color:#b91c1c">Could not upload: '+esc(bad.join(", "))+'. Please send them on WhatsApp 8005007742.</span>':'')+'</p>':'')+'<p>We will contact you on <b>'+esc(mob)+'</b> shortly to confirm.</p>'+(CU?'<button class="ghost" onclick="myReq()">View my requests</button> ':'')+'<button onclick="go(\'shop\')">Place another order</button><p class="mu">Super Net Cafe &amp; Printing Press · Sultanpur Road Para Chauraha Sultanpur UP · 800-500-7742</p></div>'
+ }catch(x){$("btn").disabled=false;$("btn").textContent="Send order request";er.textContent=/too many/i.test(x.message)?"Too many requests right now. Please call 800-500-7742.":/invalid product/i.test(x.message)?"The product list was just updated. Please reload the page and try again.":"Could not send right now. Please try again or call 800-500-7742."}}
 const d_m=()=>String(($("mobile")&&$("mobile").value)||"").replace(/[^0-9]/g,"");
 
 /* ---------- customer: my requests ---------- */
 async function myReq(){if(!CU)return auth("login");VIEW="mine";drawTop();$("box").innerHTML='<div class="c">Loading…</div>';
  try{const L=await rpc("customer_requests",{p_token:CT});if(VIEW!="mine")return;
-  $("box").innerHTML='<div class="c" style="max-width:700px;margin:14px auto"><b>My order requests</b>'+(L.length?L.map(r=>'<div class="rq"><div><b>REQ-'+r.id+'</b> <span class="tag '+esc(r.status)+'">'+esc(r.status=="Converted"?"Order booked":r.status=="New"?"Received":r.status)+'</span>'+(r.order_no?' <span class="mu">'+esc(r.order_no)+'</span>':'')+'</div><div>'+esc(r.product)+'</div><div class="mu">'+new Date(r.created_at).toLocaleString("en-IN")+' · '+inr(r.total)+'</div></div>').join(""):'<p class="mu">No requests yet.</p>')+'<button style="margin-top:10px" onclick="go(\'shop\')">Back to shop</button></div>'}
+  $("box").innerHTML='<div class="c" style="max-width:700px;margin:14px auto"><b>My order requests</b>'+(L.length?L.map(r=>'<div class="rq"><div><b>REQ-'+r.id+'</b> <span class="tag '+esc(r.status)+'">'+esc(r.status=="Converted"?"Order booked":r.status=="New"?"Received":r.status)+'</span>'+(r.order_no?' <span class="mu">'+esc(r.order_no)+'</span>':'')+'</div>'+payLine(r)+'<div>'+esc(r.product)+'</div><div class="mu">'+new Date(r.created_at).toLocaleString("en-IN")+' · '+inr(r.total)+'</div></div>').join(""):'<p class="mu">No requests yet.</p>')+'<button style="margin-top:10px" onclick="go(\'shop\')">Back to shop</button></div>'}
  catch(x){$("box").innerHTML='<div class="c">Could not load your requests. <a href="#" onclick="myReq();return false">Retry</a></div>'}}
+function payLine(r){const ps=r.pay_status||"Pending";if(!(+r.pay_now>0)&&ps=="Pending")return"";
+ const m={Confirmed:['\u2705 Payment confirmed','var(--ok)'],"Not received":['\u274C Payment not received – please contact the shop','#b91c1c'],Pending:['\u23F3 Payment awaiting confirmation','var(--mu)']}[ps]||['',''];
+ return '<div style="color:'+m[1]+';font-size:13px;font-weight:600">'+m[0]+'</div>'}
 function vMine(){myReq()}
 
 /* ---------- staff panel ---------- */
@@ -190,13 +210,23 @@ let SQ=[];
 function staffPanel(){VIEW="staff";drawTop();vStaff()}
 async function vStaff(){if(!ST)return auth("staff");$("box").innerHTML='<div class="c">Loading…</div>';
  try{SQ=await rpc("staff_requests",{p_token:STK});drawStaff()}catch(x){ST=null;STK=null;ls.del("snc_stok");VIEW="shop";render();auth("staff");setTimeout(()=>{const e=$("aerr");e&&(e.textContent="Session expired. Please login again.")},60)}}
-function drawStaff(){$("box").innerHTML='<div class="c" style="max-width:820px;margin:14px auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>Online order requests ('+SQ.filter(r=>r.status=="New").length+' new)</b><button class="ghost sm" onclick="vStaff()">Refresh</button></div>'+
- (SQ.length?SQ.map(r=>'<div class="rq"><div><b>REQ-'+r.id+'</b> <span class="tag '+esc(r.status)+'">'+esc(r.status)+'</span> <span class="mu">'+new Date(r.created_at).toLocaleString("en-IN")+'</span></div>'+
+function drawStaff(){const open=r=>r.status!="Converted"&&r.status!="Rejected",ps=r=>r.pay_status||"Pending";
+ $("box").innerHTML='<div class="c" style="max-width:860px;margin:14px auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>Online order requests ('+SQ.filter(r=>r.status=="New").length+' new)</b><button class="ghost sm" onclick="vStaff()">Refresh</button></div>'+
+ (SQ.length?SQ.map(r=>'<div class="rq"><div><b>REQ-'+r.id+'</b> <span class="tag '+esc(r.status)+'">'+esc(r.status)+'</span>'+(r.status=="Accepted"&&r.accepted_by?' <span class="mu">by '+esc(r.accepted_by)+'</span>':'')+' <span class="mu">'+new Date(r.created_at).toLocaleString("en-IN")+'</span></div>'+
   '<div><b>'+esc(r.name)+'</b> · <a href="tel:'+esc(r.mobile)+'">'+esc(r.mobile)+'</a>'+(r.address?' · '+esc(r.address):'')+'</div><div>'+esc(r.product)+'</div>'+
-  (r.details?'<div class="mu desc">'+esc(r.details)+'</div>':'')+'<div class="mu">Total '+inr(r.total)+(+r.pay_now?' · Paying now '+inr(r.pay_now)+(r.utr?' (UTR '+esc(r.utr)+')':''):'')+(r.deadline?' · Needed by '+esc(r.deadline):'')+(r.order_no?' · '+esc(r.order_no):'')+'</div>'+
-  '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><a class="sm" style="padding:7px 10px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-size:13px;font-weight:700" target="_blank" rel="noopener" href="https://wa.me/91'+esc(r.mobile)+'">WhatsApp</a>'+
-  (r.status=="New"?'<button class="ghost sm" onclick="setReq('+r.id+',\'Rejected\')">Reject</button>':r.status=="Rejected"?'<button class="ghost sm" onclick="setReq('+r.id+',\'New\')">Reopen</button>':'')+'</div></div>').join(""):'<p class="mu">No requests yet.</p>')+
- '<p class="mu" style="margin-top:12px">To turn a request into an order, open the <a href="manage.html">management app</a> → Online Requests.</p></div>'}
+  (r.details?'<div class="mu desc"><b>Description:</b> '+esc(r.details)+'</div>':'')+
+  ((r.files||[]).length?'<div style="margin-top:4px">'+r.files.map(f=>f.gone?'<span class="mu" style="font-size:13px">\u2714 '+esc(f.name)+' – downloaded'+(f.by?' by '+esc(f.by):'')+', removed from server</span>':'<a class="fdl" href="#" onclick="dlFile('+f.id+');return false">\u2B07 '+esc(f.name)+' <span class="mu">('+fsz(f.size)+')</span></a>').join(" ")+'</div>':'')+
+  '<div class="mu">Total '+inr(r.total)+(+r.pay_now?' · Paying now '+inr(r.pay_now)+(r.utr?' (UTR '+esc(r.utr)+')':''):'')+(r.deadline?' · Needed by '+esc(r.deadline):'')+(r.order_no?' · '+esc(r.order_no):'')+'</div>'+
+  '<div style="margin-top:4px;font-weight:600;color:'+(ps(r)=="Confirmed"?'var(--ok)':ps(r)=="Not received"?'#b91c1c':'var(--mu)')+'">Payment: '+esc(ps(r))+'</div>'+
+  '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">'+
+  (r.status=="New"?'<button class="sm" onclick="setReq('+r.id+',\'Accepted\')">\u2714 Accept order</button>':'')+
+  (open(r)?'<button class="sm navy" onclick="setPay('+r.id+',\'Confirmed\')"'+(ps(r)=="Confirmed"?' disabled':'')+'>Payment confirmed</button><button class="ghost sm" onclick="setPay('+r.id+',\'Not received\')"'+(ps(r)=="Not received"?' disabled':'')+'>Payment not received</button>':'')+
+  '<a style="padding:7px 10px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-size:13px;font-weight:700" target="_blank" rel="noopener" href="https://wa.me/91'+esc(r.mobile)+'">WhatsApp</a>'+
+  (open(r)?'<button class="ghost sm" onclick="setReq('+r.id+',\'Rejected\')">Reject</button>':r.status=="Rejected"?'<button class="ghost sm" onclick="setReq('+r.id+',\'New\')">Reopen</button>':'')+'</div></div>').join(""):'<p class="mu">No requests yet.</p>')+
+ '<p class="mu" style="margin-top:12px">To turn a request into an order, open the <a href="manage.html">management app</a> → Online Requests → Create order.</p></div>'}
+async function setPay(id,p){try{await rpc("staff_set_payment",{p_token:STK,p_id:id,p_pay_status:p});vStaff()}catch(x){alert("Could not update.")}}
+async function dlFile(fid){if(!confirm("After you download this file it is removed from the server (to save space). Download now?"))return;
+ try{const f=await rpc("staff_get_file",{p_token:STK,p_file_id:fid});if(!f){alert("File already downloaded and removed.");return vStaff()}const bin=atob(f.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:f.mime||"application/octet-stream"})),l=document.createElement("a");l.href=url;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);await rpc("staff_file_done",{p_token:STK,p_file_id:fid});vStaff()}catch(x){alert("Download failed.")}}
 async function setReq(id,st){try{await rpc("staff_set_request",{p_token:STK,p_id:id,p_status:st});vStaff()}catch(x){alert("Could not update.")}}
 
 (async function(){render();await Promise.all([load(true),restore()]);

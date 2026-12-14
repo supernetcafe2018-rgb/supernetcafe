@@ -20,51 +20,47 @@ const pst=o=>bal(o)<=0?["Paid","p"]:paid(o)>0?["Partial","w"]:["Unpaid","u"];
 const cost=o=>r2(o.mats.reduce((a,m)=>a+m.cost,0));
 const admin=()=>U&&U.role=="admin";
 function toast(t){const x=$("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2600)}
-let SES=null,LASTV="",LOADED=false,SYNC={};
-const AUTO=(window.SNC_CONFIG||{}).auto||{},hasAuto=()=>!!(AUTO.email&&AUTO.password);
-async function autoLogin(){try{const r=await fetch(SBU+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({email:AUTO.email,password:AUTO.password})});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||r.status);setSes(j);return true}catch(x){toast("Auto sign-in failed: "+x.message);return false}}
-const sbh=()=>({"apikey":SBK,"Content-Type":"application/json",...(SES?{"Authorization":"Bearer "+SES.access_token}:{})});
-function setSes(j){SES={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()/1000+(j.expires_in||3600)-60};localStorage.setItem("snc_ses",JSON.stringify(SES))}
-async function refreshSes(){if(!SES)return false;try{const r=await fetch(SBU+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:SES.refresh_token})});if(!r.ok)throw 0;setSes(await r.json());return true}catch(_){SES=null;localStorage.removeItem("snc_ses");return hasAuto()?await autoLogin():false}}
-async function api(path,opt={}){if(SES&&Date.now()/1000>SES.expires_at)await refreshSes();const r=await fetch(SBU+path,{...opt,headers:{...sbh(),...(opt.headers||{})}});const t=await r.text();if(!r.ok)throw new Error(r.status+" "+t.slice(0,160));return t?JSON.parse(t):null}
-async function shopLogin(){try{const r=await fetch(SBU+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({email:v("sl_e"),password:$("sl_p").value})});const j=await r.json();if(!r.ok)return toast(j.error_description||j.msg||"Login failed");setSes(j);LOADED=false;render();await loadState()}catch(x){toast("Login failed: "+x.message)}}
-async function loadState(){try{const rows=await api("/rest/v1/app_state?id=eq.main&select=data,updated_at");if(rows&&rows.length){S=rows[0].data;LASTV=rows[0].updated_at}else S=null;LOADED=true;render();if(S&&S.orders.some(o=>!o.tk))save();else if(S)syncStaff()}catch(x){LOADED=true;toast("Could not load data: "+x.message);render()}}
+let TOK=null,LASTV="",LOADED=false,SYNC={},LUID="";
+try{TOK=localStorage.getItem("snc_stok")||null}catch(_){}
+async function rpc(fn,args){const r=await fetch(SBU+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(args||{})});const t=await r.text();if(!r.ok)throw new Error(t||String(r.status));return t?JSON.parse(t):null}
+async function sr(fn,args){try{return await rpc(fn,Object.assign({p_token:TOK},args||{}))}catch(x){if(/not signed in/.test(x.message)){sessionEnded()}throw x}}
+function clearTok(){TOK=null;try{localStorage.removeItem("snc_stok")}catch(_){}}
+function sessionEnded(){if(!TOK)return;clearTok();U=null;S=null;LOADED=true;render();toast("Session ended. Please login again.")}
+async function logoutAll(){const t=TOK;clearTok();U=null;S=null;LOADED=true;try{if(t)await rpc("customer_logout",{p_token:t})}catch(_){}render()}
+async function staffNames(){try{const L=await rpc("staff_names",{}),s=$("sl_n");if(s)s.innerHTML='<option value="">Select your name</option>'+L.map(n=>"<option>"+e(n)+"</option>").join("")}catch(_){const s=$("sl_n");if(s)s.innerHTML='<option value="">Could not load names - run setup.sql</option>'}}
+async function staffLogin(){const er=$("sl_err");if(er)er.textContent="";if(!v("sl_n")||!$("sl_p").value){if(er)er.textContent="Select your name and enter your PIN.";return}
+ try{const r=await rpc("staff_login",{p_name:v("sl_n"),p_pin:$("sl_p").value});if(!r){if(er)er.textContent="Wrong name or PIN.";return}
+  TOK=r.token;LUID=r.id;try{localStorage.setItem("snc_stok",TOK)}catch(_){}touch();LOADED=false;render();await loadState()}
+ catch(x){if(er)er.textContent=/too many/.test(x.message)?"Too many wrong attempts. Please wait 15 minutes.":"Login failed. Please try again."}}
+function setU(){if(S&&TOK){U=S.staff.find(s=>s.id==LUID)||null}}
+async function loadState(){try{if(!LUID){const me=await sr("staff_me");LUID=me.id}const r=await sr("app_get");if(r){S=r.data;LASTV=r.updated_at}else S=null;setU();LOADED=true;render();if(S&&S.orders.some(o=>!o.tk))save()}catch(x){LOADED=true;if(TOK)toast("Could not load data: "+x.message);render()}}
 const l4=o=>String(o.mobile||"").replace(/\D/g,"").slice(-4),sKey=o=>o.status+"|"+((o.delivery&&o.delivery.date)||"")+"|"+o.tk+"|"+l4(o)+"|"+o.total+"|"+paid(o);
-async function syncStatus(){const rows=S.orders.filter(o=>SYNC[o.no]!=sKey(o)).map(o=>({order_no:o.no,status:o.status,delivery_date:(o.delivery&&o.delivery.date)||null,token:o.tk,last4:l4(o)||null,total:o.total,paid:paid(o),updated_at:new Date().toISOString()}));if(!rows.length)return;await api("/rest/v1/order_status",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(rows)});S.orders.forEach(o=>SYNC[o.no]=sKey(o))}
-async function save(){try{const ts=new Date().toISOString();S.orders.forEach(o=>{if(!o.tk)o.tk=tok()});await api("/rest/v1/app_state",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:"main",data:S,updated_at:ts})});LASTV=ts;await syncStatus();await syncCatalog();await syncStaff()}catch(x){toast("Save failed: "+x.message)}}
+async function syncStatus(){const rows=S.orders.filter(o=>SYNC[o.no]!=sKey(o)).map(o=>({order_no:o.no,status:o.status,delivery_date:(o.delivery&&o.delivery.date)||null,token:o.tk,last4:l4(o)||null,total:o.total,paid:paid(o),updated_at:new Date().toISOString()}));if(!rows.length)return;await sr("sync_status",{p_rows:rows});S.orders.forEach(o=>SYNC[o.no]=sKey(o))}
+async function save(){try{S.orders.forEach(o=>{if(!o.tk)o.tk=tok()});LASTV=await sr("app_put",{p_data:S});await syncStatus();await syncCatalog()}catch(x){toast("Save failed: "+x.message)}}
 function cloudGate(){const A=$("app");
- if(!SES){A.innerHTML=`<div class="c" style="max-width:360px;margin:12vh auto"><div style="text-align:center"><img src="${LOGO}" alt="" style="height:70px"></div><h2>${e(SHOP.n)}</h2><p>Shop login</p><label>Email<input id="sl_e" type="email"></label><label>Password<input id="sl_p" type="password" onkeydown="if(event.key=='Enter')shopLogin()"></label><button onclick="shopLogin()">Login</button></div>`;return true}
+ if(!TOK){A.innerHTML=`<div class="c" style="max-width:360px;margin:12vh auto"><div style="text-align:center"><img src="${LOGO}" alt="" style="height:70px"></div><h2>${e(SHOP.n)}</h2><p>Staff login</p><label>Staff name<select id="sl_n"><option value="">Loading…</option></select></label><label>PIN<input id="sl_p" type="password" inputmode="numeric" onkeydown="if(event.key=='Enter')staffLogin()"></label><button onclick="staffLogin()">Login</button><div id="sl_err" style="color:#b91c1c;margin-top:8px"></div></div>`;staffNames();return true}
  if(!LOADED){A.innerHTML='<p style="padding:30px">Loading…</p>';return true}
- if(!S){A.innerHTML=`<div class="c" style="max-width:420px;margin:10vh auto"><h2>No data yet</h2><p>Restore your backup file, or start with an empty system (Admin / PIN 1234).</p><input type="file" accept=".json" onchange="firstImport(this.files[0])"><button style="margin-top:10px" onclick="S=seed();save().then(render)">Start fresh</button></div>`;return true}
+ if(!S){A.innerHTML=`<div class="c" style="max-width:420px;margin:10vh auto"><h2>No data yet</h2><p>Restore your backup file, or start with an empty system (Admin / PIN 1234).</p><input type="file" accept=".json" onchange="firstImport(this.files[0])"><button style="margin-top:10px" onclick="S=seed();save().then(()=>{setU();render()})">Start fresh</button></div>`;return true}
  return false}
-function firstImport(f){if(!f)return;const r=new FileReader();r.onload=async()=>{let o;try{o=JSON.parse(r.result)}catch(_){return toast("Not a valid backup file")}if(!o||!Array.isArray(o.orders)||!Array.isArray(o.stock)||!Array.isArray(o.cust)||!Array.isArray(o.staff)||!o.staff.length||!o.seq)return toast("Backup file is incomplete");S=o;await save();toast("Backup restored");render()};r.readAsText(f)}
+function firstImport(f){if(!f)return;const r=new FileReader();r.onload=async()=>{let o;try{o=JSON.parse(r.result)}catch(_){return toast("Not a valid backup file")}if(!o||!Array.isArray(o.orders)||!Array.isArray(o.stock)||!Array.isArray(o.cust)||!Array.isArray(o.staff)||!o.staff.length||!o.seq)return toast("Backup file is incomplete");S=o;await save();setU();toast("Backup restored");render()};r.readAsText(f)}
 const PIMG={};
 function pickImg(inp,k){const f=inp.files&&inp.files[0];if(!f)return;if(!/^image\//.test(f.type))return toast("Choose an image file");const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=320,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);PIMG[k]=c.toDataURL("image/jpeg",.75);const pv=$("pv_"+k);if(pv)pv.innerHTML='<img src="'+PIMG[k]+'" style="height:60px">'};im.onerror=()=>toast("Could not read this image");im.src=r.result};r.readAsDataURL(f)}
-let STAFFSIG="";
-async function syncStaff(){try{const st=S.staff.map(s=>({id:s.id,name:s.name,role:s.role,pin:s.pin})),sig=JSON.stringify(st);if(sig==STAFFSIG)return;
- await api("/rest/v1/rpc/sync_staff",{method:"POST",body:JSON.stringify({p:st})});STAFFSIG=sig}catch(x){toast("Staff login sync for order page failed (run setup.sql again?): "+x.message)}}
 let CATSIG="";
 async function syncCatalog(){try{
  const items=S.stock.filter(s=>s.pub&&+s.sell>0).map(s=>({id:s.id,name:s.name,unit:s.unit||"",rate:+s.sell,img:s.img||"",description:(s.desc||"").slice(0,1000)}));
  const sig=JSON.stringify([items,S.upi||null]);if(sig==CATSIG)return;
- const have=await api("/rest/v1/catalog?select=id"),keep=new Set(items.map(i=>i.id)),gone=have.map(x=>x.id).filter(id=>!keep.has(id)),now=new Date().toISOString();
- if(items.length)await api("/rest/v1/catalog",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(items.map(i=>({...i,updated_at:now})))});
- if(gone.length)await api("/rest/v1/catalog?id=in.("+gone.map(i=>'"'+i+'"').join(",")+")",{method:"DELETE",headers:{Prefer:"return=minimal"}});
- const u=S.upi||{};await api("/rest/v1/shop_public",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:"main",upi_id:u.id||"",upi_name:u.name||SHOP.n,updated_at:now})});
+ const u=S.upi||{};await sr("sync_catalog",{p_items:items,p_upi_id:u.id||"",p_upi_name:u.name||SHOP.n});
  CATSIG=sig}catch(x){toast("Order form sync failed (run setup.sql again?): "+x.message)}}
 const tok=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,"0")).join("");
 function trackUrl(o){if(!o.tk){o.tk=tok();save()}return CLOUD?location.href.split("#")[0].split("?")[0].replace(/[^/]*$/,"")+"track.html?t="+o.tk:location.href.split("#")[0]+"#track-"+o.no}
 async function init(){
  if(!CLOUD){toast("Config missing");return}
- if(Date.now()-lastAct()>IDLE_MS)try{localStorage.removeItem("snc_ses")}catch(_){}
+ if(Date.now()-lastAct()>IDLE_MS){if(TOK){try{rpc("customer_logout",{p_token:TOK})}catch(_){}}clearTok()}
  touch();
- try{SES=JSON.parse(localStorage.getItem("snc_ses"))}catch(_){SES=null}
- if(SES&&Date.now()/1000>SES.expires_at)await refreshSes();
- if(!SES&&hasAuto())await autoLogin();
- if(SES)await loadState();else{LOADED=true;render()}
+ if(TOK)await loadState();else{LOADED=true;render()}
  refreshReq();setInterval(refreshReq,30000);
- setInterval(async()=>{if(!SES||!LOADED||!S)return;const a=document.activeElement;if((a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))||$("md").style.display=="block")return;
-  try{const rows=await api("/rest/v1/app_state?id=eq.main&select=data,updated_at");if(rows&&rows.length&&Date.parse(rows[0].updated_at)!=Date.parse(LASTV)){S=rows[0].data;LASTV=rows[0].updated_at;render()}}catch(_){}},8000);
+ setInterval(async()=>{if(!TOK||!LOADED||!S)return;const a=document.activeElement;if((a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))||$("md").style.display=="block")return;
+  try{const r=await sr("app_get");if(r&&Date.parse(r.updated_at)!=Date.parse(LASTV)){S=r.data;LASTV=r.updated_at;setU();render()}}catch(_){}},8000);
 }
 function commit(msg){save();if(msg)toast(msg);render();if(openId&&ord(openId)&&$("md").style.display=="block")openOrder(openId)}
 window.addEventListener("hashchange",render);
@@ -76,7 +72,7 @@ function render(){
  const tabs=[["dash","Dashboard"],["new","New Order"],["orders","Orders"],["cust","Customers"],["deliv","Delivery"],["pay","Payments"],["stock","Stock"],["att","Attendance"]].concat(CLOUD?[["req","Online Requests"+(REQN?" ("+REQN+")":"")]]:[]).concat(admin()?[["exp","Expenses"],["rep","Reports"],["staff","Staff"],["backup","Backup"]]:[]);
  if(!tabs.some(t=>t[0]==view))view="dash";
  A.innerHTML=`<div id="top"><button class="s" onclick="$('side').classList.toggle('open')">☰</button><b>Super Net Cafe</b></div>
- <div id="side"><h1>🖨 Super Net Cafe<br><b>& Printing Press</b></h1>${tabs.map(t=>`<a class="${view==t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</a>`).join("")}<a onclick="U=null;render()">Logout (${e(U.name)})</a>${hasAuto()?"":`<a onclick="SES=null;S=null;U=null;LOADED=true;localStorage.removeItem('snc_ses');render()">Sign out this device</a>`}</div>
+ <div id="side"><h1>🖨 Super Net Cafe<br><b>& Printing Press</b></h1>${tabs.map(t=>`<a class="${view==t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</a>`).join("")}<a onclick="logoutAll()">Logout (${e(U.name)})</a></div>
  <div id="main">${V[view]()}</div>`;
 }
 function go(x){view=x;q="";if(x=="req")loadReq();if(x=="new"){NI=[{sel:"",name:"",qty:1,rate:""}];REQID=null}$("side")&&$("side").classList.remove("open");render()}
@@ -217,7 +213,7 @@ function book(){
  const one=items.length==1,d=d0(),o={id:uid(),no:"SNC-"+String(++S.seq.o).padStart(4,"0"),date:d,cust:n,mobile:m,item:one?items[0].item:items.map(x=>x.item+" ×"+x.qty).join(", "),cat:"",desc:v("n_ds2"),size:"",qty:items.reduce((a,x)=>a+x.qty,0),rate:one?items[0].rate:0,items:items.map(x=>({item:x.item,qty:x.qty,rate:x.rate})),sides:v("n_sd"),design:v("n_d"),notes:v("n_nt"),prio:v("n_p"),deadline:v("n_dl"),disc:ds,gst:g,total,emp:v("n_e"),status:ST[0],pay:[],mats:[],hist:[{s:ST[0],at:now(),rem:"Order booked",by:U.name}]};
  if(adv>0)o.pay.push({id:uid(),date:d,amt:adv,mode:v("n_pm"),note:"Advance",rc:"RC-"+String(++S.seq.r).padStart(4,"0")});
  const low=[];if(ded)items.forEach(x=>{const s=x.stock&&S.stock.find(z=>z.name==x.stock);if(s){s.qty=r2(s.qty-x.qty);o.mats.push({sid:s.id,name:s.name,qty:x.qty,cost:r2(x.qty*s.rate)});o.hist.push({s:"Stock deducted: "+s.name+" ×"+x.qty,at:now(),rem:"Auto at booking",by:U.name});if(s.qty<=s.min&&!low.includes(s.name))low.push(s.name)}});
- S.orders.push(o);if(REQID){const rid=REQID;REQID=null;api("/rest/v1/order_requests?id=eq."+rid,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:"Converted",order_no:o.no})}).then(()=>loadReq()).catch(()=>{})}NI=[{sel:"",name:"",qty:1,rate:""}];view="orders";commit("Order "+o.no+" booked"+(Object.keys(need).length?" · stock deducted"+(low.length?" (LOW: "+low.join(", ")+")":""):""));
+ S.orders.push(o);if(REQID){const rid=REQID;REQID=null;sr("staff_set_request",{p_id:rid,p_status:"Converted",p_order_no:o.no}).then(()=>loadReq()).catch(()=>{})}NI=[{sel:"",name:"",qty:1,rate:""}];view="orders";commit("Order "+o.no+" booked"+(Object.keys(need).length?" · stock deducted"+(low.length?" (LOW: "+low.join(", ")+")":""):""));
 }
 function openCust(id){const c=S.cust.find(x=>x.id==id),os=S.orders.filter(o=>o.mobile==c.mobile);
  $("md").style.display="block";$("md").innerHTML=`<div class="c"><div class="row"><h3 style="margin:0">${e(c.name)} · ${e(c.mobile)}</h3><button class="s" onclick="cls()">Close</button></div><p>Pending balance: <b>${inr(os.reduce((a,o)=>a+bal(o),0))}</b></p>${tbl(OH,os.map(o=>orow(o).replace("onclick=\"","onclick=\"cls();")))}</div>`}
@@ -354,31 +350,43 @@ function rcHtml(oid,pid){const o=ord(oid),p=o.pay.find(x=>x.id==pid);return `<di
 function trackHtml(no){const o=S.orders.find(x=>x.no==no);
  return `<div class="c" style="max-width:520px;margin:6vh auto"><h2>${SHOP.n}</h2><p>${SHOP.a} · ${SHOP.m}</p>${o?`<h3>Order ${e(o.no)} — ${e(o.item)}</h3><p>Customer: ${e(o.cust.split(" ")[0])} · Status: <b>${e(o.status)}</b><br>Deadline: ${o.deadline||"-"} · Balance due: ${inr(bal(o))}</p>${ST.map((s,i)=>`<div style="padding:4px 0;color:${i<=si(o)?"var(--ok)":"var(--mu)"}">${i<=si(o)?"●":"○"} ${s}</div>`).join("")}`:`<p>Order not found.</p>`}<button onclick="location.hash=''">Staff login</button></div>`}
 let REQ=[],REQN=0,REQID=null;
-async function loadReq(){try{REQ=await api("/rest/v1/order_requests?select=*&order=created_at.desc&limit=200");REQN=REQ.filter(r=>r.status=="New").length;render()}catch(x){toast("Could not load requests: "+x.message)}}
-async function refreshReq(){if(!SES||!LOADED||!S)return;try{const r=await api("/rest/v1/order_requests?select=id&status=eq.New");if(r.length!=REQN){const more=r.length>REQN;REQN=r.length;if(more)toast("New online order request");const a=document.activeElement;if(!((a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))||$("md").style.display=="block"))render()}}catch(_){}}
-async function setReq(id,st){try{await api("/rest/v1/order_requests?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:st})});await loadReq()}catch(x){toast("Failed: "+x.message)}}
+async function loadReq(){try{REQ=await sr("staff_requests");REQN=REQ.filter(r=>r.status=="New").length;render()}catch(x){toast("Could not load requests: "+x.message)}}
+async function refreshReq(){if(!TOK||!LOADED||!S)return;try{const n=await sr("req_new_count");if(n!=REQN){const more=n>REQN;REQN=n;if(more)toast("New online order request");const a=document.activeElement;if(!((a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))||$("md").style.display=="block"))render()}}catch(_){}}
+async function setReq(id,st){try{await sr("staff_set_request",{p_id:id,p_status:st});await loadReq()}catch(x){toast("Failed: "+x.message)}}
+async function setPay(id,ps){try{await sr("staff_set_payment",{p_id:id,p_pay_status:ps});await loadReq()}catch(x){toast("Failed: "+x.message)}}
+async function dlFile(fid){if(!confirm("After you download this file it is removed from the server (to save space). Download now?"))return;
+ try{const f=await sr("staff_get_file",{p_file_id:fid});if(!f)return toast("File already downloaded and removed");const bin=atob(f.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:f.mime||"application/octet-stream"})),l=document.createElement("a");l.href=url;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);await sr("staff_file_done",{p_file_id:fid});toast("Downloaded. File removed from the server.");loadReq()}catch(x){toast("Download failed: "+x.message)}}
 function reqToOrder(id){const r=REQ.find(x=>x.id==id);if(!r)return;REQID=id;
  const its=(Array.isArray(r.items)?r.items:[]).map(x=>({sel:S.stock.some(s=>s.name==x.name)?x.name:"_other",name:x.name,qty:x.qty,rate:x.rate}));
  if(r.other)its.push({sel:"_other",name:r.other,qty:1,rate:""});
  NI=its.length?its:[{sel:"_other",name:r.product,qty:parseInt(r.qty)||1,rate:""}];view="new";render();
  $("n_c").value=r.name;$("n_m").value=r.mobile;$("n_w").value=r.mobile;$("n_a").value=r.address||"";$("n_ds2").value=((r.details||"")+" | Online request REQ-"+r.id+(r.utr?" | UPI txn "+r.utr:"")).trim();
  if(r.deadline&&/^\d{4}-\d\d-\d\d$/.test(r.deadline))$("n_dl").value=r.deadline;
- if(+r.pay_now>0){$("n_adv").value=r.pay_now;$("n_pm").value="UPI"}
- fillC();calc();toast(+r.pay_now>0?"Verify the UPI payment"+(r.utr?" (txn "+r.utr+")":"")+" in your bank app before booking":"Check the details, enter any missing rate and book the order")}
+ if(+r.pay_now>0&&r.pay_status!="Not received"){$("n_adv").value=r.pay_now;$("n_pm").value="UPI"}
+ fillC();calc();toast(+r.pay_now>0?(r.pay_status=="Confirmed"?"Payment already confirmed by staff":r.pay_status=="Not received"?"Payment was marked NOT received - no advance filled":"Verify the UPI payment"+(r.utr?" (txn "+r.utr+")":"")+" in your bank app before booking"):"Check the details, enter any missing rate and book the order")}
 function reqWa(id){const r=REQ.find(x=>x.id==id);if(r)waShare(r.mobile,"Hello "+r.name+", we received your order request REQ-"+r.id+" ("+r.product+"). Super Net Cafe & Printing Press will contact you shortly.")}
-V.req=()=>{const url=location.href.split("#")[0].split("?")[0].replace(/[^/]*$/,"")+"index.html",col={New:"w",Converted:"p",Rejected:"u"};
- return `<h2>Online Order Requests</h2><div class="c" style="margin-bottom:12px"><b>Customer order form link</b><div class="row" style="margin-top:6px"><input readonly value="${e(url)}" style="flex:1;min-width:220px" onclick="this.select()"><button onclick="navigator.clipboard&&navigator.clipboard.writeText('${e(url)}');toast('Link copied')">Copy link</button></div><small style="color:var(--mu)">Send this link to customers on WhatsApp. Their request appears here; open it and press Create order.</small></div>
- ${tbl(["Ref","Date","Customer","Items","Total","Details","Deadline","Status","Action"],REQ.map(r=>`<tr><td>REQ-${r.id}</td><td>${e(String(r.created_at).slice(0,16).replace("T"," "))}</td><td>${e(r.name)}<br><small>${e(r.mobile)}</small>${r.address?"<br><small>"+e(r.address)+"</small>":""}</td><td style="white-space:normal;min-width:140px">${e(r.product)}</td><td>${r.total>0?inr(r.total)+(r.pay_now>0?"<br><small>Paying now "+inr(r.pay_now)+(r.utr?"<br>UTR "+e(r.utr):"")+"</small>":""):""}</td><td style="white-space:normal;min-width:160px">${e(r.details||"")}</td><td>${e(r.deadline||"")}</td><td><span class="b ${col[r.status]||""}">${e(r.status)}${r.order_no?" · "+e(r.order_no):""}</span></td><td>${r.status=="New"?`<button onclick="reqToOrder(${r.id})">Create order</button><button class="o" onclick="reqWa(${r.id})">WhatsApp</button><button class="d" onclick="setReq(${r.id},'Rejected')">Reject</button>`:`<button class="o" onclick="reqWa(${r.id})">WhatsApp</button>`}</td></tr>`))}`};
+V.req=()=>{const url=location.href.split("#")[0].split("?")[0].replace(/[^/]*$/,"")+"index.html",col={New:"w",Accepted:"p",Converted:"p",Rejected:"u"};
+ const pay=r=>+r.pay_now>0||r.pay_status&&r.pay_status!="Pending"?`<br><small>Payment: <b>${e(r.pay_status||"Pending")}</b></small>`:"";
+ const files=r=>(r.files||[]).map(f=>f.gone?`<br><small style="color:var(--mu)">✔ ${e(f.name)} – downloaded${f.by?" by "+e(f.by):""}, removed from server</small>`:`<br><a href="#" onclick="dlFile(${f.id});return false">⬇ ${e(f.name)}</a>`).join("");
+ const act=r=>{let h="";if(r.status=="New")h+=`<button onclick="setReq(${r.id},'Accepted')">Accept order</button>`;
+  if(r.status=="New"||r.status=="Accepted")h+=`<button onclick="reqToOrder(${r.id})">Create order</button>`;
+  if(r.status!="Converted"&&r.status!="Rejected")h+=`<button class="o" onclick="setPay(${r.id},'Confirmed')">Payment confirmed</button><button class="o" onclick="setPay(${r.id},'Not received')">Payment not received</button>`;
+  h+=`<button class="o" onclick="reqWa(${r.id})">WhatsApp</button>`;
+  if(r.status=="New"||r.status=="Accepted")h+=`<button class="d" onclick="setReq(${r.id},'Rejected')">Reject</button>`;
+  if(r.status=="Rejected")h+=`<button class="o" onclick="setReq(${r.id},'New')">Reopen</button>`;return h};
+ return `<h2>Online Order Requests</h2><div class="c" style="margin-bottom:12px"><b>Customer order form link</b><div class="row" style="margin-top:6px"><input readonly value="${e(url)}" style="flex:1;min-width:220px" onclick="this.select()"><button onclick="navigator.clipboard&&navigator.clipboard.writeText('${e(url)}');toast('Link copied')">Copy link</button></div><small style="color:var(--mu)">Send this link to customers on WhatsApp. Their request appears here: Accept it, confirm the payment, then press Create order.</small></div>
+ ${tbl(["Ref","Date","Customer","Items","Total","Description / files","Deadline","Status","Action"],REQ.map(r=>`<tr><td>REQ-${r.id}</td><td>${e(String(r.created_at).slice(0,16).replace("T"," "))}</td><td>${e(r.name)}<br><small>${e(r.mobile)}</small>${r.address?"<br><small>"+e(r.address)+"</small>":""}</td><td style="white-space:normal;min-width:140px">${e(r.product)}</td><td>${r.total>0?inr(r.total)+(r.pay_now>0?"<br><small>Paying now "+inr(r.pay_now)+(r.utr?"<br>UTR "+e(r.utr):"")+"</small>":""):""}${pay(r)}</td><td style="white-space:normal;min-width:160px">${e(r.details||"")}${files(r)}</td><td>${e(r.deadline||"")}</td><td><span class="b ${col[r.status]||""}">${e(r.status)}${r.order_no?" · "+e(r.order_no):""}</span>${r.accepted_by&&r.status=="Accepted"?"<br><small>by "+e(r.accepted_by)+"</small>":""}</td><td>${act(r)}</td></tr>`))}`};
+
 /* Auto logout after 10 minutes without activity (shop login + staff PIN login). Change minutes in config.js: idleMinutes */
 const IDLE_MS=(+((window.SNC_CONFIG||{}).idleMinutes)||10)*60*1000,LK="snc_last";
 let MEMACT=0;
 const lastAct=()=>{let s=0;try{s=+localStorage.getItem(LK)||0}catch(_){}return Math.max(s,MEMACT)};
 let _lw=0;function touch(){const n=Date.now();MEMACT=n;if(n-_lw>2000){_lw=n;try{localStorage.setItem(LK,String(n))}catch(_){}}}
 ["mousemove","mousedown","keydown","touchstart","touchmove","scroll","wheel","click","input"].forEach(ev=>addEventListener(ev,touch,{passive:true,capture:true}));
-function idleOut(){if(!U&&!SES)return;U=null;if(!hasAuto()){SES=null;S=null;LOADED=true;try{localStorage.removeItem("snc_ses")}catch(_){}}
+function idleOut(){if(!U&&!TOK)return;const t=TOK;U=null;S=null;LOADED=true;clearTok();try{if(t)rpc("customer_logout",{p_token:t}).catch(()=>{})}catch(_){}
  try{$("md").style.display="none";$("md").innerHTML=""}catch(_){}render();toast("Logged out after "+Math.round(IDLE_MS/60000)+" minutes of inactivity. Please login again.")}
-function idleCheck(){const left=IDLE_MS-(Date.now()-lastAct());if((U||SES)&&left<=0)idleOut();
+function idleCheck(){const left=IDLE_MS-(Date.now()-lastAct());if((U||TOK)&&left<=0)idleOut();
  let b=$("idlebadge");if(!b){b=document.createElement("div");b.id="idlebadge";b.style.cssText="position:fixed;left:8px;bottom:8px;z-index:50;background:#0b2a5b;color:#fff;font:12px system-ui;padding:4px 9px;border-radius:99px;opacity:.85;pointer-events:none";document.body.appendChild(b)}
- const on=!!(U||SES)&&left>0;b.style.display=on?"block":"none";if(on){const s=Math.ceil(left/1000);b.textContent="Auto logout in "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}}
+ const on=!!(U||TOK)&&left>0;b.style.display=on?"block":"none";if(on){const s=Math.ceil(left/1000);b.textContent="Auto logout in "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}}
 setInterval(idleCheck,1000);document.addEventListener("visibilitychange",idleCheck);addEventListener("pageshow",idleCheck);addEventListener("focus",idleCheck);
 init();
