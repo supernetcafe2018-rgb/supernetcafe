@@ -8,5 +8,5 @@ window.SNC_CONFIG={
   /* Auto logout after this many minutes without any activity (all logins). */
   idleMinutes: 10,
 
-  social:{ instagram:"", youtube:"" },
+  social:{ instagram:"https://www.instagram.com/supernetcafe?hvrq=YnFuaml6NnM5YzRz", youtube:"" },
 };
