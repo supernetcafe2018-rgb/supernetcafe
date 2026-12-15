@@ -30,3 +30,13 @@ button.s{background:var(--navy)}button.o{background:transparent;color:var(--or);
 .inv{background:#fff;color:#111;padding:24px;font-size:13px;width:100%;max-width:210mm;margin:auto}.inv table{background:#fff}.inv td,.inv th{white-space:normal}
 .inv th{background:#0b2a5b;color:#fff}.inv h1{margin:0;color:#0b2a5b}.inv .or{color:#f97316}.inv .t td{border:0;padding:3px 8px}
 @media print{body.printing>*:not(#pa){display:none!important}body.printing #pa{display:block}body{background:#fff}}
+
+/* ===== Modern theme v15 ===== */
+body{background:#eef2f9}
+#side{background:linear-gradient(180deg,#071a3d,#0b2a5b);box-shadow:4px 0 20px rgba(11,42,91,.2)}#side a{border-radius:10px;font-weight:600;transition:.15s}#side a.on,#side a:hover{background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 4px 12px rgba(249,115,22,.4)}
+.c{border-radius:16px;box-shadow:0 4px 14px rgba(11,42,91,.06)}.k{border-left:0;border-top:4px solid var(--or)}.k b{font-size:23px}
+h2{font-weight:800;letter-spacing:-.3px}table{border-radius:12px;overflow:hidden}th{background:linear-gradient(135deg,#0b2a5b,#14378a)}tr:nth-child(even) td{background:rgba(11,42,91,.025)}
+input,select,textarea{border-radius:10px;padding:9px}input:focus,select:focus,textarea:focus{outline:2px solid rgba(249,115,22,.45);border-color:var(--or)}
+button{border-radius:10px;padding:9px 16px;transition:.15s;box-shadow:0 2px 6px rgba(0,0,0,.12)}button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.b{padding:3px 10px}#toast{box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(prefers-color-scheme:dark){body{background:var(--bg)}}
