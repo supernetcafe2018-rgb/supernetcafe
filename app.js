@@ -74,7 +74,7 @@ function render(){
  const tabs=[["dash","Dashboard"],["new","New Order"],["orders","Orders"],["cust","Customers"],["deliv","Delivery"],["pay","Payments"],["stock","Stock"],["att","Attendance"]].concat(CLOUD?[["req","Online Requests"+(REQN?" ("+REQN+")":"")]]:[]).concat(admin()?[["exp","Expenses"],["rep","Reports"],["staff","Staff"],["backup","Backup"]]:[]);
  if(!tabs.some(t=>t[0]==view))view="dash";
  A.innerHTML=`<div id="top"><button class="s" onclick="$('side').classList.toggle('open')">☰</button><b>Super Net Cafe</b></div>
- <div id="side"><h1>🖨 Super Net Cafe<br><b>& Printing Press</b></h1>${tabs.map(t=>`<a class="${view==t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</a>`).join("")}<a onclick="logoutAll()">Logout (${e(U.name)})</a></div>
+ <div id="side">${tabs.map(t=>`<a class="${view==t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</a>`).join("")}<a onclick="logoutAll()">Logout (${e(U.name)})</a></div>
  <div id="main">${V[view]()}</div>`;
 }
 function go(x){view=x;q="";if(x=="req")loadReq();if(x=="new"){NI=[{sel:"",name:"",qty:1,rate:""}];REQID=null}$("side")&&$("side").classList.remove("open");render()}
