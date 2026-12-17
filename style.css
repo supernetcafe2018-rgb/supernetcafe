@@ -63,3 +63,19 @@ button.big{width:100%;padding:13px;font-size:16px}
 .oh,.om{display:flex;justify-content:space-between;align-items:center;gap:8px}.oc h4{margin:8px 0 0;font-size:16px}.oc p{margin:8px 0;overflow-wrap:anywhere}.oc small{color:var(--mu)}
 .om{margin-bottom:8px;padding:8px 0;border-block:1px dashed var(--bd)}.om small{display:block}
 button.adv{padding:4px 10px;font-size:12px;margin-left:8px;background:#15803d}
+
+.rg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.rc{display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere;font-size:13px;background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--or);border-radius:16px;padding:12px}
+.rc small{color:var(--mu)}.ra{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}.ra button{margin:0;padding:6px 10px;font-size:12px}
+
+/* ===== v25 layout ===== */
+.qa button.out{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-color:transparent;box-shadow:0 8px 20px -6px #dc2626}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:2px 0}.kv dt{color:var(--mu)}.kv dd{margin:0;text-align:right;font-weight:600}
+.cf{display:grid;gap:6px 10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:end;padding:12px}
+.cf h3{grid-column:1/-1;margin:0}.cf label{margin:0;min-width:0}.cf input,.cf select,.cf textarea{padding:6px 8px}.cf button{margin:0}.cf>div:empty,.cf datalist{display:none}
+#app:has(.no) #side,#app:has(.no) #top{display:none}#app:has(.no) #main{margin:0;max-width:none;padding:10px 14px}
+.no{max-width:none;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:start}
+.no .c{padding:10px}.no h3{margin:0 0 6px}.no label{margin-bottom:4px}.no input,.no select,.no textarea{padding:6px 8px}.no .f{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 8px}
+.no #n_qr svg{max-width:130px;height:auto}
+.bar{position:sticky;bottom:0;z-index:12;display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.bar .tot{flex:1;margin:0;padding:10px 14px}.bar button.big{width:auto;min-width:220px;margin:0;flex:1 0 220px}
