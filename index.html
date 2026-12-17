@@ -3,7 +3,7 @@
 <style>:root{--navy:#0b2a5b;--or:#f97316;--bg:#f3f5f9;--card:#fff;--tx:#1b2433;--mu:#6b7686;--ok:#15803d;--bd:#e1e5ec}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1422;--card:#16203a;--tx:#e8edf6;--mu:#9aa6bb;--ok:#4ade80;--bd:#27335a}}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-.w{max-width:1200px;margin:0 auto;padding:16px}.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:14px}
+.w{max-width:none;margin:0 auto;padding:16px clamp(12px,2.5vw,32px)}.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:14px}
 h1{font-size:18px;color:var(--navy);margin:8px 0 0}@media(prefers-color-scheme:dark){h1{color:#fff}}
 label{display:block;font-size:12px;color:var(--mu);margin-bottom:10px}select{padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:transparent;color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}.ctl label{margin:0;display:flex;align-items:center;gap:6px;font-size:13px}input,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
 button{background:var(--or);color:#fff;border:0;border-radius:8px;padding:12px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:default}.full{width:100%}
@@ -153,6 +153,36 @@ body.li .nav .top>button.lo{order:9!important;margin-top:8px!important}
 .hero .hm .hi{margin:4px auto 0!important;padding:3px 20px}
 .hero .hm .f4{margin-top:4px!important}
 .hero .hm h2{flex:0 0 100%;text-align:center}
+</style><style>
+.md:has(>.au){max-width:880px;padding:0;overflow:hidden;border-radius:20px}
+.md:has(>.au)>.x{z-index:6}
+.au{position:relative;min-height:500px;overflow:hidden;--sw:.6s cubic-bezier(.77,0,.18,1)}
+.au-f{position:relative;z-index:2;width:46%;padding:46px 34px 34px 40px;transition:transform var(--sw),opacity .22s}
+.au.su .au-f{transform:translateX(117.4%)}
+.au-b,.au-e{position:absolute;top:0;bottom:0;width:56%;left:44%;transition:left var(--sw),clip-path var(--sw)}
+.au-b{z-index:1;background:linear-gradient(150deg,#1e4fa3,#0b2a5b 55%,#071a3b);clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.au-e{z-index:0;background:linear-gradient(180deg,#fdba74,#f97316);clip-path:polygon(13.5% 0,100% 0,100% 100%,-2.5% 100%)}
+.au.su .au-b,.au.su .au-e{left:0}
+.au.su .au-b{clip-path:polygon(0 0,84% 0,100% 100%,0 100%)}
+.au.su .au-e{clip-path:polygon(0 0,86.5% 0,102.5% 100%,0 100%)}
+.au-t{position:absolute;z-index:3;top:50%;transform:translateY(-50%);left:64%;width:31%;color:#fff;transition:left var(--sw),opacity .22s}
+.au.su .au-t{left:7%}
+.au-t small{display:block;letter-spacing:.26em;font-size:10px;font-weight:700;color:#fdba74}
+.au-t h2{font:400 34px/1.1 Georgia,"Times New Roman",serif;margin:12px 0;color:#fff}.au-t h2 em{color:#fb923c}
+.au-t p{font-size:13px;line-height:1.5;margin:0;opacity:.88}
+.au-h{font-size:22px;margin:0;color:var(--tx)}.au-h:after{content:"";display:block;width:34px;height:3px;background:var(--or);margin-top:7px;border-radius:2px}
+.au label{position:relative;margin:16px 0 0;font-size:12px}.au label small{font-size:11px}
+.au input{border:0;border-bottom:1.5px solid var(--bd);border-radius:0;background:transparent;padding:8px 28px 8px 2px;font-size:15px;color:var(--tx)}
+.au input:focus{outline:0;border-bottom-color:var(--or)}
+.au .eye{position:absolute;right:2px;bottom:8px;cursor:pointer;font-size:15px;user-select:none}
+.au .pill{width:100%;margin-top:22px;border-radius:99px;padding:13px;background:linear-gradient(135deg,#1e4fa3,#0b2a5b);box-shadow:0 8px 18px -8px #0b2a5b;letter-spacing:.3px}
+.au .pill:hover{filter:brightness(1.12)}
+.au-l,.au-s{text-align:center;margin-top:13px;font-size:13px;color:var(--mu)}
+.au a{color:var(--or);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--or)}
+@media(max-width:700px){.md:has(>.au){max-width:440px}.au{min-height:0}.au-b,.au-e{display:none}
+.au-t,.au.su .au-t{position:static;transform:none;width:auto;left:auto;background:linear-gradient(150deg,#1e4fa3,#0b2a5b);padding:24px 60px 18px 22px;border-bottom:4px solid var(--or)}
+.au-t h2{font-size:24px;margin:6px 0}.au-t h2 br{display:none}.au-t p{font-size:12px}
+.au-f,.au.su .au-f{width:auto;transform:none;padding:8px 22px 26px}}
 </style></head><body><div class="w">
 <header class="hd"><div class="brand"><img src="data:image/jpeg;base64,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" alt="" style="height:46px"><h1>Super <b>Net Cafe</b><small>&amp; Printing Press</small></h1></div>
 <div class="hx"><button onclick="openLib('software')"><i>💻</i>Software</button><button onclick="openLib('file')"><i>📥</i>Download Files</button><div class="tg">Superior Quality at Affordable Prices</div></div></header>
@@ -220,7 +250,7 @@ function drawTop(){let h="";const TR='<a class="hl-track" href="track.html">\u{1
   h='<button class="um-b'+on("profile")+'" onclick="umGo(\'profile\')">\u{1F464} <span>'+esc(u.name)+'</span></button>'+(ST?'':'<button class="n-req'+on("mine")+'" onclick="umGo(\'myReq\')">\u{1F4CB} My Request</button>')+TR;
   if(ST)h+='<button class="'+on("staff").trim()+'" onclick="staffPanel()">\u{1F465} Staff panel</button><button class="'+on("att").trim()+'" onclick="attendance()">\u{1F5D3}\uFE0F Attendance</button><a href="manage.html">\u{1F9F0} Management app</a>';
   else h+=CB;h+='<button class="lo" onclick="umGo(\'logout\')">\u{1F6AA} Logout</button>'}
- else h=TR+CB+'<button class="hl-login" onclick="auth(\'login\')">\u{1F512} Login</button><button class="ghost sm" onclick="auth(\'signup\')">Create account</button>';
+ else h=TR+CB+'<button class="hl-login" onclick="auth(\'login\')">\u{1F512} Login</button>';
  $("top").innerHTML=h;
  const q=(c,b)=>{const e=document.querySelector(".nav ."+c);e&&e.classList.toggle("on",b)};q("n-home",HOME&&VIEW=="shop");q("n-prod",!HOME&&VIEW=="shop")}
 function umTog(e){e.stopPropagation();UMO=!UMO;drawTop()}
@@ -443,12 +473,18 @@ function info(id){const x=CAT.find(p=>p.id==id);if(!x)return;
  '<button class="full" onclick="chg(\''+esc(x.id)+'\',1);closeM()">Add to cart</button>')}
 
 /* ---------- auth ---------- */
-function auth(tab){if(HOME){HOME=false;render()}const T=[["login","Login"],["signup","Create account"]];
- const f={login:'<label>Mobile number <span class="mu">(customer)</span> / Shopkeeper ID / Staff name<input id="a_m" maxlength="80" autocomplete="username" autocapitalize="off"></label><label>Password <span class="mu">(staff: PIN)</span><input id="a_p" type="password" autocomplete="current-password" onkeydown="if(event.key==\'Enter\')doAuth(\'login\')"></label><button class="full" onclick="doAuth(\'login\')">Login</button><div style="text-align:center;margin-top:10px"><a href="#" onclick="auth(\'forgot\');return false">Forgot password?</a></div>',
- signup:'<label>Your name *<input id="a_n" maxlength="80" autocomplete="name"></label><label>Mobile number * (10 digits)<input id="a_m" inputmode="numeric" maxlength="10" autocomplete="username"></label><label>Address<input id="a_a" maxlength="200" autocomplete="street-address"></label><label>Password * (at least 6 characters)<input id="a_p" type="password" autocomplete="new-password"></label><label>Confirm password *<input id="a_p2" type="password" autocomplete="new-password" onkeydown="if(event.key==\'Enter\')doAuth(\'signup\')"></label><button class="full" onclick="doAuth(\'signup\')">Create my account</button>',
- forgot:'<b>Forgot password?</b><div class="mu" style="margin:6px 0 10px">Enter your registered mobile number. The shop will check and send you a temporary password on WhatsApp / phone. Use it to login, then choose a new password.</div><label>Registered mobile number<input id="a_m" inputmode="numeric" maxlength="10" autocomplete="username"></label><label>Your name <span class="mu">(helps us verify)</span><input id="a_n" maxlength="80" autocomplete="name"></label><button class="full" onclick="doAuth(\'forgot\')">Send reset request</button><div style="text-align:center;margin-top:10px"><a href="#" onclick="auth(\'login\');return false">← Back to login</a></div>'}[tab];
- openM((tab=="forgot"?'':'<div class="tabs">'+T.map(t=>'<button class="'+(t[0]==tab?'on':'')+'" onclick="auth(\''+t[0]+'\')">'+t[1]+'</button>').join("")+'</div>')+f+'<div class="err" id="aerr"></div>');
- setTimeout(()=>{const i=$("a_m")||$("a_n");i&&i.focus()},50)}
+const AU={login:["Welcome <br><em>back.</em>","Login to book orders, track your work and see your history."],signup:["Join <br><em>our shop.</em>","Create your free account in a minute and order printing online."],forgot:["No <br><em>worries.</em>","Send a reset request and the shop will help you get back in."]};
+function togPw(el){const i=el.parentNode.querySelector("input");i.type=i.type=="password"?"text":"password";el.textContent=i.type=="password"?"\u{1F441}":"\u{1F648}"}
+function auth(tab){if(HOME){HOME=false;render()}
+ const eye='<span class="eye" onclick="togPw(this)">\u{1F441}</span>';
+ const f={login:'<h3 class="au-h">Sign in</h3><label>Mobile number / Shopkeeper ID / Staff name<input id="a_m" maxlength="80" autocomplete="username" autocapitalize="off"></label><label>Password <small>(staff: PIN)</small><input id="a_p" type="password" autocomplete="current-password" onkeydown="if(event.key==\'Enter\')doAuth(\'login\')">'+eye+'</label><button class="pill" onclick="doAuth(\'login\')">Sign in</button><div class="au-l"><a href="#" onclick="auth(\'forgot\');return false">Forgot password?</a></div><div class="au-s">New customer? <a href="#" onclick="auth(\'signup\');return false">Sign Up</a></div>',
+ signup:'<h3 class="au-h">Sign Up</h3><label>Your name *<input id="a_n" maxlength="80" autocomplete="name"></label><label>Mobile number * (10 digits)<input id="a_m" inputmode="numeric" maxlength="10" autocomplete="username"></label><label>Address<input id="a_a" maxlength="200" autocomplete="street-address"></label><label>Password * (at least 6 characters)<input id="a_p" type="password" autocomplete="new-password">'+eye+'</label><label>Confirm password *<input id="a_p2" type="password" autocomplete="new-password" onkeydown="if(event.key==\'Enter\')doAuth(\'signup\')">'+eye+'</label><button class="pill" onclick="doAuth(\'signup\')">Sign Up</button><div class="au-s">Already have an account? <a href="#" onclick="auth(\'login\');return false">Sign in</a></div>',
+ forgot:'<h3 class="au-h">Forgot password?</h3><div class="mu" style="margin:10px 0 0;font-size:13px">Enter your registered mobile number. The shop will check and send you a temporary password on WhatsApp / phone. Use it to login, then choose a new password.</div><label>Registered mobile number<input id="a_m" inputmode="numeric" maxlength="10" autocomplete="username"></label><label>Your name <small>(helps us verify)</small><input id="a_n" maxlength="80" autocomplete="name"></label><button class="pill" onclick="doAuth(\'forgot\')">Send reset request</button><div class="au-s"><a href="#" onclick="auth(\'login\');return false">\u2190 Back to sign in</a></div>'}[tab];
+ const D=AU[tab],bt='<small>SUPER NET CAFE</small><h2>'+D[0]+'</h2><p>'+D[1]+'</p>',cls="au "+(tab=="signup"?"su":"li"),er='<div class="err" id="aerr"></div>';
+ const old=document.querySelector("#mdl .au"),foc=()=>{const i=$("a_m")||$("a_n");i&&i.focus()};
+ if(old){old.className=cls;const fc=old.querySelector(".au-f"),t=old.querySelector(".au-t");fc.style.opacity=0;t.style.opacity=0;
+  setTimeout(()=>{fc.innerHTML=f+er;t.innerHTML=bt;fc.style.opacity=1;t.style.opacity=1;foc()},230)}
+ else{openM('<div class="'+cls+'"><i class="au-e"></i><i class="au-b"></i><div class="au-t">'+bt+'</div><div class="au-f">'+f+er+'</div></div>');setTimeout(foc,60)}}
 async function doAuth(kind){const er=$("aerr");er.textContent="";
  try{if(kind=="login"){const id=v("a_m"),pw=$("a_p").value;if(!id||!pw)return er.textContent="Enter your mobile number / shopkeeper ID / staff name and password.";
    if(/^\d{10}$/.test(id)){const r=await rpc("customer_login",{p_mobile:id,p_pass:pw});if(!r)return er.textContent="Wrong login details. Please check and try again.";setCust(r);if(r.must_change)CU.must=true}
@@ -475,7 +511,15 @@ async function changePw(){const er=$("pw_err");er.textContent="";if(!$("pw_o").v
 function profile(){if(DL||ST){PEDIT=false;PPW=false;return go("profile")}if(!CU)return auth("login");PEDIT=false;PPW=false;go("profile")}
 function vXProfile(){const u=ST||DL;if(!u){VIEW="shop";return render()}
  const row=(l,x)=>'<div style="padding:9px 0;border-top:1px solid var(--bd)"><div class="mu">'+l+'</div><div style="font-size:16px;word-break:break-word">'+esc(x)+'</div></div>';
- $("box").innerHTML='<div class="c" style="max-width:560px;margin:14px auto"><b style="font-size:18px">\u{1F464} My profile</b>'+row("Name",u.name)+(DL?row("Account type","Shopkeeper")+row("Shopkeeper ID",DL.login):row("Account type",ST.role||"Staff"))+'<div class="mu" style="margin-top:10px">Contact the shop to change these details.</div></div>'}
+ const msg=PMSG?'<div style="color:var(--ok);font-weight:600;margin-top:6px">'+esc(PMSG)+'</div>':'';
+ const body=(DL&&PPW)?'<label style="margin-top:10px">Current password<input id="dpw_o" type="password" autocomplete="current-password"></label><label>New password (at least 6 characters)<input id="dpw_n" type="password" autocomplete="new-password"></label><label>Confirm new password<input id="dpw_n2" type="password" autocomplete="new-password" onkeydown="if(event.key==\'Enter\')dealerChangePw()"></label><button class="full" onclick="dealerChangePw()">Change password</button><button class="full ghost" style="margin-top:8px" onclick="PPW=false;vXProfile()">Cancel</button><div class="err" id="dpw_err" style="color:#dc2626;margin-top:8px"></div>'
+ :(DL?row("Name",u.name)+row("Account type","Shopkeeper")+row("Shopkeeper ID",DL.login)+'<button class="full" style="margin-top:12px" onclick="PPW=true;PMSG=\'\';vXProfile()">\u{1F511} Change password</button><div class="mu" style="margin-top:10px">Contact the shop to change other details.</div>'
+ :row("Name",u.name)+row("Account type",ST.role||"Staff")+'<div class="mu" style="margin-top:10px">Contact the shop to change these details.</div>');
+ $("box").innerHTML='<div class="c" style="max-width:560px;margin:14px auto"><b style="font-size:18px">\u{1F464} My profile</b>'+msg+body+'</div>'}
+async function dealerChangePw(){const er=$("dpw_err");er.textContent="";const o=$("dpw_o").value,n=$("dpw_n").value;
+ if(!o)return er.textContent="Enter your current password.";if(n.length<6)return er.textContent="New password must be at least 6 characters.";if(n!==$("dpw_n2").value)return er.textContent="Passwords do not match.";if(n===o)return er.textContent="New password must be different from the current one.";
+ try{const r=await rpc("dealer_set_password",{p_token:DT,p_old:o,p_new:n});if(!r)return er.textContent="Current password is wrong.";PPW=false;PMSG="Password changed successfully.";vXProfile()}
+ catch(x){er.textContent=/too many/.test(x.message)?"Too many wrong attempts. Please wait 15 minutes.":/not signed in/.test(x.message)?"Session expired. Please login again.":"Could not change the password. Please try again."}}
 function attendance(){if(!ST)return auth("login");UMO=false;VIEW="att";HOME=false;const L=$("landing");if(L)L.style.display="none";drawTop();vAtt();window.scrollTo(0,0)}
 function vAtt(){if(!ST)return auth("login");$("box").innerHTML='<div class="c" id="salbox" style="max-width:860px;margin:14px auto">Loading\u2026</div>';drawSal()}
 function vProfile(){if(!CU){VIEW="shop";return render()}
@@ -535,14 +579,14 @@ function lines(){return CAT.filter(x=>Q[x.id]>0)}
 function drawCart(){const b=$("cartbox");if(!b)return;const L=lines();const lay=b.closest(".lay");if(lay)lay.classList.toggle("nc",!L.length);if(LOADING){b.innerHTML='<b>\u{1F6D2} Your cart</b><div class="mu">Loading…</div>';return}
  b.innerHTML='<b>\u{1F6D2} Your cart'+(L.length?' ('+cnt()+')':'')+'</b>'+(L.length?'<div class="sum" style="margin-top:6px">'+L.map(x=>'<div class="l"><div style="flex:1;min-width:0"><div style="word-break:break-word">'+esc(x.name)+'</div><div class="ci"><button onclick="chg(\''+esc(x.id)+'\',-1)">−</button><b>'+Q[x.id]+'</b><button onclick="chg(\''+esc(x.id)+'\',1)">+</button><button class="rm" onclick="chg(\''+esc(x.id)+'\',-Q[\''+esc(x.id)+'\'])">Remove</button></div></div><span>'+inr(x.rate*Q[x.id])+'</span></div>').join("")+
  '<div class="l" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:8px"><b>Total</b><b>'+inr(total())+'</b></div></div><button class="full" style="margin-top:8px" onclick="proceed()">Proceed to checkout →</button>'+
- (CU||ST||DL?'':'<div class="mu" style="margin-top:8px">Tip: <a href="#" onclick="auth(\'signup\');return false">create an account</a> or <a href="#" onclick="auth(\'login\');return false">login</a> to save your details and see your requests. You can also continue as guest.</div>')
+ (CU||ST||DL?'':'<div class="mu" style="margin-top:8px">Tip: <a href="#" onclick="auth(\'login\');return false">Login</a> to save your details and see your requests. You can also continue as guest.</div>')
  :'<div class="mu" style="margin-top:6px">Your cart is empty. Tap “Add to cart” on a product. Need something that is not listed? <a href="#" onclick="proceed(true);return false">Type it at checkout</a>.</div>')}
 function proceed(other){if(!lines().length&&!other)return;go("details")}
 
 /* ---------- checkout: your details ---------- */
 function vDetails(){const d={name:CU?CU.name:(DL?DL.name:""),mobile:CU?CU.mobile:"",address:CU?CU.address:"",other:"",details:"",deadline:"",payamt:"",utr:""};Object.keys(LASTDET).forEach(k=>{if(LASTDET[k])d[k]=LASTDET[k]});
  $("box").innerHTML='<div class="lay"><div class="lc"><div class="c"><b>2. Your details</b><div style="height:8px"></div>'+
- (DL?'<div class="mu" style="margin-bottom:8px">Shopkeeper: '+esc(DL.name)+'. Shopkeeper rates are applied. This request will be saved in “My requests”.</div>':CU?'<div class="mu" style="margin-bottom:8px">Logged in as '+esc(CU.name)+'. This request will be saved in “My requests”.</div>':'<div class="mu" style="margin-bottom:8px">Ordering as guest. <a href="#" onclick="saveDet();auth(\'login\');return false">Login</a> or <a href="#" onclick="saveDet();auth(\'signup\');return false">create an account</a> to track your requests.</div>')+
+ (DL?'<div class="mu" style="margin-bottom:8px">Shopkeeper: '+esc(DL.name)+'. Shopkeeper rates are applied. This request will be saved in “My requests”.</div>':CU?'<div class="mu" style="margin-bottom:8px">Logged in as '+esc(CU.name)+'. This request will be saved in “My requests”.</div>':'<div class="mu" style="margin-bottom:8px">Ordering as guest. <a href="#" onclick="saveDet();auth(\'login\');return false">Login</a> to track your requests.</div>')+
  '<label>Your name *<input id="name" maxlength="80" autocomplete="name" value="'+esc(d.name)+'"></label>'+
  '<label>Mobile number * (10 digits)<input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel" value="'+esc(d.mobile)+'" oninput="pay()"></label>'+
  '<label>Address<input id="address" maxlength="200" autocomplete="street-address" value="'+esc(d.address)+'"></label>'+
@@ -741,5 +785,63 @@ function invPdf(){const d=INV;if(!d)return;if(!(window.jspdf&&window.jspdf.jsPDF
 async function invoice(id){try{const o=await rpc("my_invoice",{p_token:DL?DT:CT,p_id:id});if(!o)return openM("Invoice is not available yet.");invOpen(o)}catch(_){openM("Could not load the invoice. Please try again.")}}
 async function staffOrder(no){try{const o=await rpc("staff_order",{p_token:STK,p_no:no});if(!o)return openM("Order not found.");
  invOpen(o,'<label>Order status<select id="os">'+STAGES.map(s=>'<option'+(s==o.status?" selected":"")+'>'+s+'</option>').join("")+'</select></label><button class="full" onclick="saveStage(\''+esc(o.no)+'\')">Update status</button><div class="err" id="ose"></div><div style="height:10px"></div>')}catch(_){openM("Could not load the order.")}}
+</script>
+<style id="clay-css">
+body.li{--bg:#f1ebfb;--card:#fffafd;--tx:#2e2350;--mu:#776c99;--bd:#e6dcf7;--navy:#4c3799;color:var(--tx);background:linear-gradient(160deg,#cbb8ee,#eee6fb 40%,#fbf0f6) fixed;color-scheme:light}
+body.li .w{padding-bottom:96px}
+body.li .nav{background:linear-gradient(180deg,#9a82dc,#7a5fc6);box-shadow:6px 0 24px rgba(90,60,160,.3),inset -3px 0 8px rgba(255,255,255,.25)}
+body.li .nav::before{color:#fff}
+body.li .nav .on,body.li .nav>a.on{background:#fff!important;color:#5b3fb0!important}
+body.li .nav .um-b{border-color:rgba(255,255,255,.6)!important}
+body.li .c,body.li #cat>div{background:var(--card);border:1px solid #fff;border-radius:22px;box-shadow:0 12px 24px -12px rgba(96,70,160,.45),inset 0 -4px 10px rgba(150,120,210,.12),inset 0 3px 6px #fff}
+body.li #box button:not(.o),body.li #clay button{border-radius:99px}
+body.li #box button:not(.o){background:linear-gradient(135deg,#9b7fe6,#7454c4);border-color:transparent;color:#fff}
+body.li input,body.li select,body.li textarea{border-radius:14px;background:#fff;color:#2e2350}
+#clay,#dock{display:none}
+body.li #clay{display:block;margin:14px}
+#clay .hi2{border-radius:28px;padding:20px 22px;background:linear-gradient(120deg,#e3d6fa,#f9dcea);box-shadow:0 14px 28px -14px rgba(96,70,160,.55),inset 0 3px 8px #fff}
+#clay h2{margin:0 0 4px;font-size:clamp(19px,4vw,28px);color:#3b2a75;overflow-wrap:anywhere}
+#clay .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px}
+#clay button{border:1px solid #fff;border-radius:22px;padding:14px;cursor:pointer;text-align:left;font:700 14px system-ui,sans-serif;color:#3b2a75;background:#e6dbfb;box-shadow:0 10px 18px -10px rgba(96,70,160,.55),inset 0 3px 6px #fff;transition:transform .18s}
+#clay button:nth-child(2){background:#fbdbe6}#clay button:nth-child(3){background:#fdeccb}#clay button:nth-child(4){background:#d8e8fb}
+#clay button i{display:block;font-style:normal;font-size:24px}
+#clay button:hover{transform:translateY(-4px)}
+body.li #dock{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;gap:4px;padding:6px;border-radius:99px;background:rgba(122,95,198,.94);box-shadow:0 12px 26px -8px rgba(70,45,140,.6);white-space:nowrap;max-width:96vw}
+@media(min-width:801px){body.li #dock{left:calc(50% + 125px)}}
+#dock button{border:0;background:none;color:#fff;border-radius:99px;padding:8px 12px;font:700 11px system-ui,sans-serif;cursor:pointer}
+#dock button.on{background:#fff;color:#5b3fb0}
+#dock button i{display:block;font-style:normal;font-size:18px}
+body.li .pop>*{animation:clayin .5s cubic-bezier(.2,.9,.3,1.3) backwards}
+body.li .pop>:nth-child(2){animation-delay:.08s}
+@keyframes clayin{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){body.li .pop>*{animation:none}}
+body.li #idlebadge{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+@media print{#clay,#dock{display:none!important}}
+</style>
+<script id="clay-js">
+(()=>{
+const box=$("box"),head=document.createElement("div"),dock=document.createElement("div");
+head.id="clay";dock.id="dock";box.before(head);document.body.append(dock);
+let last="";
+const acts=()=>{const shop=["🛍️","Products",showShop,"shop"],me=["👤","Profile",profile,"profile"];
+ return ST?[shop,["🧾","Staff work",()=>go("staff"),"staff"],["🗓️","Attendance",attendance,"att"],me]
+ :[shop,["📋","My requests",myReq,"mine"],["🛒","Cart ("+qtyAll()+")",gotoCart,"cart"],me]};
+const btn=(a,cur)=>{const b=document.createElement("button"),i=document.createElement("i");b.type="button";i.textContent=a[0];b.append(i,a[1]);if(a[3]===cur)b.className="on";b.onclick=()=>a[2]();return b};
+function paint(){
+ const u=CU||ST||DL;if(!u){head.textContent="";dock.textContent="";last="";return}
+ const cur=HOME&&VIEW=="shop"?"home":VIEW,h=new Date().getHours(),list=acts();
+ const hi=document.createElement("div"),t=document.createElement("h2"),s=document.createElement("div"),tiles=document.createElement("div");
+ hi.className="hi2";tiles.className="tiles";
+ t.textContent=(h<12?"Good Morning":h<17?"Good Afternoon":"Good Evening")+", "+u.name+" ✨";
+ s.textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
+ hi.append(t,s);list.forEach(a=>tiles.append(btn(a)));
+ head.replaceChildren(...(cur=="home"||cur=="shop"?[hi,tiles]:[]));
+ dock.replaceChildren(btn(["🏠","Home",()=>showHome(),"home"],cur),...list.map(a=>btn(a,cur)));
+ if(cur!==last){last=cur;[head,box].forEach(e=>{e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")})}
+}
+const old=drawTop;drawTop=function(){old.apply(this,arguments);paint()};
+const oc=drawCart;drawCart=function(){oc.apply(this,arguments);paint()};
+paint();
+})();
 </script>
 </body></html>
