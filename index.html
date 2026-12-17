@@ -696,4 +696,48 @@ d.innerHTML=s+'<div class="card"><div class="e">'+g[1]+'</div><h3>'+g[0]+'</h3><
 if(ac)try{ac.resume();[523,659,784,1047,1319].forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+i*.11;o.type="triangle";o.frequency.value=f;v.gain.setValueAtTime(.18,t);v.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+.6)});setTimeout(()=>ac.close(),2500)}catch(_){}}
 </script>
 <script>(function(){const m=(window.SNC_CONFIG&&SNC_CONFIG.heroImages)||{};document.querySelectorAll(".ht[data-k]").forEach(f=>{const u=m[f.dataset.k];if(/^(https?:\/\/|[\w\/.-]+\.(jpe?g|png|webp|avif|gif|svg)$)/i.test(u||"")){const i=f.querySelector("img");i.src=u}})})()</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>.ov{z-index:60!important}.md:has(.inv2){max-width:820px}.inv2{background:#fff;color:#111;font:13px/1.45 system-ui,sans-serif;padding:18px;border-radius:10px;overflow-wrap:anywhere}.inv2 h1{margin:0;font-size:22px;color:#0b2a5b}.inv2 .or{color:#f97316}
+.inv2 table{border-collapse:collapse;width:100%;margin-top:6px}.inv2 th{background:#0b2a5b;color:#fff;text-align:left;padding:8px}.inv2 td{padding:8px;border-bottom:1px solid #ddd}.inv2 table.t td{border:0;padding:3px 8px}
+.inv2 .hd2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:3px solid #f97316;padding-bottom:8px}.ia{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding-right:44px}.ia button{width:auto;padding:9px 14px}
+@media print{@page{size:A4;margin:10mm}.inv2{padding:0}}</style>
+<script>
+const SHP={n:"Super Net Cafe & Printing Press",a:"Sultanpur Road Para Chauraha Sultanpur UP",m:"800-500-7742"},LOGOI=(document.querySelector(".brand img")||{}).src||"";
+const TCL=["Payment is due within 15 days of the invoice date.","Interest @ 18% p.a. will be charged on delayed payments.","Goods/services once billed will not be refunded or taken back.","Once Design finale then Order not cancelled.","All disputes are subject to Sultanpur jurisdiction only.","E.&O.E."];
+const r2=n=>Math.round((+n||0)*100)/100,rsx=n=>"Rs. "+r2(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+let INV=null;
+function invNorm(o){const items=(o.items||[]).map(x=>({item:x.item,qty:+x.qty||0,rate:+x.rate||0})),amt=r2(items.reduce((a,x)=>a+r2(x.qty*x.rate),0)),disc=+o.disc||0,gst=+o.gst||0,total=+o.total||0,paid=+o.paid||0,bal=Math.max(0,r2(total-paid));
+ return {no:o.no,inv:o.inv||o.no,date:o.invDate||o.date,cust:o.cust,mobile:o.mobile,addr:o.addr||"",sides:o.sides||"",desc:o.desc||"",items,amt,disc,gst,tx:r2((amt-disc)*gst/100),total,paid,bal,status:bal<=0?"Paid":paid>0?"Partial":"Unpaid"}}
+const invLink=d=>UPI&&UPI.id&&d.bal>0?"upi://pay?pa="+encodeURIComponent(UPI.id)+"&pn="+encodeURIComponent(UPI.name||SHP.n)+"&am="+d.bal.toFixed(2)+"&cu=INR&tn="+encodeURIComponent("Order "+d.no):"";
+function invQr(t,s){try{const q=qrcode(0,"M");q.addData(t);q.make();return q.createSvgTag(s||4,4)}catch(_){return""}}
+function invHtml(d){const lk=invLink(d);
+ return '<div class="inv2"><div class="hd2"><div style="display:flex;gap:12px;align-items:center"><img src="'+esc(LOGOI)+'" alt="" style="height:64px;width:auto"><div><h1>'+esc(SHP.n)+'</h1>'+esc(SHP.a)+'<br>Mobile: '+SHP.m+'</div></div><div style="text-align:right"><h2 class="or" style="margin:0">INVOICE</h2>No: <b>'+esc(d.inv)+'</b><br>Date: '+esc(d.date)+'<br>Order: '+esc(d.no)+'</div></div>'+
+ '<p><b>Bill To:</b> '+esc(d.cust)+'<br>Mobile: '+esc(d.mobile)+(d.addr?'<br>Address: '+esc(d.addr):'')+'</p><table><tr><th>#</th><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>'+
+ d.items.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.item)+(i==0&&d.sides?', '+esc(d.sides):'')+'</td><td>'+x.qty+'</td><td>'+inr(x.rate)+'</td><td>'+inr(r2(x.qty*x.rate))+'</td></tr>').join("")+'</table>'+(d.desc?'<p style="margin:8px 0 0"><b>Description:</b> '+esc(d.desc)+'</p>':'')+
+ '<table class="t" style="width:260px;margin-left:auto;margin-top:10px"><tr><td>Subtotal</td><td align="right">'+inr(d.amt)+'</td></tr><tr><td>Discount</td><td align="right">- '+inr(d.disc)+'</td></tr><tr><td>GST '+d.gst+'%</td><td align="right">'+inr(d.tx)+'</td></tr><tr><td><b>Grand Total</b></td><td align="right"><b>'+inr(d.total)+'</b></td></tr><tr><td>Advance / Paid</td><td align="right">'+inr(d.paid)+'</td></tr><tr><td><b>Balance Due</b></td><td align="right"><b>'+inr(d.bal)+'</b></td></tr><tr><td>Status</td><td align="right"><b>'+d.status+'</b></td></tr></table>'+
+ (lk?'<div style="text-align:right;margin-top:8px">Scan to pay '+inr(d.bal)+' via UPI<br>'+invQr(lk,4)+'</div>':'')+
+ '<div style="margin-top:24px;font-size:11px;border-top:1px solid #ccc;padding-top:8px"><b>Terms &amp; Conditions</b><ol style="margin:4px 0 0 18px;padding:0">'+TCL.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ol></div><p style="margin-top:14px;font-size:11px;text-align:center">Thank you for your business.<br>All rights reserved Super Net Cafe and Printing Press</p></div>'}
+function invOpen(o,top){INV=invNorm(o);let p=$("pinv");if(!p){p=document.createElement("div");p.id="pinv";document.body.appendChild(p)}p.innerHTML=invHtml(INV);
+ openM((top||"")+'<div class="ia"><button onclick="printInv()">\u{1F5A8}\uFE0F Print</button><button class="navy" onclick="invPdf()">\u2B07 Download PDF</button></div>'+invHtml(INV))}
+function printInv(){document.body.classList.add("pinv");print();document.body.classList.remove("pinv")}
+function invPdf(){const d=INV;if(!d)return;if(!(window.jspdf&&window.jspdf.jsPDF))return alert("PDF library did not load - check internet, or use Print and choose Save as PDF.");
+ const P=new window.jspdf.jsPDF({unit:"pt",format:"a4"});try{P.addImage(LOGOI,"JPEG",36,28,52,62)}catch(_){}
+ P.setTextColor(11,42,91);P.setFont("helvetica","bold");P.setFontSize(16);P.text(SHP.n,98,50);P.setFont("helvetica","normal");P.setFontSize(9);P.setTextColor(60);P.text(SHP.a,98,65);P.text("Mobile: "+SHP.m,98,78);
+ P.setTextColor(249,115,22);P.setFont("helvetica","bold");P.setFontSize(15);P.text("INVOICE",559,48,{align:"right"});P.setTextColor(40);P.setFontSize(9);P.setFont("helvetica","normal");["No: "+d.inv,"Date: "+d.date,"Order: "+d.no].forEach((t,i)=>P.text(t,559,63+i*12,{align:"right"}));
+ P.setDrawColor(249,115,22);P.setLineWidth(2);P.line(36,100,559,100);P.setTextColor(20);
+ let y=122;P.setFontSize(10);P.setFont("helvetica","bold");P.text("Bill To:",36,y);P.setFont("helvetica","normal");P.text(d.cust||"",36,y+13);P.text("Mobile: "+d.mobile,36,y+26);if(d.addr)P.text(P.splitTextToSize("Address: "+d.addr,260),36,y+39);
+ y=196;P.setFillColor(11,42,91);P.rect(36,y,523,20,"F");P.setTextColor(255);P.setFont("helvetica","bold");P.text("#",42,y+14);P.text("Description",65,y+14);P.text("Qty",360,y+14,{align:"right"});P.text("Rate",450,y+14,{align:"right"});P.text("Amount",553,y+14,{align:"right"});
+ P.setTextColor(20);P.setFont("helvetica","normal");let ry=y+34;
+ d.items.forEach((x,i)=>{const ds=P.splitTextToSize(x.item+(i==0?(d.sides?", "+d.sides:""):""),270);if(ry>740){P.addPage();ry=60}P.text(String(i+1),42,ry);P.text(ds,65,ry);P.text(String(x.qty),360,ry,{align:"right"});P.text(rsx(x.rate),450,ry,{align:"right"});P.text(rsx(x.qty*x.rate),553,ry,{align:"right"});ry+=ds.length*12+6});
+ if(d.desc){const dl=P.splitTextToSize("Description: "+d.desc,500);P.setFont("helvetica","bold");P.text(dl,42,ry);P.setFont("helvetica","normal");ry+=dl.length*12+6}y=ry+2;P.setDrawColor(200);P.setLineWidth(.5);P.line(36,y,559,y);y+=22;const y0=y;
+ [["Subtotal",rsx(d.amt)],["Discount","- "+rsx(d.disc)],["GST "+d.gst+"%",rsx(d.tx)],["Grand Total",rsx(d.total),1],["Advance / Paid",rsx(d.paid)],["Balance Due",rsx(d.bal),1],["Status",d.status]].forEach(r=>{P.setFont("helvetica",r[2]?"bold":"normal");P.setFontSize(10);P.text(r[0],360,y);P.text(r[1],553,y,{align:"right"});y+=15});
+ const lk=invLink(d);if(lk){try{const q=qrcode(0,"M");q.addData(lk);q.make();const n=q.getModuleCount(),c=90/n;P.setFillColor(0);for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))P.rect(36+k*c,y0-10+r*c,c+.2,c+.2,"F")}catch(_){}P.setFont("helvetica","normal");P.setFontSize(8);P.text("Scan to pay "+rsx(d.bal)+" via UPI",36,y0+92)}
+ let ty=Math.max(y+30,640);if(ty>740){P.addPage();ty=60}
+ P.setDrawColor(200);P.line(36,ty-12,559,ty-12);P.setFontSize(8);P.setFont("helvetica","bold");P.text("Terms & Conditions",36,ty);P.setFont("helvetica","normal");TCL.forEach((t,i)=>P.text((i+1)+". "+t,36,ty+12+i*11));
+ const fy=ty+12+TCL.length*11+18;P.setFontSize(9);P.text("Thank you for your business.",297,fy,{align:"center"});P.text("All rights reserved Super Net Cafe and Printing Press",297,fy+12,{align:"center"});
+ const b=P.output("blob"),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=String(d.inv).replace(/[^\w.-]/g,"_")+".pdf";document.body.appendChild(a);a.click();a.remove()}
+async function invoice(id){try{const o=await rpc("my_invoice",{p_token:DL?DT:CT,p_id:id});if(!o)return openM("Invoice is not available yet.");invOpen(o)}catch(_){openM("Could not load the invoice. Please try again.")}}
+async function staffOrder(no){try{const o=await rpc("staff_order",{p_token:STK,p_no:no});if(!o)return openM("Order not found.");
+ invOpen(o,'<label>Order status<select id="os">'+STAGES.map(s=>'<option'+(s==o.status?" selected":"")+'>'+s+'</option>').join("")+'</select></label><button class="full" onclick="saveStage(\''+esc(o.no)+'\')">Update status</button><div class="err" id="ose"></div><div style="height:10px"></div>')}catch(_){openM("Could not load the order.")}}
+</script>
 </body></html>
