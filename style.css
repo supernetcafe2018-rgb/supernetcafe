@@ -93,3 +93,5 @@ button.adv{padding:4px 10px;font-size:12px;margin-left:8px;background:#15803d}
 /* Logout: always on its own full-width row below Software & Downloads, highlighted for every user type */
 .qa button.out{grid-column:1/-1;order:99;font-size:16px;font-weight:800;padding:14px 10px;letter-spacing:.3px;border:2px solid #fecaca;box-shadow:0 0 0 3px rgba(220,38,38,.18),0 8px 20px -6px #dc2626}
 .qa button.out:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+#side a.lo{margin-top:10px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;text-align:center;font-weight:700}#side a.lo:hover{filter:brightness(1.1);background:linear-gradient(135deg,#ef4444,#b91c1c)}
