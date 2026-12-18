@@ -76,9 +76,16 @@ function render(){
  if(location.hash=="#new"){history.replaceState(null,"",location.pathname+location.search);go("new");return}
  const tabs=[["dash","Dashboard"],["new","New Order"],["orders","Orders"],["cust","Customers"],["deliv","Delivery"],["pay","Payments"],["stock","Stock"],["att","Attendance"]].concat(CLOUD?[["req","Online Requests"+(REQN?" ("+REQN+")":"")]]:[]).concat(admin()?[["dealers","Shopkeepers"],["exp","Expenses"],["rep","Reports"],["staff","Staff"],["note","Important Note"],["links","Software & Downloads"],["backup","Backup"]]:[]);
  if(!tabs.some(t=>t[0]==view))view="dash";
+const HID=["new","stock","att","dealers","staff","note","pay"],IC={dash:"🏠",orders:"📦",cust:"👥",deliv:"🚚",req:"🌐",exp:"💸",rep:"📊",links:"💾",backup:"☁️"},
+  NAV=[["Overview",["dash"]],["Sales",["orders","cust","deliv","req"]],["Money",["exp","rep"]],["System",["links","backup"]]],
+  nv=id=>{const t=tabs.find(x=>x[0]==id);return t&&!HID.includes(id)?`<a class="${view==id?"on":""}" onclick="go('${id}')"><i>${IC[id]||"•"}</i>${t[1]}</a>`:""},
+  nav=NAV.map(g=>{const h=g[1].map(nv).join("");return h?`<div class="gl">${g[0]}</div>${h}`:""}).join(""),
+  ini=(U.name||"?").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(),
+  vt=(tabs.find(t=>t[0]==view)||["",""])[1],nw=new Date().toLocaleString("en-IN",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
  A.innerHTML=`<div id="top"><button class="s" onclick="$('side').classList.toggle('open')">☰</button><b>Super Net Cafe</b></div>
- <div id="side">${tabs.filter(t=>!["new","stock","att","dealers","staff","note","pay"].includes(t[0])).map(t=>`<a class="${view==t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</a>`).join("")}<a class="lo" onclick="logoutAll()">🚪 Logout</a></div>
- <div id="main">${V[view]()}</div>`;
+ <div id="side"><div class="sb-h"><span class="av">SN</span><div><b>Super Net Cafe</b><small>Management control</small></div></div>${nav}<a class="lo" onclick="logoutAll()">🚪 Logout</a>
+ <div class="sb-f"><div class="sb-p"><small>Last backup</small><b>${S.lastBackup||"never"}</b></div><div class="sb-u"><span class="av">${e(ini)}</span><div><b>${e(U.name)}</b><small>${e(U.role)}</small></div></div></div></div>
+ <div id="main"><div class="tb"><div><small>Super Net Cafe · Admin dashboard</small><b>${vt}</b></div><div class="tbr"><span class="chip">${nw}</span><span class="av">${e(ini)}</span></div></div>${V[view]()}</div>`;
 }
 function go(x){view=x;q="";if(x=="req")loadReq();if(x=="dealers")loadDealers();if(x=="note")loadNote();if(x=="links"){LE=null;PIMG.l="";loadLinks()}if(x=="cust"&&admin())loadBlocked();if(x=="new"){NI=[{sel:"",name:"",qty:1,rate:""}];REQID=null}$("side")&&$("side").classList.remove("open");render()}
 function login(){const s=S.staff.find(x=>x.id==v("lu"));if(s&&s.pin==v("lp")){U=s;render()}else toast("Wrong PIN")}

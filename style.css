@@ -95,3 +95,31 @@ button.adv{padding:4px 10px;font-size:12px;margin-left:8px;background:#15803d}
 .qa button.out:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
 #side a.lo{margin-top:10px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;text-align:center;font-weight:700}#side a.lo:hover{filter:brightness(1.1);background:linear-gradient(135deg,#ef4444,#b91c1c)}
+
+/* ===== Aurora admin dashboard theme (manage page) ===== */
+body:has(#side){--navy:#2a0f45;--or:#d946ef;--bg:#12061f;--card:rgba(38,14,60,.78);--tx:#f5eaff;--mu:#b99bd8;--bd:rgba(192,132,252,.22);--ok:#4ade80;--bad:#fb7185;color:var(--tx);background:radial-gradient(900px 520px at 85% -5%,rgba(217,70,239,.38),transparent 65%),radial-gradient(700px 500px at 0 100%,rgba(124,58,237,.35),transparent 65%),#12061f;background-attachment:fixed}
+body:has(#side) .snchd{background:rgba(20,6,34,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+body:has(#side) #side{top:76px;left:14px;bottom:14px;width:236px;border-radius:26px;padding:14px 10px;background:linear-gradient(180deg,rgba(62,22,96,.94),rgba(26,9,44,.96));border:1px solid var(--bd);box-shadow:0 22px 50px -20px #000;display:flex;flex-direction:column;gap:2px}
+body:has(#side) #side a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;color:#e6d3fa;font-weight:600;box-shadow:none}
+body:has(#side) #side a i{font-style:normal;width:22px;text-align:center}
+body:has(#side) #side a:hover{background:rgba(217,70,239,.22);color:#fff;box-shadow:none}
+body:has(#side) #side a.on{background:linear-gradient(135deg,#fff,#f5d0fe);color:#3b0764;box-shadow:0 6px 16px -6px rgba(217,70,239,.7)}
+body:has(#side) #side .gl{margin:12px 10px 4px;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#a77bd0;font-weight:700}
+body:has(#side) #side .sb-h{display:flex;align-items:center;gap:10px;padding:4px 6px 8px;border-bottom:1px solid var(--bd)}
+body:has(#side) #side small{display:block;color:#b99bd8;font-size:11px}
+body:has(#side) #side a.lo{margin-top:10px;background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;justify-content:center}
+body:has(#side) #side .sb-f{margin-top:auto;padding-top:10px;display:grid;gap:8px}
+body:has(#side) #side .sb-p,body:has(#side) #side .sb-u{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--bd)}
+body:has(#side) #side .sb-p{display:block}
+body:has(#side) .av{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:linear-gradient(135deg,#d946ef,#7c3aed);color:#fff;font-weight:800;font-size:13px}
+body:has(#side) #main{margin-left:266px}
+body:has(#side) .tb{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding:12px 16px;border-radius:20px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(10px)}
+body:has(#side) .tb small{display:block;color:var(--mu);font-size:11.5px}body:has(#side) .tb b{font-size:22px}
+body:has(#side) .tbr{display:flex;align-items:center;gap:10px}
+body:has(#side) .chip{padding:6px 12px;border-radius:999px;font-size:12px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:var(--mu);white-space:nowrap}
+body:has(#side) .c{background:var(--card);border-color:var(--bd);box-shadow:0 14px 34px -18px #000;backdrop-filter:blur(8px)}
+body:has(#side) .qa button:first-child,body:has(#side) .tabs button.on{background:linear-gradient(135deg,#e879f9,#a21caf);color:#fff}
+body:has(#side) .qa button,body:has(#side) .tabs button{background:rgba(255,255,255,.07);color:var(--tx);border-color:var(--bd)}
+body:has(#side) input,body:has(#side) select,body:has(#side) textarea{background:rgba(255,255,255,.07);color:var(--tx);border-color:var(--bd)}
+body:has(#side) #top{background:rgba(26,9,44,.95)}
+@media(max-width:800px){body:has(#side) #side{transform:translateX(-120%);top:70px}body:has(#side) #side.open{transform:none}body:has(#side) #main{margin-left:0}body:has(#side) .tb b{font-size:18px}body:has(#side) .chip{display:none}}
