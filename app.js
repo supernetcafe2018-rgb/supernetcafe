@@ -73,6 +73,7 @@ function render(){
  if(!S)return;const A=$("app");
  if(location.hash.startsWith("#track-"))return A.innerHTML=trackHtml(location.hash.slice(7));
  if(!U)return A.innerHTML=`<div class="c" style="max-width:340px;margin:12vh auto"><h2>${e(SHOP.n)}</h2><label>Staff<select id="lu">${S.staff.map(s=>`<option value="${s.id}">${e(s.name)} (${s.role})</option>`).join("")}</select></label><label>PIN<input id="lp" type="password" inputmode="numeric" onkeydown="if(event.key=='Enter')login()"></label><button onclick="login()">Login</button><p style="color:var(--mu);font-size:12px">First login: Admin / PIN 1234. Change it under Staff.</p></div>`;
+ if(location.hash=="#new"){history.replaceState(null,"",location.pathname+location.search);go("new");return}
  const tabs=[["dash","Dashboard"],["new","New Order"],["orders","Orders"],["cust","Customers"],["deliv","Delivery"],["pay","Payments"],["stock","Stock"],["att","Attendance"]].concat(CLOUD?[["req","Online Requests"+(REQN?" ("+REQN+")":"")]]:[]).concat(admin()?[["dealers","Shopkeepers"],["exp","Expenses"],["rep","Reports"],["staff","Staff"],["note","Important Note"],["links","Software & Downloads"],["backup","Backup"]]:[]);
  if(!tabs.some(t=>t[0]==view))view="dash";
  A.innerHTML=`<div id="top"><button class="s" onclick="$('side').classList.toggle('open')">☰</button><b>Super Net Cafe</b></div>
