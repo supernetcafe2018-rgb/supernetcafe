@@ -1,0 +1,21 @@
+{
+  "name": "Super Net Cafe & Printing Press",
+  "short_name": "Super Net Cafe",
+  "description": "Order printing & online services, track orders and manage the shop.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5f9",
+  "theme_color": "#0b2a5b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "New order (staff)", "short_name": "New order", "url": "./manage.html#new", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Track order", "short_name": "Track", "url": "./track.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
