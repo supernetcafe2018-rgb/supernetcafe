@@ -1020,15 +1020,20 @@ body.li .nav .top>button.lo{border-radius:16px!important;background:rgba(255,255
 body.li .nav .top>button.lo:hover{background:linear-gradient(135deg,#ef4444,#b91c1c)!important}
 body.li nav.nav .nt{order:8;margin:10px 4px 4px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#fff,#efe7ff);color:#3b2a7a;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
 body.li nav.nav .nt small{display:block;font:800 9px/1 system-ui;letter-spacing:1.6px;color:#8a7bb8}body.li nav.nav .nt b{display:block;font:900 20px/1.1 Georgia,serif;margin:6px 0 4px}body.li nav.nav .nt span{font-size:11.5px;color:#5b4b92}
-@media(min-width:801px){body.li .w{margin-left:288px}}
-@media(max-width:800px){body.li nav.nav{transform:translateX(-115%)}body.sbo nav.nav{transform:none!important}}
+/* v51: sidebar auto-hides on every screen; opens with the Menu button */
+body.li .w{margin-left:0!important;padding-top:52px!important}
+body.li nav.nav{transform:translateX(-125%);visibility:hidden;transition:transform .25s,visibility 0s .25s;z-index:41}
+body.sbo nav.nav{transform:none!important;visibility:visible;transition:transform .25s}
+body.li #sbt{display:block;position:fixed;top:8px;left:10px;z-index:42;background:#0b2a5b;color:#fff;border:2px solid #facc15;border-radius:10px;padding:7px 14px;font:800 14px system-ui;cursor:pointer}
+body.sbo #sbt{visibility:hidden}
+body.sbo #sbs{display:block;position:fixed;inset:0;background:rgba(5,12,30,.55);z-index:40}
 </style>
 <script>
 (function(){const _t=drawTop;drawTop=function(){_t();const t=$("top");if(!t||!document.body.classList.contains("li"))return;const u=CU||DL||ST;if(!u)return;
 const r=ST?(ST.role==="admin"?"Admin":"Staff"):DL?"Shopkeeper":"Customer",id=u.login||u.mobile||"",ini=String(u.name||"?").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase(),
 go=ST?"":(CU?"profile()":"dealerProfile()");
 t.insertAdjacentHTML("afterbegin",'<div class="pc'+(go?' cl" onclick="'+go:'')+'"><span class="pa">'+esc(ini)+'<u></u></span><div><b>'+esc(u.name)+' <em>'+r+'</em></b>'+(id?'<small>'+esc(id)+'</small>':'')+'</div></div><div class="ml">MENU</div>');
-t.insertAdjacentHTML("beforeend",'<div class="nt"><small>NOTICE</small><b>Quality Prints</b><span>Superior quality at affordable prices.</span></div>')}})();
+}})();
 if(typeof drawTop==="function")try{drawTop()}catch(_){}
 </script>
 </body></html>

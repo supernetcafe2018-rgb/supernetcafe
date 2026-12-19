@@ -123,3 +123,21 @@ body:has(#side) .qa button,body:has(#side) .tabs button{background:rgba(255,255,
 body:has(#side) input,body:has(#side) select,body:has(#side) textarea{background:rgba(255,255,255,.07);color:var(--tx);border-color:var(--bd)}
 body:has(#side) #top{background:rgba(26,9,44,.95)}
 @media(max-width:800px){body:has(#side) #side{transform:translateX(-120%);top:70px}body:has(#side) #side.open{transform:none}body:has(#side) #main{margin-left:0}body:has(#side) .tb b{font-size:18px}body:has(#side) .chip{display:none}}
+
+/* ===== v51: manage sidebar auto-hide, dropdown text, stock boxes ===== */
+#sbk{display:none;position:fixed;inset:0;background:rgba(5,12,30,.55);z-index:19}#sbk.on{display:block}
+#top{display:flex;gap:10px}#top button{margin:0;padding:7px 14px;background:linear-gradient(135deg,#e879f9,#a21caf)}
+body:has(#side) #side{transform:translateX(-120%);visibility:hidden;transition:transform .2s,visibility 0s .2s;z-index:25}
+body:has(#side) #side.open{transform:none;visibility:visible;transition:transform .2s}
+body:has(#side) #main{margin-left:0}
+/* dropdown / suggestion lists: readable text */
+:root{color-scheme:light dark}
+body:has(#side){color-scheme:dark}
+option,optgroup{background:var(--card);color:var(--tx)}
+body:has(#side) option,body:has(#side) optgroup{background:#2a0f45;color:#f5eaff}
+/* stock: category-wise product boxes */
+.sch{margin:18px 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}.sch small{color:var(--mu);font-weight:600}
+.sg2{grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr))}
+.sbx{cursor:pointer;gap:4px;transition:.15s}.sbx:hover,.sbx:focus-visible{transform:translateY(-2px);box-shadow:0 14px 26px -14px var(--or);outline:none}
+.sbx>b{font-size:14px}.sbx .sq{font-size:24px;font-weight:900;color:var(--or)}.sbx .sq small{display:inline;font-size:11px;margin-left:4px;font-weight:600}
+body:has(#side) h2,body:has(#side) h3,body:has(#side) h4{color:var(--tx)}
