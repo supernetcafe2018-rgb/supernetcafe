@@ -191,7 +191,7 @@ body.li .nav .top>button.lo{order:9!important;margin-top:8px!important}
 <button id="sbt" type="button" aria-label="Menu" onclick="document.body.classList.toggle('sbo')">☰ Menu</button><div id="sbs" onclick="document.body.classList.remove('sbo')"></div><nav class="nav"><a class="n-home" href="#top" onclick="showHome();return false">🏠 Home</a><a class="n-prod" href="#box" onclick="showShop();return false">🛍️ Product &amp; Order</a><div class="top" id="top"></div></nav>
 <div id="landing"><section class="hero"><div class="hg"><div class="hm"><div class="wl">Welcome to</div><h2>Super Net Cafe<b>&amp; Printing Press</b></h2><div class="hi">बेहतर क्वालिटी किफ़ायती दाम यही हैं हमारी पहचान</div><p>Your One Stop Solution for Online &amp; Printing Services</p>
 <div class="f4"><div><span>⚡</span>Fast<br>Service</div><div><span>✅</span>Trusted<br>&amp; Secure</div><div><span>👍</span>Best<br>Price</div><div><span>🎧</span>24x7<br>Support</div></div></div></div></section>
-<section class="sv" id="services"><h3>Our Services</h3><div class="sg"><div class="wcb" role="button" tabindex="0" onclick="wedInfo()" onkeydown="if(event.key=='Enter')wedInfo()"><span>💌</span>Wedding Cards</div><div class="wcb" role="button" tabindex="0" onclick="vcInfo()" onkeydown="if(event.key=='Enter')vcInfo()"><span>🪪</span>Visiting Cards</div><div class="wcb" role="button" tabindex="0" onclick="pbInfo()" onkeydown="if(event.key=='Enter')pbInfo()"><span>📣</span>Posters &amp; Banners</div><div class="wcb" role="button" tabindex="0" onclick="ppInfo()" onkeydown="if(event.key=='Enter')ppInfo()"><span>🖨️</span>Printing &amp; Photocopy</div><div class="wcb" role="button" tabindex="0" onclick="idInfo()" onkeydown="if(event.key=='Enter')idInfo()"><span>🆔</span>ID Cards &amp; Certificates</div><div class="wcb" role="button" tabindex="0" onclick="olInfo()" onkeydown="if(event.key=='Enter')olInfo()"><span>🌐</span>Online Services</div><div class="wcb" role="button" tabindex="0" onclick="insInfo()" onkeydown="if(event.key=='Enter')insInfo()"><span>🛡️</span>Insurance</div><div class="wcb" role="button" tabindex="0" onclick="openLib('website')" onkeydown="if(event.key=='Enter')openLib('website')"><span>🌐</span>Important Website</div><div class="wcb" role="button" tabindex="0" onclick="openLib('software')" onkeydown="if(event.key=='Enter')openLib('software')"><span>💻</span>Software</div><div class="wcb" role="button" tabindex="0" onclick="openLib('file')" onkeydown="if(event.key=='Enter')openLib('file')"><span>📥</span>Download Files</div></div></section></div>
+<section class="sv" id="services"><h3>Our Services</h3><div class="sg"><div class="wcb" role="button" tabindex="0" onclick="wedInfo()" onkeydown="if(event.key=='Enter')wedInfo()"><span>💌</span>Wedding Cards</div><div class="wcb" role="button" tabindex="0" onclick="vcInfo()" onkeydown="if(event.key=='Enter')vcInfo()"><span>🪪</span>Visiting Cards</div><div class="wcb" role="button" tabindex="0" onclick="pbInfo()" onkeydown="if(event.key=='Enter')pbInfo()"><span>📣</span>Posters &amp; Banners</div><div class="wcb" role="button" tabindex="0" onclick="ppInfo()" onkeydown="if(event.key=='Enter')ppInfo()"><span>🖨️</span>Printing &amp; Photocopy</div><div class="wcb" role="button" tabindex="0" onclick="prInfo('sub')" onkeydown="if(event.key=='Enter')prInfo('sub')"><span>👕</span>Sublimation Printing</div><div class="wcb" role="button" tabindex="0" onclick="prInfo('off')" onkeydown="if(event.key=='Enter')prInfo('off')"><span>📰</span>Offset Printing</div><div class="wcb" role="button" tabindex="0" onclick="prInfo('multi')" onkeydown="if(event.key=='Enter')prInfo('multi')"><span>🎨</span>Multicolor Printing</div><div class="wcb" role="button" tabindex="0" onclick="olInfo()" onkeydown="if(event.key=='Enter')olInfo()"><span>🌐</span>Online Services</div><div class="wcb" role="button" tabindex="0" onclick="insInfo()" onkeydown="if(event.key=='Enter')insInfo()"><span>🛡️</span>Insurance</div><div class="wcb" role="button" tabindex="0" onclick="openLib('website')" onkeydown="if(event.key=='Enter')openLib('website')"><span>🌐</span>Important Website</div><div class="wcb" role="button" tabindex="0" onclick="openLib('software')" onkeydown="if(event.key=='Enter')openLib('software')"><span>💻</span>Software</div><div class="wcb" role="button" tabindex="0" onclick="openLib('file')" onkeydown="if(event.key=='Enter')openLib('file')"><span>📥</span>Download Files</div></div></section></div>
 <div id="note"></div><div id="box"></div>
 <footer class="ft" id="contact"><i class="ft-sh"></i>
 <div class="ft-top"><div class="ft-brand"><span class="ft-lg">🖨️</span><div><b>Super Net Cafe</b><small>&amp; Printing Press</small></div></div><a class="phb" href="tel:8005007742">📞 800-500-7742</a></div>
@@ -250,14 +250,14 @@ function drawTop(){let h="";const TR='<a class="hl-track" href="track.html">\u{1
  lg=!!(CU||DL||ST),on=(v,b)=>(!HOME&&VIEW==v&&b!==0)?" on":"";
  document.body.classList.toggle("li",lg);if(!lg){UMO=false;document.body.classList.remove("sbo")}
  if(lg){const u=CU||DL||ST;
-  h=(ST?'':'<button class="um-b'+on("profile")+'" onclick="umGo(\'profile\')">\u{1F464} <span>'+esc(u.name)+'</span></button>')+(ST?'':'<button class="n-req'+on("mine")+'" onclick="umGo(\'myReq\')">\u{1F4CB} My Request</button>')+TR;
+  h=(ST?'':'<button class="um-b'+on("profile")+'" onclick="umGo(\'profile\')">\u{1F464} <span>'+esc(u.name)+'</span></button>')+(ST?'':'<button class="n-req'+on("mine")+'" onclick="umGo(\'myReq\')">\u{1F4CB} My Request</button>')+TR+'<button class="n-about'+on("about")+'" onclick="umGo(\'about\')">\u2139\uFE0F About Us</button>';
   if(ST)h+='<button class="'+on("staff").trim()+'" onclick="staffPanel()">\u{1F465} Staff panel</button><button class="'+on("att").trim()+'" onclick="attendance()">\u{1F5D3}\uFE0F Attendance</button><a href="manage.html#new">\u{2795} New order</a><a href="manage.html">\u{1F9F0} Manage</a>';
   else h+=CB;h+='<button class="lo" onclick="umGo(\'logout\')">\u{1F6AA} Logout</button>'}
- else h=TR+CB+'<button class="hl-login" onclick="auth(\'login\')">\u{1F512} Login</button>';
+ else h=TR+CB+'<button class="hl-login" onclick="auth(\'login\')">\u{1F512} Login</button><button class="n-about'+on("about")+'" onclick="umGo(\'about\')">\u2139\uFE0F About Us</button>';
  $("top").innerHTML=h;
  const q=(c,b)=>{const e=document.querySelector(".nav ."+c);e&&e.classList.toggle("on",b)};q("n-home",HOME&&VIEW=="shop");q("n-prod",!HOME&&VIEW=="shop")}
 function umTog(e){e.stopPropagation();UMO=!UMO;drawTop()}
-function umGo(f){UMO=false;document.body.classList.remove("sbo");if(f=="logout")logout();else if(f=="profile")profile();else myReq();drawTop()}
+function umGo(f){UMO=false;document.body.classList.remove("sbo");if(f=="logout")logout();else if(f=="profile")profile();else if(f=="about")go("about");else myReq();drawTop()}
 document.addEventListener("click",e=>{if(UMO&&!e.target.closest(".um-w")){UMO=false;drawTop()}});
 document.addEventListener("DOMContentLoaded",()=>{const n=document.querySelector(".nav");n&&n.addEventListener("click",e=>{const t=e.target.closest("a,button");if(t&&!t.classList.contains("um-b"))document.body.classList.remove("sbo")})});
 
@@ -556,11 +556,18 @@ async function restore(){
  try{if(!CU&&STK){const r=await rpc("staff_requests",{p_token:STK});ST={token:STK,name:"Staff",role:""};ST.ok=!!r;const nm=ls.get("snc_sname");if(nm){const o=JSON.parse(nm);ST.name=o.name;ST.role=o.role}}}catch(_){STK=null;ls.del("snc_stok")}
  try{if(!CU&&!ST&&DT){const r=await rpc("dealer_me",{p_token:DT});if(r){DL={name:r.name,login:r.login_id};await loadDR();applyDealer()}else{DT=null;ls.del("snc_dtok")}}}catch(_){}}
 
+/* ---------- About Us (visible only after login) ---------- */
+function vAbout(){
+ const P=["Welcome to Super Net Cafe &amp; Printing Press \u2014 your trusted one-stop destination for fast digital services and high-quality printing. From online government applications, certificates, bill payments, and insurance to custom visiting cards, photo printing, lamination, and commercial press work, we bring every essential service under one roof with speed, accuracy, and care.",
+ "At Super Net Cafe &amp; Printing Press, we make digital work simple and printing effortless. Whether you need urgent online form filling, Aadhaar/PAN services, or crisp, vibrant prints for your business and personal milestones, our team delivers reliable service you can count on every single day.",
+ "Super Net Cafe &amp; Printing Press combines modern digital convenience with precision printing. We serve individuals, students, and businesses with fast online solutions, documentation support, and top-notch print quality\u2014all at affordable prices."];
+ $("box").innerHTML='<div class="c ab"><h2>\u2139\uFE0F About Us</h2>'+P.map(t=>'<p>'+t+'</p>').join("")+'</div>'}
+
 /* ---------- shop ---------- */
 function go(x){HOME=false;VIEW=x;render();window.scrollTo(0,0)}
 function showShop(){HOME=false;VIEW="shop";render();window.scrollTo(0,0)}
 function showHome(sec){HOME=true;VIEW="shop";render();const t=sec&&$(sec);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});else window.scrollTo(0,0)}
-function render(){const L=$("landing"),home=HOME&&VIEW=="shop";if(L)L.style.display=home?"":"none";drawTop();if(home){$("box").innerHTML="";return}({shop:vShop,details:vDetails,mine:vMine,staff:vStaff,profile:()=>(CU?vProfile():vXProfile()),att:vAtt,done:()=>{}})[VIEW]()}
+function render(){const L=$("landing"),home=HOME&&VIEW=="shop";if(L)L.style.display=home?"":"none";drawTop();if(home){$("box").innerHTML="";return}({shop:vShop,details:vDetails,mine:vMine,staff:vStaff,profile:()=>(CU?vProfile():vXProfile()),att:vAtt,about:vAbout,done:()=>{}})[VIEW]()}
 function cnt(){return CAT.reduce((a,x)=>a+(Q[x.id]||0),0)}
 function cardBtn(x){return Q[x.id]>0?'<div class="q"><button onclick="chg(\''+esc(x.id)+'\',-1)" aria-label="less">−</button><b id="q_'+esc(x.id)+'">'+Q[x.id]+'</b><button onclick="chg(\''+esc(x.id)+'\',1)" aria-label="more">+</button></div>':'<button class="add full" style="width:calc(100% - 16px)" onclick="chg(\''+esc(x.id)+'\',1)">Add to cart</button>'}
 function vShop(){$("box").innerHTML='<div class="lay"><div class="lc"><div class="c"><b>1. Choose products</b><div class="ctl" id="ctl"></div><div id="cat" class="grid" style="margin-top:10px"></div><div id="pg" class="pgw"></div><div class="mu" id="oth" style="margin-top:10px">Need something that is not listed? <a href="#" onclick="proceed(true);return false">Type it at checkout</a>.</div></div></div><div class="rc"><div class="c" id="cartbox" style="margin-top:14px"></div></div></div>';drawCat();drawCart()}
@@ -935,9 +942,9 @@ body.li .ft{margin-bottom:6px}
 const box=$("box"),head=document.createElement("div"),dock=document.createElement("div");
 head.id="clay";dock.id="dock";box.before(head);document.body.append(dock);
 let last="";
-const acts=()=>{const shop=["🛍️","Products",showShop,"shop"],lo=["🚪","Logout",()=>logout(),"logout","lo"],me=["👤","Profile",profile,"profile"];
- return ST?[shop,["🧾","Staff work",()=>go("staff"),"staff"],["🗓️","Attendance",attendance,"att"],["➕","New order",()=>{location.href="manage.html#new"},"neworder","no"],["🧰","Manage",()=>{location.href="manage.html"},"manage"],lo]
- :[shop,["📋","My requests",myReq,"mine"],["🛒","Cart ("+qtyAll()+")",gotoCart,"cart"],me,lo]};
+const acts=()=>{const shop=["🛍️","Products",showShop,"shop"],lo=["🚪","Logout",()=>logout(),"logout","lo"],me=["👤","Profile",profile,"profile"],ab=["ℹ️","About Us",()=>go("about"),"about"];
+ return ST?[shop,ab,["🧾","Staff work",()=>go("staff"),"staff"],["🗓️","Attendance",attendance,"att"],["➕","New order",()=>{location.href="manage.html#new"},"neworder","no"],["🧰","Manage",()=>{location.href="manage.html"},"manage"],lo]
+ :[shop,ab,["📋","My requests",myReq,"mine"],["🛒","Cart ("+qtyAll()+")",gotoCart,"cart"],me,lo]};
  const btn=(a,cur)=>{const b=document.createElement("button"),i=document.createElement("i");b.type="button";i.textContent=a[0];b.append(i,a[1]);if(a[3]===cur)b.className="on";if(a[4])b.classList.add(a[4]);b.onclick=()=>a[2]();return b};
 function paint(){
  const u=CU||ST||DL;if(!u){head.textContent="";dock.textContent="";last="";return}
@@ -1072,4 +1079,52 @@ if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventList
 .lb.lw .lwi{display:grid;place-items:center;width:100%;aspect-ratio:1/1;max-height:130px;border-radius:16px;background:color-mix(in srgb,var(--bd) 45%,var(--card));overflow:hidden}
 .lb.lw .lwi img{width:100%;height:100%;object-fit:contain;padding:12px;box-sizing:border-box}.lb.lw .lwi i{font-size:54px;width:auto;height:auto}
 .lsr{display:block;width:100%;max-width:520px;margin:4px 0 12px;padding:11px 14px;border-radius:99px}.lb.lw>b{font-size:14px;line-height:1.25}.lb.lw>small{font-size:11.5px}</style>
+<style id="about-css">
+.ab{max-width:860px;margin:14px auto!important;padding:22px clamp(16px,3vw,32px) 10px!important;border-left:6px solid var(--or)!important}
+.ab h2{margin:0 0 14px;font-size:clamp(22px,3.2vw,30px);color:var(--navy)}
+.ab h2:after{content:"";display:block;width:46px;height:4px;border-radius:3px;background:var(--or);margin-top:8px}
+.ab p{margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--tx)}
+.ab p:first-of-type{font-size:17px;font-weight:600}
+body.li .nav .top>button.n-about{order:5}
+</style>
+<style id="glossy-svc">
+/* Our Services: modern glossy icons */
+.sg .wcb{--c1:#6366f1;--c2:#3730a3;position:relative;gap:2px;padding:18px 8px 14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--c1) 28%,var(--bd));
+ background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--c1) 9%,var(--card)));box-shadow:0 8px 20px -14px var(--c2),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .22s,box-shadow .22s,border-color .22s}
+.sg .wcb::after{display:none}
+.sg .wcb:hover,.sg .wcb:focus-visible{transform:translateY(-6px);border-color:var(--c1);box-shadow:0 20px 30px -14px var(--c2),inset 0 1px 0 rgba(255,255,255,.8);outline:none}
+.sg .wcb>span{position:relative;overflow:hidden;display:grid;place-items:center;width:64px;height:64px;margin:0 0 8px;font-size:31px;line-height:1;border-radius:22px;
+ background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.35),transparent 45%),linear-gradient(145deg,var(--c1),var(--c2));
+ box-shadow:0 12px 20px -8px var(--c2),inset 0 2px 3px rgba(255,255,255,.75),inset 0 -6px 10px rgba(0,0,0,.28);transition:transform .25s}
+.sg .wcb>span::before{content:"";position:absolute;left:5%;right:5%;top:3%;height:46%;border-radius:20px 20px 60% 60%/20px 20px 22px 22px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.05));pointer-events:none}
+.sg .wcb>span::after{content:"";position:absolute;left:-30%;top:-60%;width:40%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(25deg) translateX(-160%);pointer-events:none}
+.sg .wcb>span{text-shadow:0 3px 5px rgba(0,0,0,.35);filter:saturate(1.05)}
+.sg .wcb:hover>span,.sg .wcb:focus-visible>span{transform:scale(1.1) rotate(-4deg)}
+.sg .wcb:hover>span::after{transform:rotate(25deg) translateX(520%);transition:transform .8s}
+.sg .wcb:nth-child(1){--c1:#fb7185;--c2:#be123c}.sg .wcb:nth-child(2){--c1:#a78bfa;--c2:#6d28d9}.sg .wcb:nth-child(3){--c1:#fbbf24;--c2:#ea580c}
+.sg .wcb:nth-child(4){--c1:#38bdf8;--c2:#1d4ed8}.sg .wcb:nth-child(5){--c1:#e879f9;--c2:#a21caf}.sg .wcb:nth-child(6){--c1:#34d399;--c2:#047857}
+.sg .wcb:nth-child(7){--c1:#a3e635;--c2:#4d7c0f}.sg .wcb:nth-child(8){--c1:#22d3ee;--c2:#0e7490}.sg .wcb:nth-child(9){--c1:#f472b6;--c2:#9d174d}
+.sg .wcb:nth-child(10){--c1:#818cf8;--c2:#3730a3}.sg .wcb:nth-child(11){--c1:#2dd4bf;--c2:#0f766e}.sg .wcb:nth-child(12){--c1:#fb923c;--c2:#c2410c}
+@media(max-width:520px){.sg .wcb>span{width:56px;height:56px;font-size:27px;border-radius:19px}}
+@media(prefers-reduced-motion:reduce){.sg .wcb,.sg .wcb>span,.sg .wcb>span::after{transition:none}.sg .wcb:hover{transform:none}}
+.sg .wcb>span.pic{width:100px;height:100px;margin-bottom:8px;background:none;box-shadow:none;overflow:visible;border-radius:0;filter:none}
+.sg .wcb>span.pic::before,.sg .wcb>span.pic::after{display:none}
+.sg .wcb>span.pic img{width:100%;height:100%;object-fit:cover;display:block;border-radius:22px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25));transition:transform .25s}
+.sg .wcb:hover>span.pic{transform:none}.sg .wcb:hover>span.pic img{transform:scale(1.07)}
+@media(max-width:520px){.sg .wcb>span.pic{width:84px;height:84px}}
+</style>
+<script>
+/* Our Services images: upload svc1.png ... svc10.png (or .webp/.jpg) next to index.html; tile order = left to right. Missing file = glossy emoji icon stays. */
+(function(){const X=["png","webp","jpg"];document.querySelectorAll(".sg .wcb").forEach((t,i)=>{const sp=t.querySelector("span");if(!sp)return;
+ (function try1(k){if(k>=X.length)return;const im=new Image();im.onload=()=>{sp.className="pic";sp.replaceChildren(im);im.alt=""};im.onerror=()=>try1(k+1);im.src="svc"+(i+1)+"."+X[k]})(0)})})();
+</script>
+<script>
+/* Sublimation / Offset / Multicolor / Screen printing info popups */
+function prInfo(k){const D={
+sub:["👕","सब्लिमेशन प्रिंटिंग","Sublimation Printing",[["क्या है","इसमें खास सब्लिमेशन स्याही और ट्रांसफर पेपर से डिज़ाइन छापकर हीट प्रेस की गर्मी से पॉलिएस्टर कपड़े या कोटेड सतह पर चढ़ाया जाता है।","c1"],["खासियत","रंग चटख और फोटो जैसी क्वालिटी। प्रिंट सतह में समा जाता है, इसलिए आसानी से उतरता नहीं और ऊपर से उभार महसूस नहीं होता। एक-एक पीस भी बन जाता है।","c2"],["क्या-क्या छपता है","कस्टम मग, टी-शर्ट, फोटो फ्रेम, कीचेन, मोबाइल कवर, माउस पैड, कुशन आदि।","c3"],["ध्यान दें","सफेद या हल्के रंग की पॉलिएस्टर/कोटेड चीज़ों पर सबसे अच्छा आता है; 100% कॉटन पर पक्का नहीं चढ़ता।","c4"]],/sublim/i],
+off:["📰","ऑफसेट प्रिंटिंग","Offset Printing",[["क्या है","इसमें डिज़ाइन की प्लेट से स्याही पहले रबर ब्लैंकेट पर और फिर कागज़ पर छपती है। हज़ारों कॉपी एक जैसी क्वालिटी में तैयार होती हैं।","c1"],["खासियत","बड़ी संख्या में प्रति पीस लागत बहुत कम पड़ती है। टेक्स्ट तीखा और रंग एक जैसे आते हैं, और अलग-अलग तरह के कागज़ पर छप सकता है।","c2"],["क्या-क्या छपता है","बिल बुक, लेटर पैड, लिफाफे, ब्रोशर, कैटलॉग, पैम्फलेट, विज़िटिंग व वेडिंग कार्ड, कैलेंडर आदि।","c3"],["ध्यान दें","प्लेट बनाने का खर्च लगता है, इसलिए बहुत कम संख्या में डिजिटल प्रिंट सस्ता पड़ सकता है।","c4"]],/offset/i],
+multi:["🎨","मल्टीकलर प्रिंटिंग","Multicolor Printing",[["क्या है","एक से अधिक रंगों में प्रिंटिंग। CMYK (सायन, मैजेंटा, पीला, काला) के मेल से या खास स्पॉट रंग जोड़कर पूरी रंगीन डिज़ाइन तैयार होती है।","c1"],["खासियत","फोटो, ग्रेडिएंट और ब्रांड के रंग साफ आते हैं। आकर्षक और ध्यान खींचने वाला लुक मिलता है।","c2"],["किसके लिए सही","फ्लायर, ब्रोशर, कैटलॉग, पोस्टर, पैकेजिंग, लेबल, मेन्यू और वेडिंग कार्ड।","c3"],["ध्यान दें","रंग बढ़ने पर लागत थोड़ी बढ़ती है। सटीक रंग चाहिए तो डिज़ाइन फाइल या रंग कोड साथ दें।","c4"]],/multi/i]}[k];if(!D)return;
+ openM('<div class="pb"><div class="pb-h"><span>'+D[0]+'</span><h2>'+D[1]+'</h2><p>'+D[2]+'</p></div><div class="pb-c" style="margin-top:14px"><div class="pb-b">'+D[3].map(x=>'<div class="pb-p '+x[2]+'"><em>'+x[0]+'</em><span>'+x[1]+'</span></div>').join("")+'</div></div><button class="wc-b" style="margin-top:14px" onclick="prOrder(\''+k+'\')">'+D[0]+' '+D[2]+' ऑर्डर / जानकारी</button></div>');window.PRRX=D[4]}
+function prOrder(k){const rx=window.PRRX;closeM();const c=[...new Set(CAT.map(catOf))].find(x=>rx&&rx.test(x));CATSEL=c||"All";showShop()}
+</script>
 </body></html>
