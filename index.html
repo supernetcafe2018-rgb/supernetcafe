@@ -437,7 +437,8 @@ function olArt(i){const PAL=[["#0ea5e9","#2563eb"],["#64748b","#334155"],["#06b6
  /*21 echallan*/R(66,18,36,82,W,12)+'<circle cx="84" cy="36" r="8" fill="#ef4444"/><circle cx="84" cy="58" r="8" fill="#fbbf24"/><circle cx="84" cy="80" r="8" fill="#22c55e"/>'+R(112,46,40,52,W,5)+R(118,56,28,4,c,2,.5)+R(118,66,22,4,c,2,.5)+T(132,90,'₹',14,c),
  /*22 life cert*/'<circle cx="78" cy="42" r="13" fill="#fff"/><path d="M54 90c0-26 48-26 48 0z" fill="#fff"/>'+R(106,34,44,58,W,5)+'<path d="M116 62l8 8 15-17" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+R(114,80,28,3,c,2,.4),
  /*23 forms*/R(52,22,96,76,W,9)+R(52,22,96,15,c,9,.4)+'<circle cx="62" cy="30" r="2.5" fill="'+c+'"/><circle cx="70" cy="30" r="2.5" fill="'+c+'"/><circle cx="78" cy="30" r="2.5" fill="'+c+'"/>'+R(62,46,76,8,c,3,.25)+R(62,60,76,8,c,3,.25)+R(62,76,32,11,c,4)+'<path d="M128 66v24l6-6 5 12 5-2-5-12h9z" fill="#fff" stroke="'+c+'" stroke-width="2" stroke-linejoin="round"/>'];
- return '<svg viewBox="0 0 200 120" role="img" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ol_g'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+PAL[i][0]+'"/><stop offset="1" stop-color="'+PAL[i][1]+'"/></linearGradient></defs><rect width="200" height="120" fill="url(#ol_g'+i+')"/><circle cx="18" cy="104" r="42" fill="#fff" opacity=".1"/><circle cx="188" cy="12" r="32" fill="#fff" opacity=".1"/>'+G[i]+'</svg>'}
+ const a=PAL[i][0],b=PAL[i][1];
+ return '<svg viewBox="0 0 200 120" role="img" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ol_g'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient><radialGradient id="ol_r'+i+'" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="ol_s'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="ol_f'+i+'" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".35"/></filter></defs><rect width="200" height="120" fill="url(#ol_g'+i+')"/><g fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1"><path d="M-10 90L90 -10M10 130L130 10M50 130L170 10M90 130L210 10"/></g><circle cx="18" cy="104" r="42" fill="#fff" opacity=".1"/><circle cx="188" cy="12" r="32" fill="#fff" opacity=".12"/><ellipse cx="100" cy="112" rx="52" ry="7" fill="#000" opacity=".18"/><circle cx="100" cy="60" r="52" fill="url(#ol_r'+i+')"/><circle cx="100" cy="60" r="52" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/><g filter="url(#ol_f'+i+')" transform="translate(100 60) scale(1.08) translate(-100 -60)">'+G[i]+'</g><path d="M0 0h200v44C140 30 70 34 0 52z" fill="url(#ol_s'+i+')"/><g fill="#fff"><path d="M30 24l2.2 5.8 5.8 2.2-5.8 2.2L30 40l-2.2-5.8L22 32l5.8-2.2z" opacity=".9"/><path d="M172 84l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" opacity=".8"/><circle cx="168" cy="40" r="2" opacity=".6"/><circle cx="36" cy="82" r="2.4" opacity=".5"/></g></svg>'}
 function olInfo(){const X=[["फोटो","Photo"],["फोटोकॉपी","Photocopy"],["लेमिनेशन","Lamination"],["आय प्रमाण पत्र","Aay Pramaan Patra"],["निवास प्रमाण पत्र","Niwas Pramaan Patra"],["जाति प्रमाण पत्र","Jati Pramaan Patra"],["राशन कार्ड आवेदन","Ration Card Apply"],["पैन कार्ड – नया एवं संशोधन","Pan Card - New &amp; Correction"],["पासपोर्ट आवेदन","Passport"],["पी.सी.सी. / पुलिस क्लीयरेंस सर्टिफिकेट","PCC"],["चरित्र प्रमाण पत्र","Character Certificate"],["ऑनलाइन एफ.आई.आर.","Online FIR"],["ड्राइविंग लाइसेंस","Driving License"],["बिजली बिल भुगतान","Bijli Bill Payment"],["बीमा प्रीमियम भुगतान","Insurance Premium"],["दोपहिया एवं चारपहिया वाहन बीमा","Two Wheeler &amp; Four Wheeler Insurance"],["स्वास्थ्य बीमा","Health Insurance"],["आधार कार्ड प्रिंट","Aadhar Card Print"],["आयुष्मान कार्ड","Ayushman Card"],["आभा कार्ड आवेदन एवं प्रिंट","ABHA Card Apply &amp; Print"],["श्रम विभाग पंजीकरण एवं नवीनीकरण / लेबर कार्ड","Shram Vibhag Registration &amp; Renewal"],["ई-चालान भुगतान","e-Challan Payment"],["पेंशनभोगियों के लिए जीवन प्रमाण पत्र","Life Certificate for Pensioner"],["सभी प्रकार के ऑनलाइन फॉर्म भरना आदि","Online Form Filling etc."]];
  openM('<div class="pb"><div class="pb-h"><span>🌐</span><h2>ऑनलाइन सर्विसेज़</h2><p>सरकारी आवेदन, प्रमाण पत्र, बिल भुगतान और बहुत कुछ</p></div><div class="ol-g">'+X.map((x,i)=>'<div class="ol-t"><div class="ol-a">'+olArt(i)+'</div><div class="ol-b"><i class="ol-n">'+(i+1)+'</i><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div></div>').join('')+'</div><button class="wc-b" onclick="olOrder()" style="margin-top:14px">🌐 Online Services देखें / ऑर्डर करें</button></div>')}
 /* ---------- Insurance (info popup) ---------- */
@@ -476,7 +477,7 @@ function info(id){const x=CAT.find(p=>p.id==id);if(!x)return;
  '<button class="full" onclick="chg(\''+esc(x.id)+'\',1);closeM()">Add to cart</button>')}
 
 /* ---------- auth ---------- */
-const AU={login:["Welcome <br><em>back.</em>","Login to book orders, track your work and see your history."],signup:["Join <br><em>our shop.</em>","Create your free account in a minute and order printing online."],forgot:["No <br><em>worries.</em>","Send a reset request and the shop will help you get back in."]};
+const AU={login:["Welcome <br><em>back.</em>","One sign-in for everyone \u2014 book orders, track your work and see your history.<span class=\"au-r\"><i>\u{1F464} Customer</i><i>\u{1F3EA} Shopkeeper</i><i>\u{1F6E0}\uFE0F Staff</i><i>\u{1F6E1}\uFE0F Admin</i></span>"],signup:["Join <br><em>our shop.</em>","Create your free account in a minute and order printing online."],forgot:["No <br><em>worries.</em>","Send a reset request and the shop will help you get back in."]};
 function togPw(el){const i=el.parentNode.querySelector("input");i.type=i.type=="password"?"text":"password";el.textContent=i.type=="password"?"\u{1F441}":"\u{1F648}"}
 function auth(tab){if(HOME){HOME=false;render()}
  const eye='<span class="eye" onclick="togPw(this)">\u{1F441}</span>';
@@ -1127,4 +1128,58 @@ multi:["🎨","मल्टीकलर प्रिंटिंग","Multicolor
  openM('<div class="pb"><div class="pb-h"><span>'+D[0]+'</span><h2>'+D[1]+'</h2><p>'+D[2]+'</p></div><div class="pb-c" style="margin-top:14px"><div class="pb-b">'+D[3].map(x=>'<div class="pb-p '+x[2]+'"><em>'+x[0]+'</em><span>'+x[1]+'</span></div>').join("")+'</div></div><button class="wc-b" style="margin-top:14px" onclick="prOrder(\''+k+'\')">'+D[0]+' '+D[2]+' ऑर्डर / जानकारी</button></div>');window.PRRX=D[4]}
 function prOrder(k){const rx=window.PRRX;closeM();const c=[...new Set(CAT.map(catOf))].find(x=>rx&&rx.test(x));CATSEL=c||"All";showShop()}
 </script>
+<style id="svc-2rows">
+/* Our Services: 12 boxes in exactly 2 lines */
+@media(min-width:901px){.sg{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}}
+/* tablet / phone: still 2 lines, swipe sideways for the rest */
+@media(max-width:900px){.sg{display:grid!important;grid-template-columns:none!important;grid-template-rows:repeat(2,auto)!important;grid-auto-flow:column!important;grid-auto-columns:148px!important;gap:10px!important;
+ overflow-x:auto;padding:8px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+ .sg .wcb{scroll-snap-align:start}}
+@media(max-width:520px){.sg{grid-auto-columns:128px!important}}
+</style>
+<style id="spatial-auth">
+/* ===== Spatial UI (glass + depth) for Sign in / Sign up / Forgot — all user types ===== */
+.ov:has(.au){background:radial-gradient(900px 500px at 20% 15%,rgba(124,58,237,.45),transparent 60%),radial-gradient(800px 500px at 85% 85%,rgba(249,115,22,.40),transparent 60%),rgba(6,12,30,.55);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);perspective:1400px}
+.md:has(>.au){max-width:900px;border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.38));-webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%);border:1px solid rgba(255,255,255,.7);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25),0 2px 4px rgba(10,20,50,.12),0 24px 48px -12px rgba(10,20,50,.45),0 60px 100px -30px rgba(30,64,175,.45);animation:spIn .7s cubic-bezier(.2,.9,.2,1) both}
+@keyframes spIn{from{opacity:0;transform:translateY(30px) rotateX(10deg) scale(.95)}to{opacity:1;transform:none}}
+.au{min-height:520px}
+.au::before,.au::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);z-index:0;pointer-events:none;animation:spFloat 9s ease-in-out infinite alternate}
+.au::before{width:240px;height:240px;left:-60px;top:-60px;background:rgba(124,58,237,.35)}
+.au::after{width:220px;height:220px;left:30%;bottom:-90px;background:rgba(249,115,22,.30);animation-delay:-4s}
+@keyframes spFloat{to{transform:translate(30px,24px) scale(1.15)}}
+.au-b{background:linear-gradient(150deg,rgba(37,99,235,.80),rgba(30,27,100,.88) 55%,rgba(124,58,237,.78));box-shadow:inset 1.5px 0 0 rgba(255,255,255,.45),inset 0 1.5px 0 rgba(255,255,255,.4),-18px 0 40px -12px rgba(11,42,91,.5)}
+.au-b::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 70% 18%,rgba(255,255,255,.28),transparent 65%),radial-gradient(240px 240px at 85% 90%,rgba(251,146,60,.35),transparent 70%)}
+.au-e{background:linear-gradient(180deg,rgba(253,186,116,.9),rgba(249,115,22,.85));filter:blur(.3px);box-shadow:0 0 40px rgba(249,115,22,.55)}
+.au-t{text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.au-t small{color:#fed7aa;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:inline-block;padding:5px 11px;border-radius:99px;letter-spacing:.2em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.au-r{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.au-r i{font-style:normal;font-size:11px;font-weight:700;color:#fff;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.au-f{z-index:3}
+.au-h{font-weight:800;letter-spacing:-.3px}
+.au label{font-weight:700;color:var(--mu)}
+.au input{display:block;width:100%;margin-top:6px;border:1px solid rgba(255,255,255,.75);border-radius:16px;padding:13px 40px 13px 16px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ box-shadow:inset 0 2px 5px rgba(15,23,42,.10),0 1px 0 rgba(255,255,255,.8);transition:box-shadow .25s,transform .25s,background .25s}
+.au input:focus{border-color:rgba(249,115,22,.7);background:rgba(255,255,255,.85);transform:translateY(-1px);box-shadow:inset 0 1px 3px rgba(15,23,42,.08),0 0 0 4px rgba(249,115,22,.22),0 10px 22px -10px rgba(249,115,22,.5)}
+.au .eye{right:12px;bottom:12px}
+.au .pill{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:14px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#1e3a8a 55%,#6d28d9);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -3px 8px rgba(0,0,20,.25),0 14px 26px -10px rgba(30,64,175,.75);transition:transform .2s,box-shadow .2s}
+.au .pill::after{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0))}
+.au .pill:hover{transform:translateY(-2px) scale(1.01);filter:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -3px 8px rgba(0,0,20,.25),0 20px 32px -10px rgba(30,64,175,.85)}
+.au .pill:active{transform:translateY(1px)}
+.au .err{border-radius:14px}
+/* header / side-menu login buttons: glass pill */
+.hl-login{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.4)!important;background:linear-gradient(135deg,rgba(59,130,246,.95),rgba(30,58,138,.95))!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 10px 20px -8px rgba(30,64,175,.7)!important}
+.top .hl-login{background:linear-gradient(135deg,rgba(139,92,246,.95),rgba(76,29,149,.95))!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 10px 20px -8px rgba(91,33,182,.7)!important}
+@media(prefers-color-scheme:dark){
+ .md:has(>.au){background:linear-gradient(145deg,rgba(30,41,80,.72),rgba(15,23,42,.5));border-color:rgba(255,255,255,.18);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25),0 24px 48px -12px rgba(0,0,0,.7),0 60px 100px -30px rgba(79,70,229,.5)}
+ .au input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}.au input:focus{background:rgba(255,255,255,.14)}
+}
+@media(max-width:700px){
+ .md:has(>.au){max-width:440px;border-radius:28px}
+ .au-t,.au.su .au-t{background:linear-gradient(150deg,rgba(37,99,235,.9),rgba(76,29,149,.9));border-bottom:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4)}
+ .au::before,.au::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){.md:has(>.au),.au::before,.au::after{animation:none}}
+</style>
 </body></html>
