@@ -605,7 +605,7 @@ function chg(id,d){Q[id]=Math.max(0,Math.min(10000,(Q[id]||0)+d));if(!Q[id])dele
 function total(){return Math.round(CAT.reduce((a,x)=>a+(Q[x.id]||0)*x.rate,0)*100)/100}
 function lines(){return CAT.filter(x=>Q[x.id]>0)}
 function drawCart(){const b=$("cartbox");if(!b)return;const L=lines();const lay=b.closest(".lay");if(lay)lay.classList.toggle("nc",!L.length);if(LOADING){b.innerHTML='<b>\u{1F6D2} Your cart</b><div class="mu">Loading…</div>';return}
- b.innerHTML='<b>\u{1F6D2} Your cart'+(L.length?' ('+cnt()+')':'')+'</b>'+(L.length?'<div class="sum" style="margin-top:6px">'+L.map(x=>'<div class="l"><div style="flex:1;min-width:0"><div style="word-break:break-word">'+esc(x.name)+'</div><div class="ci"><span class="q2"><button onclick="chg(\''+esc(x.id)+'\',-1)" aria-label="less">−</button><b>'+Q[x.id]+'</b><button onclick="chg(\''+esc(x.id)+'\',1)" aria-label="more">+</button></span><button class="rm" onclick="chg(\''+esc(x.id)+'\',-Q[\''+esc(x.id)+'\'])">Remove</button></div></div><span>'+inr(x.rate*Q[x.id])+'</span></div>').join("")+
+ b.innerHTML='<b>\u{1F6D2} Your cart'+(L.length?' ('+cnt()+')':'')+'</b>'+(L.length?'<div class="sum" style="margin-top:6px">'+L.map(x=>'<div class="l"><div style="flex:1;min-width:0"><div style="word-break:break-word">'+esc(x.name)+'</div><div class="ci"><button onclick="chg(\''+esc(x.id)+'\',-1)">−</button><b>'+Q[x.id]+'</b><button onclick="chg(\''+esc(x.id)+'\',1)">+</button><button class="rm" onclick="chg(\''+esc(x.id)+'\',-Q[\''+esc(x.id)+'\'])">Remove</button></div></div><span>'+inr(x.rate*Q[x.id])+'</span></div>').join("")+
  '<div class="l" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:8px"><b>Total</b><b>'+inr(total())+'</b></div></div><button class="full" style="margin-top:8px" onclick="proceed()">Proceed to checkout →</button>'+
  (CU||ST||DL?'':'<div class="mu" style="margin-top:8px">Tip: <a href="#" onclick="auth(\'login\');return false">Login</a> to save your details and see your requests. You can also continue as guest.</div>')
  :'<div class="mu" style="margin-top:6px">Your cart is empty. Tap “Add to cart” on a product. Need something that is not listed? <a href="#" onclick="proceed(true);return false">Type it at checkout</a>.</div>')}
@@ -1239,43 +1239,6 @@ document.addEventListener("pointerout",function(e){var t=e.target.closest&&e.tar
 .sg .wcb>span.pic{width:min(100px,100%);height:auto;aspect-ratio:1/1;margin-bottom:8px}
 @media(max-width:900px){.sg{gap:8px!important}.sg .wcb{padding:10px 3px 8px!important;font-size:10px;line-height:1.2;border-radius:14px!important}.sg .wcb>span.pic{margin-bottom:5px}.sg .wcb>span:not(.pic){width:38px;height:38px;font-size:20px;border-radius:13px;margin-bottom:5px}}
 @media(max-width:520px){.sg{gap:5px!important}.sg .wcb{padding:7px 2px 6px!important;font-size:8.5px;border-radius:11px!important}.sg .wcb>span.pic img{border-radius:10px}}
-</style>
-<style id="smoked-cart">
-/* ===== Cart: Smoked Optical Glass stepper (3 chambers: − | count | +, orange cap) ===== */
-.q,.q2{--cap1:#fbbf24;--cap2:#d97706;position:relative;display:flex;align-items:stretch;height:46px;padding:3px;border-radius:99px;isolation:isolate;overflow:hidden;
- background:linear-gradient(180deg,rgba(52,60,80,.96),rgba(14,18,32,.98) 55%,rgba(8,11,22,.99));
- border:1.5px solid rgba(255,255,255,.30);
- box-shadow:inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -10px 16px rgba(0,0,0,.5),inset 0 0 22px rgba(120,140,200,.10),0 12px 24px -8px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.45);
- -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
-.q2{display:inline-flex;width:132px;margin:0}
-.q::before,.q2::before{content:"";position:absolute;left:8%;right:8%;top:2px;height:42%;border-radius:99px;background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none;z-index:2}
-.q button,.q2 button{flex:0 0 auto;width:40px!important;height:100%!important;border-radius:99px!important;padding:0;font-size:20px!important;font-weight:600;line-height:1;color:#e5ebf7!important;background:transparent!important;border:0!important;box-shadow:none!important;cursor:pointer;transition:background .2s,transform .15s,box-shadow .25s;z-index:1}
-.q button:first-child:hover,.q2 button:first-child:hover{background:rgba(255,255,255,.10)!important}
-.q button:active,.q2 button:active{transform:scale(.88)}
-.q b,.q2 b{flex:1;display:grid;place-items:center;min-width:34px;color:#fff;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(255,255,255,.25);border-left:1px solid rgba(255,255,255,.10);border-right:1px solid rgba(0,0,0,.35);animation:qPop .32s cubic-bezier(.2,1.6,.4,1)}
-@keyframes qPop{from{transform:scale(.6);opacity:.4}to{transform:none;opacity:1}}
-/* orange cap on the + side, softly diffused into the smoke */
-.q button:last-child,.q2 button:nth-child(3){color:#fff!important;text-shadow:0 1px 3px rgba(120,53,15,.6);
- background:radial-gradient(circle at 70% 40%,var(--cap1),var(--cap2) 70%)!important;
- box-shadow:-14px 0 16px -2px rgba(217,119,6,.55),0 0 18px rgba(245,158,11,.6),inset 0 1.5px 1px rgba(255,255,255,.5)!important}
-.q button:last-child:hover,.q2 button:nth-child(3):hover{filter:brightness(1.12);box-shadow:-16px 0 20px -2px rgba(217,119,6,.7),0 0 24px rgba(245,158,11,.8),inset 0 1.5px 1px rgba(255,255,255,.5)!important}
-.q{margin:0 8px 8px;height:48px}
-.q2 button:first-child{width:38px!important}
-.ci{gap:10px;margin-top:8px;flex-wrap:wrap}
-/* nav / header Cart button: same smoked glass with an orange count cap */
-.hl-cart{position:relative;overflow:hidden;color:#fff!important;border:1.5px solid rgba(255,255,255,.30)!important;
- background:linear-gradient(180deg,rgba(52,60,80,.96),rgba(10,14,28,.98))!important;
- box-shadow:inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -8px 12px rgba(0,0,0,.45),0 10px 20px -8px rgba(0,0,0,.6)!important;border-radius:99px!important;padding-right:6px!important}
-.hl-cart::before{content:"";position:absolute;left:10%;right:10%;top:2px;height:40%;border-radius:99px;background:linear-gradient(rgba(255,255,255,.2),transparent);pointer-events:none}
-.hl-cart b,.nav .top .hl-cart b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:99px!important;background:radial-gradient(circle at 70% 40%,#fbbf24,#d97706 72%)!important;color:#fff!important;font-size:13px;padding:0 7px!important;margin-left:6px;box-shadow:-10px 0 14px -2px rgba(217,119,6,.55),0 0 14px rgba(245,158,11,.65),inset 0 1.5px 1px rgba(255,255,255,.5);text-shadow:0 1px 2px rgba(120,53,15,.6)}
-body:not(.li) .nav .top .hl-cart{background:linear-gradient(180deg,rgba(52,60,80,.96),rgba(10,14,28,.98))!important;border-radius:99px!important;margin:6px 6px;padding:8px 8px 8px 16px!important}
-.p .add{position:relative;overflow:hidden;height:46px;border-radius:99px!important;color:#fff;font-weight:800;letter-spacing:.2px;border:1.5px solid rgba(255,255,255,.30)!important;
- background:linear-gradient(90deg,rgba(14,18,32,.98) 0,rgba(22,28,46,.98) 55%,rgba(180,95,6,.95) 88%,#f59e0b 100%)!important;
- box-shadow:inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -10px 16px rgba(0,0,0,.45),0 12px 24px -8px rgba(0,0,0,.6)!important;transition:transform .15s,box-shadow .25s}
-.p .add::before{content:"";position:absolute;left:8%;right:8%;top:2px;height:42%;border-radius:99px;background:linear-gradient(rgba(255,255,255,.2),transparent);pointer-events:none}
-.p .add:hover{transform:translateY(-2px);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.45),0 16px 28px -8px rgba(245,158,11,.55)!important}
-.p .add:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){.q b,.q2 b{animation:none}}
 </style>
 <script id="lv-late">
 (function(){
