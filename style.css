@@ -159,3 +159,12 @@ body:has(#side) h2,body:has(#side) h3,body:has(#side) h4{color:var(--tx)}
 @media(prefers-reduced-motion:reduce){.g.kdg .k,.g.kdg .k:hover{transition:none;transform:none}}
 /* stock boxes: edit button + sort bar */
 .stbar{gap:14px;align-items:flex-end}.sbx.lw{border-top-color:var(--bad)}.sbx .ra{margin-top:6px}.sbx .ra button{padding:5px 10px}
+
+/* ===== v53: manage dashboard boxes — amounts never overflow the box ===== */
+.g.kdg .k{min-width:0;container-type:inline-size}
+.g.kdg .k b{
+  font-size:clamp(17px,1.6vw,30px);          /* fallback: no container-query support */
+  font-size:clamp(16px,12.5cqw,30px);        /* scales with the box width */
+  white-space:nowrap;max-width:100%;
+  overflow:hidden;text-overflow:clip;
+}
