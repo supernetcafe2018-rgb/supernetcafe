@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Super Net Cafe &amp; Printing Press</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="logout.css?v=1"><script src="logout.js?v=1"></script>
+<link rel="stylesheet" href="upload.css?v=1"><script src="upload.js?v=1"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b2a5b"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Super Net Cafe">
 <style>:root{--navy:#0b2a5b;--or:#f97316;--bg:#f3f5f9;--card:#fff;--tx:#1b2433;--mu:#6b7686;--ok:#15803d;--bd:#e1e5ec}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1422;--card:#16203a;--tx:#e8edf6;--mu:#9aa6bb;--ok:#4ade80;--bd:#27335a}}
@@ -218,7 +220,7 @@ function lvDom(inp,sc,it){var root=document.querySelector(sc);if(!root)return;va
 </script>
 <script>
 const who=n=>'<button class="hl-login um" onclick="userMenu()">\u{1F464} '+esc(n)+' ▾</button>';
-function userMenu(){openM('<b>\u{1F464} '+esc(CU?CU.name:DL.name)+'</b><button class="full" style="margin-top:12px" onclick="closeM();'+(CU?'profile()':'dealerProfile()')+'">Profile</button><button class="full ghost" style="margin-top:8px" onclick="closeM();logout()">Logout</button>')}
+function userMenu(){openM('<b>\u{1F464} '+esc(CU?CU.name:DL.name)+'</b><button class="full" style="margin-top:12px" onclick="closeM();'+(CU?'profile()':'dealerProfile()')+'">Profile</button><div style="margin-top:8px">'+lgoHTML("closeM();logout()")+'</div>')}
 function dealerProfile(){openM('<b>Shopkeeper profile</b><p>Name: <b>'+esc(DL.name)+'</b><br>Shopkeeper ID: <b>'+esc(DL.login)+'</b></p><div class="mu">Contact the shop to change these details.</div>')}
 function cancelReq(id){openM('<b>Cancel order REQ-'+id+'?</b><p class="mu">This cannot be undone. If you already paid, contact the shop for a refund.</p><button class="full" style="background:#b91c1c" onclick="doCancel('+id+')">Yes, cancel order</button><button class="full ghost" style="margin-top:8px" onclick="closeM()">Keep order</button><div class="err" id="cxe"></div>')}
 async function doCancel(id){try{if(!await rpc("my_order_cancel",{p_token:DL?DT:CT,p_id:id})){$("cxe").textContent="This order can no longer be cancelled. Please call the shop.";return}closeM();myReq()}catch(_){$("cxe").textContent="Could not cancel. Please try again."}}
@@ -260,7 +262,7 @@ function drawTop(){let h="";const TR='<a class="hl-track" href="track.html">\u{1
  if(lg){const u=CU||DL||ST;
   h=(ST?'':'<button class="um-b'+on("profile")+'" onclick="umGo(\'profile\')">\u{1F464} <span>'+esc(u.name)+'</span></button>')+(ST?'':'<button class="n-req'+on("mine")+'" onclick="umGo(\'myReq\')">\u{1F4CB} My Request</button>')+TR+'<button class="n-about'+on("about")+'" onclick="umGo(\'about\')">\u2139\uFE0F About Us</button>';
   if(ST)h+='<button class="'+on("staff").trim()+'" onclick="staffPanel()">\u{1F465} Staff panel</button><button class="'+on("att").trim()+'" onclick="attendance()">\u{1F5D3}\uFE0F Attendance</button><a href="manage.html#new">\u{2795} New order</a><a href="manage.html">\u{1F9F0} Manage</a>';
-  else h+=CB;h+='<button class="lo" onclick="umGo(\'logout\')">\u{1F6AA} Logout</button>'}
+  else h+=CB;h+=lgoHTML("umGo(\'logout\')","lt")}
  else h=TR+CB+'<button class="hl-login" onclick="auth(\'login\')">\u{1F512} Login</button><button class="n-about'+on("about")+'" onclick="umGo(\'about\')">\u2139\uFE0F About Us</button>';
  $("top").innerHTML=h;
  const q=(c,b)=>{const e=document.querySelector(".nav ."+c);e&&e.classList.toggle("on",b)};q("n-home",HOME&&VIEW=="shop");q("n-prod",!HOME&&VIEW=="shop")}
@@ -618,7 +620,7 @@ function vDetails(){const d={name:CU?CU.name:(DL?DL.name:""),mobile:CU?CU.mobile
  '<label>Your name *<input id="name" maxlength="80" autocomplete="name" value="'+esc(d.name)+'"></label>'+
  '<label>Mobile number * (10 digits)<input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel" value="'+esc(d.mobile)+'" oninput="pay()"></label>'+
  '<label>Address<input id="address" maxlength="200" autocomplete="street-address" value="'+esc(d.address)+'"></label>'+
- '<label>Attach files (optional) – design, photo, PDF, CorelDRAW etc. Up to 3 files, 20 MB each<input id="fpick" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.rar,.cdr,.ai,.psd,.eps,.svg" onchange="pickFiles(this)"></label><div id="flist" style="margin:-4px 0 10px"></div>'+
+ '<label>Attach files (optional) – design, photo, PDF, CorelDRAW etc. Up to 3 files, 20 MB each<input id="fpick" type="file" data-upl-manual="1" data-upl-label="Upload files" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.rar,.cdr,.ai,.psd,.eps,.svg" onchange="pickFiles(this)"></label><div id="flist" style="margin:-4px 0 10px"></div>'+
  '<label>Description<textarea id="details" rows="3" maxlength="1000" placeholder="Size, colour, design and other details">'+esc(d.details)+'</textarea></label>'+
  '<label>Needed by (date)<input id="deadline" type="date" value="'+esc(d.deadline)+'"></label></div>'+
  '<div class="hp"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>'+
@@ -633,14 +635,14 @@ function vDetails(){const d={name:CU?CU.name:(DL?DL.name:""),mobile:CU?CU.mobile
 let FILES=[];const FEXT=["jpg","jpeg","png","webp","gif","pdf","doc","docx","xls","xlsx","ppt","pptx","txt","csv","zip","rar","cdr","ai","psd","eps","svg"],FMAX=20*1024*1024;
 const fsz=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
 function readB64(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=()=>no(r.error);r.readAsDataURL(f)})}
-async function pickFiles(inp){const er=$("err");if(er)er.textContent="";const msgs=[];
+async function pickFiles(inp){const er=$("err");if(er)er.textContent="";const msgs=[],n0=FILES.length;uplBusy(inp);
  for(const f of Array.from(inp.files)){const ext=(f.name.split(".").pop()||"").toLowerCase();
   if(FILES.length>=3){msgs.push("Only 3 files can be attached.");break}
   if(!FEXT.includes(ext)){msgs.push(f.name+": this file type is not allowed.");continue}
   if(f.size>FMAX){msgs.push(f.name+" is bigger than 20 MB. Please send it on WhatsApp (8005007742).");continue}
   if(f.size<1){msgs.push(f.name+" is empty.");continue}
   try{FILES.push({name:f.name,type:f.type,size:f.size,b64:await readB64(f)})}catch(_){msgs.push("Could not read "+f.name)}}
- inp.value="";drawFiles();if(msgs.length&&$("err"))$("err").textContent=msgs.join(" ")}
+ inp.value="";drawFiles();if(msgs.length&&$("err"))$("err").textContent=msgs.join(" ");if(FILES.length>n0)uplOk(inp);else uplErr(inp,"Not added")}
 function rmFile(i){FILES.splice(i,1);drawFiles()}
 function drawFiles(){const l=$("flist");if(!l)return;l.innerHTML=FILES.map((f,i)=>'<div class="l" style="display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;padding:3px 0"><span style="word-break:break-all">\u{1F4CE} '+esc(f.name)+' <span class="mu">('+fsz(f.size)+')</span></span><button class="rm" onclick="rmFile('+i+')">Remove</button></div>').join("")}
 function saveDet(){if(!$("name"))return;LASTDET={name:v("name"),mobile:v("mobile"),address:v("address"),other:v("other"),details:v("details"),deadline:v("deadline"),payamt:v("payamt"),utr:v("utr")}}
@@ -954,7 +956,7 @@ let last="";
 const acts=()=>{const shop=["🛍️","Products",showShop,"shop"],lo=["🚪","Logout",()=>logout(),"logout","lo"],me=["👤","Profile",profile,"profile"],ab=["ℹ️","About Us",()=>go("about"),"about"];
  return ST?[shop,ab,["🧾","Staff work",()=>go("staff"),"staff"],["🗓️","Attendance",attendance,"att"],["➕","New order",()=>{location.href="manage.html#new"},"neworder","no"],["🧰","Manage",()=>{location.href="manage.html"},"manage"],lo]
  :[shop,ab,["📋","My requests",myReq,"mine"],["🛒","Cart ("+qtyAll()+")",gotoCart,"cart"],me,lo]};
- const btn=(a,cur)=>{const b=document.createElement("button"),i=document.createElement("i");b.type="button";i.textContent=a[0];b.append(i,a[1]);if(a[3]===cur)b.className="on";if(a[4])b.classList.add(a[4]);b.onclick=()=>a[2]();return b};
+ const btn=(a,cur)=>{if(a[4]=="lo")return lgoBtn(a[2],"lt sm");const b=document.createElement("button"),i=document.createElement("i");b.type="button";i.textContent=a[0];b.append(i,a[1]);if(a[3]===cur)b.className="on";if(a[4])b.classList.add(a[4]);b.onclick=()=>a[2]();return b};
 function paint(){
  const u=CU||ST||DL;if(!u){head.textContent="";dock.textContent="";last="";return}
  const cur=HOME&&VIEW=="shop"?"home":VIEW,h=new Date().getHours(),list=acts();

@@ -83,7 +83,7 @@ const HID=["new","stock","att","dealers","staff","note","pay"],IC={dash:"🏠",o
   ini=(U.name||"?").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(),
   vt=(tabs.find(t=>t[0]==view)||["",""])[1],nw=new Date().toLocaleString("en-IN",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
  A.innerHTML=`<div id="top"><button class="s" onclick="sbt()">☰ Menu</button><b>Super Net Cafe</b></div><div id="sbk" class="${SBO?"on":""}" onclick="sbt(false)"></div>
- <div id="side" class="${SBO?"open":""}"><div class="sb-h"><span class="av">SN</span><div><b>Super Net Cafe</b><small>Management control</small></div></div>${nav}<a class="lo" onclick="logoutAll()">🚪 Logout</a>
+ <div id="side" class="${SBO?"open":""}"><div class="sb-h"><span class="av">SN</span><div><b>Super Net Cafe</b><small>Management control</small></div></div>${nav}${lgoHTML("logoutAll()","lt")}
  <div class="sb-f"><div class="sb-p"><small>Last backup</small><b>${S.lastBackup||"never"}</b></div><div class="sb-u"><span class="av">${e(ini)}</span><div><b>${e(U.name)}</b><small>${e(U.role)}</small></div></div></div></div>
  <div id="main"><div class="tb"><div><small>Super Net Cafe · Admin dashboard</small><b>${vt}</b></div><div class="tbr"><span class="chip">${nw}</span><span class="av">${e(ini)}</span></div></div>${V[view]()}</div>`;
 }
