@@ -1,0 +1,43 @@
+/* Animated Upload button ("Upload V2"): idle pill -> progress sweep -> green pill with drawn check mark.
+   upload.js swaps every <input type="file"> for this button (the real input stays, hidden). */
+.upl-in{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden;padding:0!important;border:0!important;margin:0!important}
+.upl.upl.upl{
+  --u1:#4f46e5;--u2:#7c3aed;--uok:#138a45;--uerr:#dc2626;
+  position:relative;display:flex!important;align-items:center;justify-content:center;width:100%;max-width:340px;min-width:170px;height:48px;
+  margin:6px 0 4px!important;padding:0 24px!important;border:0!important;border-radius:99px!important;color:#fff!important;
+  font:700 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:.2px;cursor:pointer;
+  background:linear-gradient(135deg,var(--u1),var(--u2))!important;
+  box-shadow:0 0 0 0 rgba(255,255,255,0),0 10px 22px -10px rgba(79,70,229,.85)!important;
+  transition:background .4s,box-shadow .4s,transform .18s!important;-webkit-tap-highlight-color:transparent;
+}
+.upl.upl.upl:hover{transform:translateY(-1px)!important;filter:none!important}
+.upl.upl.upl:active{transform:scale(.97)!important}
+.upl:focus-visible{outline:3px solid rgba(124,58,237,.45);outline-offset:3px}
+.upl .uf{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.upl .up{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.3)}
+.upl .uc{position:relative;display:flex;align-items:center;gap:10px;transition:opacity .25s,transform .3s}
+.upl .ut{white-space:nowrap}
+.upl .ua{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.upl .uk{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;opacity:0}
+
+/* hover: arrow floats up */
+.upl:hover .ua{animation:uplFloat .9s ease-in-out infinite}
+/* busy: sweep + arrow flies up */
+.upl[data-s=busy]{cursor:progress}
+.upl[data-s=busy] .up{animation:uplFill 1.5s cubic-bezier(.2,.7,.3,1) forwards}
+.upl[data-s=busy] .ua{animation:uplSend .7s ease-in infinite}
+/* ok: green pill with white ring, check is drawn */
+.upl.upl.upl[data-s=ok]{background:var(--uok)!important;box-shadow:0 0 0 4px #fff,0 12px 26px -8px rgba(19,138,69,.75)!important;animation:uplPop .5s ease-out}
+.upl[data-s=ok] .uc{opacity:0;transform:scale(.85)}
+.upl[data-s=ok] .up{width:100%;opacity:0;transition:opacity .4s}
+.upl[data-s=ok] .uk{opacity:1;animation:uplDraw .45s .15s ease-out forwards}
+/* error */
+.upl.upl.upl[data-s=err]{background:var(--uerr)!important;box-shadow:0 10px 22px -10px rgba(220,38,38,.8)!important;animation:uplShake .45s}
+
+@keyframes uplFill{from{width:0}to{width:88%}}
+@keyframes uplSend{0%{transform:translateY(7px);opacity:0}45%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+@keyframes uplFloat{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
+@keyframes uplDraw{to{stroke-dashoffset:0}}
+@keyframes uplPop{0%{transform:scale(.94)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes uplShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.upl,.upl *{animation-duration:.01s!important}}
