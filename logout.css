@@ -1,0 +1,35 @@
+/* Animated Log Out button (person runs into the door). Used everywhere: logout.js builds the markup.
+   Dark style by default, .lt = light style (for dark/purple backgrounds), .sm = compact (bottom dock). */
+.lgo.lgo.lgo.lgo{
+  --lgo-bg:#141a33;--lgo-fg:#fff;--lgo-bd:#2c3566;--lgo-door:#4f7cff;--lgo-in:#dbe4ff;--lgo-man:#93b4ff;
+  display:inline-flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;
+  width:100%;min-width:140px;box-sizing:border-box;margin:6px 0 0!important;padding:11px 18px!important;
+  border:2px solid var(--lgo-bd)!important;border-radius:12px!important;background:var(--lgo-bg)!important;color:var(--lgo-fg)!important;
+  font:700 17px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:.2px;text-align:left;
+  box-shadow:0 6px 16px -8px rgba(10,14,40,.7)!important;cursor:pointer;overflow:hidden;
+  transition:transform .15s,box-shadow .15s,background .15s!important;-webkit-tap-highlight-color:transparent;order:99;
+}
+.lgo.lgo.lgo.lgo.lt{--lgo-bg:#fff;--lgo-fg:#141a33;--lgo-bd:#e4e8f7;--lgo-door:#3b5bdb;--lgo-in:#c7d2fe;--lgo-man:#4c6ef5;box-shadow:0 6px 18px -8px rgba(0,0,0,.55)!important}
+.lgo.lgo.lgo.lgo.sm{width:auto;min-width:0;margin:0 0 0 2px!important;padding:5px 10px 5px 12px!important;gap:8px!important;border-width:1.5px!important;border-radius:99px!important;font-size:12px!important;flex-direction:row!important}
+.lgo.lgo.lgo.lgo:hover,.lgo.lgo.lgo.lgo:focus-visible,.lgo.lgo.lgo.lgo.go{transform:translateY(-1px)!important;filter:none!important;background:var(--lgo-bg)!important;color:var(--lgo-fg)!important;box-shadow:0 10px 22px -8px rgba(10,14,40,.8)!important;outline:none}
+.lgo.lgo.lgo.lgo:active{transform:scale(.97)!important}
+.lgo.lgo.lgo.lgo::after{content:none!important;display:none!important}
+.lgo span{white-space:nowrap}
+.lgo svg{flex:none;width:46px;height:34px;overflow:visible}
+.lgo.sm svg{width:36px;height:27px}
+.lgo .dr{fill:var(--lgo-in)}
+.lgo .dl{fill:var(--lgo-door);transform-box:fill-box;transform-origin:left center}
+.lgo .dk{fill:#fff}
+.lgo .mn{stroke:var(--lgo-man);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lgo .mn circle{fill:var(--lgo-man);stroke:none}
+.lgo .lg1,.lgo .lg2{transform-origin:11px 21px}
+
+/* run into the door on hover / keyboard focus / click */
+.lgo:hover .dl,.lgo:focus-visible .dl,.lgo.go .dl{animation:lgoDoor 1.1s ease-in-out forwards}
+.lgo:hover .pp,.lgo:focus-visible .pp,.lgo.go .pp{animation:lgoRun 1.1s ease-in forwards}
+.lgo:hover .lg1,.lgo:focus-visible .lg1,.lgo.go .lg1{animation:lgoLeg .22s linear infinite alternate}
+.lgo:hover .lg2,.lgo:focus-visible .lg2,.lgo.go .lg2{animation:lgoLeg .22s linear infinite alternate-reverse}
+@keyframes lgoDoor{0%,20%{transform:scaleX(1)}55%,100%{transform:scaleX(.22)}}
+@keyframes lgoRun{0%,10%{transform:translateX(0) scale(1);opacity:1}75%{transform:translateX(17px) scale(1);opacity:1}100%{transform:translateX(24px) scale(.55);opacity:0}}
+@keyframes lgoLeg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@media(prefers-reduced-motion:reduce){.lgo .dl,.lgo .pp,.lgo .lg1,.lgo .lg2{animation:none!important}}
