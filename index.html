@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="logout.css?v=1"><script src="logout.js?v=1"></script>
 <link rel="stylesheet" href="upload.css?v=1"><script src="upload.js?v=1"></script>
+<script>/* safe fallback: if logout.js is missing, plain buttons still work */window.lgoHTML=window.lgoHTML||function(c,k){return '<button type="button" class="lo" onclick="'+c.replace(/"/g,"&quot;")+'">\u{1F6AA} Log Out</button>'};window.lgoBtn=window.lgoBtn||function(f){var b=document.createElement("button");b.type="button";b.textContent="Log Out";b.onclick=f;return b};</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b2a5b"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Super Net Cafe">
 <style>:root{--navy:#0b2a5b;--or:#f97316;--bg:#f3f5f9;--card:#fff;--tx:#1b2433;--mu:#6b7686;--ok:#15803d;--bd:#e1e5ec}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1422;--card:#16203a;--tx:#e8edf6;--mu:#9aa6bb;--ok:#4ade80;--bd:#27335a}}
