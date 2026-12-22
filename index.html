@@ -1316,4 +1316,13 @@ ordLoad();setInterval(ordLoad,30000);document.addEventListener("visibilitychange
 new MutationObserver(visShow).observe($("top"),{childList:true});
 </script>
 <style>.nav{flex-wrap:wrap}.nav .n-vis{order:999;margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-self:center;padding:4px 8px}.nav .n-vis b{white-space:nowrap;font-size:12.5px;color:#fff;background:#0b2a5b;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:7px 11px}</style>
+<style>
+/* v78: Important Website - ek line me 8 box */
+#lib .lg:has(.lw){grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:10px}
+#lib .lg .lb.lw{padding:8px 8px 10px;min-width:0}
+#lib .lg .lb.lw .lwi{height:96px!important}
+#lib .lg .lb.lw>b{font-size:13px}
+@media(max-width:900px){#lib .lg:has(.lw){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:600px){#lib .lg:has(.lw){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
 </body></html>
