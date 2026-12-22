@@ -30,7 +30,7 @@ button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd);f
 .p .i{padding:8px;flex:1}.p .n{font-weight:600;font-size:14px;line-height:1.25;word-break:break-word}.p .r{color:var(--or);font-weight:700}.p .u{color:var(--mu);font-size:12px}
 .p .add{margin:0 8px 8px;padding:9px}.q{display:flex;align-items:center;justify-content:space-between;margin:0 8px 8px}.q button{width:34px;height:34px;padding:0;font-size:18px;border-radius:50%}.q b{min-width:28px;text-align:center}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}.err{color:#b91c1c;margin-top:8px}.sum div.l{display:flex;justify-content:space-between;gap:8px;padding:4px 0;align-items:center}
-.ci{display:flex;align-items:center;gap:6px;margin-top:4px}.ci button{width:26px;height:26px;padding:0;font-size:15px;border-radius:50%}
+.ci{display:flex;align-items:center;gap:6px;margin-top:4px}.ci button{width:26px;height:26px;padding:0;font-size:15px;border-radius:50%}input.qin{width:68px!important;margin:0!important;padding:5px 4px!important;text-align:center;font-weight:700}
 .rm{background:transparent!important;color:#b91c1c!important;padding:2px 6px!important;width:auto!important;border-radius:6px!important;font-size:12px!important}
 #qr{text-align:center;background:#fff;padding:10px;border-radius:10px;display:inline-block;color:#111}a.btn{display:block;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:11px;text-decoration:none;font-weight:700;margin-top:8px}
 .ov{position:fixed;inset:0;background:rgba(5,10,25,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}.ov.on{display:flex}
@@ -493,7 +493,7 @@ let GX=0;function galT(e){const t=e.changedTouches[0];if(e.type=="touchstart")GX
 function info(id){const x=CAT.find(p=>p.id==id);if(!x)return;
  openM(gal(imgsOf(x))+'<h3 style="margin:10px 0 0">'+esc(x.name)+'</h3><div><span style="color:var(--or);font-weight:700">'+inr(x.rate)+'</span> <span class="mu">'+(x.unit?'per '+esc(x.unit):'')+'</span></div>'+
  '<div style="margin-top:10px;font-weight:600">Product details</div><div class="desc">'+(x.description?esc(x.description):'<span class="mu">No details added for this product yet. Please call 800-500-7742 to ask.</span>')+'</div>'+
- '<button class="full" onclick="chg(\''+esc(x.id)+'\',1);closeM()">Add to cart</button>')}
+ '<label>Quantity<input id="mq" type="number" inputmode="numeric" min="1" max="10000" value="'+(Q[x.id]||1)+'"></label><button class="full" onclick="addQ(\''+esc(x.id)+'\')">Add to cart</button>')}
 
 /* ---------- auth ---------- */
 const AU={login:["Welcome <br><em>back.</em>","One sign-in for everyone \u2014 book orders, track your work and see your history.<span style=\"display:block;margin-top:16px;font-weight:700\">Auto Gmail Sender Gmail Id:<br><span style=\"color:#ffb366;overflow-wrap:anywhere\">supernetcafeweb@gmail.com</span></span>"],signup:["Join <br><em>our shop.</em>","Create your free account in a minute and order printing online."],forgot:["No <br><em>worries.</em>","Get an OTP on your email and set a new password."]};
@@ -588,8 +588,19 @@ function go(x){HOME=false;VIEW=x;render();window.scrollTo(0,0)}
 function showShop(){HOME=false;VIEW="shop";render();window.scrollTo(0,0)}
 function showHome(sec){HOME=true;VIEW="shop";render();const t=sec&&$(sec);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});else window.scrollTo(0,0)}
 function render(){const L=$("landing"),home=HOME&&VIEW=="shop";if(L)L.style.display=home?"":"none";drawTop();if(home){$("box").innerHTML="";return}({shop:vShop,details:vDetails,mine:vMine,staff:vStaff,profile:()=>(CU?vProfile():vXProfile()),att:vAtt,about:vAbout,done:()=>{}})[VIEW]()}
+// Manual quantity entry (limit 1-10000, same as the database)
+function qin(id){return '<input class="qin" type="number" inputmode="numeric" min="1" max="10000" step="1" aria-label="quantity" data-q="'+esc(id)+'" value="'+Q[id]+'" onfocus="this.select()" oninput="typeQ(this)" onchange="this.value=Q[this.dataset.q]||1" onkeydown="if(event.key==\'Enter\')this.blur()">'}
+// updates totals in place, so the box being typed in is not redrawn
+function typeQ(el){const id=el.dataset.q,n=Math.min(10000,Math.floor(+el.value));if(!(n>=1))return;Q[id]=n;saveCart();const x=CAT.find(p=>p.id==id);
+ document.querySelectorAll("[data-q]").forEach(i=>{if(i!==el&&i.dataset.q==id)i.value=n});
+ if(x)document.querySelectorAll("[data-a]").forEach(a=>{if(a.dataset.a==id)a.textContent=inr(x.rate*n)});
+ document.querySelectorAll("[data-tot]").forEach(a=>a.textContent=inr(total()));
+ document.querySelectorAll("[data-cn]").forEach(a=>a.textContent=cnt());
+ drawTop();if(typeof paint=="function")paint();
+ if(VIEW=="details"&&!payEdited&&$("payamt")){$("payamt").value=total()||"";pay()}}
+function addQ(id){const n=Math.min(10000,Math.floor(+$("mq").value));if(!(n>=1))return $("mq").focus();chg(id,n-(Q[id]||0));closeM()}
 function cnt(){return CAT.reduce((a,x)=>a+(Q[x.id]||0),0)}
-function cardBtn(x){return Q[x.id]>0?'<div class="q"><button onclick="chg(\''+esc(x.id)+'\',-1)" aria-label="less">−</button><b id="q_'+esc(x.id)+'">'+Q[x.id]+'</b><button onclick="chg(\''+esc(x.id)+'\',1)" aria-label="more">+</button></div>':'<button class="add full" style="width:calc(100% - 16px)" onclick="chg(\''+esc(x.id)+'\',1)">Add to cart</button>'}
+function cardBtn(x){return Q[x.id]>0?'<div class="q"><button onclick="chg(\''+esc(x.id)+'\',-1)" aria-label="less">−</button>'+qin(x.id)+'<button onclick="chg(\''+esc(x.id)+'\',1)" aria-label="more">+</button></div>':'<button class="add full" style="width:calc(100% - 16px)" onclick="chg(\''+esc(x.id)+'\',1)">Add to cart</button>'}
 function vShop(){$("box").innerHTML='<div class="lay"><div class="lc"><div class="c"><b>1. Choose products</b>'+lvBox("sq","Search products…",SQRY,"SQRY=this.value;PAGE=1;drawCat()")+'<div class="ctl" id="ctl"></div><div id="cat" class="grid" style="margin-top:10px"></div><div id="pg" class="pgw"></div><div class="mu" id="oth" style="margin-top:10px">Need something that is not listed? <a href="#" onclick="proceed(true);return false">Type it at checkout</a>.</div></div></div><div class="rc"><div class="c" id="cartbox" style="margin-top:14px"></div></div></div>';drawCat();drawCart()}
 const catOf=x=>(x.category||"").trim()||"Other";
 function drawCtl(){const c=$("ctl");if(!c)return;if(LOADING||!CAT.length){c.innerHTML="";return}
@@ -616,8 +627,8 @@ function chg(id,d){Q[id]=Math.max(0,Math.min(10000,(Q[id]||0)+d));if(!Q[id])dele
 function total(){return Math.round(CAT.reduce((a,x)=>a+(Q[x.id]||0)*x.rate,0)*100)/100}
 function lines(){return CAT.filter(x=>Q[x.id]>0)}
 function drawCart(){const b=$("cartbox");if(!b)return;const L=lines();const lay=b.closest(".lay");if(lay)lay.classList.toggle("nc",!L.length);if(LOADING){b.innerHTML='<b>\u{1F6D2} Your cart</b><div class="mu">Loading…</div>';return}
- b.innerHTML='<b>\u{1F6D2} Your cart'+(L.length?' ('+cnt()+')':'')+'</b>'+(L.length?'<div class="sum" style="margin-top:6px">'+L.map(x=>'<div class="l"><div style="flex:1;min-width:0"><div style="word-break:break-word">'+esc(x.name)+'</div><div class="ci"><button onclick="chg(\''+esc(x.id)+'\',-1)">−</button><b>'+Q[x.id]+'</b><button onclick="chg(\''+esc(x.id)+'\',1)">+</button><button class="rm" onclick="chg(\''+esc(x.id)+'\',-Q[\''+esc(x.id)+'\'])">Remove</button></div></div><span>'+inr(x.rate*Q[x.id])+'</span></div>').join("")+
- '<div class="l" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:8px"><b>Total</b><b>'+inr(total())+'</b></div></div><button class="full" style="margin-top:8px" onclick="proceed()">Proceed to checkout →</button>'+
+ b.innerHTML='<b>\u{1F6D2} Your cart'+(L.length?' (<span data-cn>'+cnt()+'</span>)':'')+'</b>'+(L.length?'<div class="sum" style="margin-top:6px">'+L.map(x=>'<div class="l"><div style="flex:1;min-width:0"><div style="word-break:break-word">'+esc(x.name)+'</div><div class="ci"><button onclick="chg(\''+esc(x.id)+'\',-1)">−</button>'+qin(x.id)+'<button onclick="chg(\''+esc(x.id)+'\',1)">+</button><button class="rm" onclick="chg(\''+esc(x.id)+'\',-Q[\''+esc(x.id)+'\'])">Remove</button></div></div><span data-a="'+esc(x.id)+'">'+inr(x.rate*Q[x.id])+'</span></div>').join("")+
+ '<div class="l" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:8px"><b>Total</b><b data-tot>'+inr(total())+'</b></div></div><button class="full" style="margin-top:8px" onclick="proceed()">Proceed to checkout →</button>'+
  (CU||ST||DL?'':'<div class="mu" style="margin-top:8px">Tip: <a href="#" onclick="auth(\'login\');return false">Login</a> to save your details and see your requests. You can also continue as guest.</div>')
  :'<div class="mu" style="margin-top:6px">Your cart is empty. Tap “Add to cart” on a product. Need something that is not listed? <a href="#" onclick="proceed(true);return false">Type it at checkout</a>.</div>')}
 function proceed(other){if(!lines().length&&!other)return;go("details")}
@@ -656,7 +667,7 @@ function rmFile(i){FILES.splice(i,1);drawFiles()}
 function drawFiles(){const l=$("flist");if(!l)return;l.innerHTML=FILES.map((f,i)=>'<div class="l" style="display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;padding:3px 0"><span style="word-break:break-all">\u{1F4CE} '+esc(f.name)+' <span class="mu">('+fsz(f.size)+')</span></span><button class="rm" onclick="rmFile('+i+')">Remove</button></div>').join("")}
 function saveDet(){if(!$("name"))return;LASTDET={name:v("name"),mobile:v("mobile"),address:v("address"),other:v("other"),details:v("details"),deadline:v("deadline"),payamt:v("payamt"),utr:v("utr")}}
 function drawSummary(){const L=lines(),t=total(),s=$("sum");if(!s)return;
- s.innerHTML=(L.length?L.map(x=>'<div class="l"><span>'+esc(x.name)+' × '+Q[x.id]+'</span><span>'+inr(x.rate*Q[x.id])+'</span></div>').join("")+'<div class="l" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:6px"><b>Total</b><b>'+inr(t)+'</b></div>':'<div class="mu">No products in cart. Add a product, or describe your need in Description.</div>')+
+ s.innerHTML=(L.length?L.map(x=>'<div class="l" style="align-items:center"><span>'+esc(x.name)+' × '+qin(x.id)+'</span><span data-a="'+esc(x.id)+'">'+inr(x.rate*Q[x.id])+'</span></div>').join("")+'<div class="l" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:6px"><b>Total</b><b data-tot>'+inr(t)+'</b></div>':'<div class="mu">No products in cart. Add a product, or describe your need in Description.</div>')+
  '<button class="ghost sm" style="margin-top:8px" onclick="saveDet();go(\'shop\')">Edit cart</button>';
  $("paybox").style.display=L.length?"block":"none";$("pmu").style.display=UPI?"":"none";if(!payEdited&&$("payamt"))$("payamt").value=t||"";pay()}
 const isUpi=()=>!!UPI&&!!document.querySelector('input[name=pm][value=UPI]:checked');
