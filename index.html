@@ -755,7 +755,13 @@ const _auth=doAuth;doAuth=async function(k){let ac=null;try{ac=new(window.AudioC
 const _out=logout;logout=async function(){const n=whoNow();if(n)fx("out","👋<br>Goodbye<br>"+esc(n));await _out();document.body.classList.remove("isstaff")};
 const _top=drawTop;drawTop=function(){_top();document.body.classList.toggle("isstaff",!!ST)};
 let LIB=[],LKIND="software",LCAT="",LQ="",LQR="";
-async function openLib(k){LKIND=k;LCAT="";LQ="";LQR="";const l=$("lib");l.hidden=false;l.innerHTML="Loading…";try{LIB=await rpc("links_list",{})||[];drawLib()}catch(_){l.innerHTML='<p>Could not load. <button onclick="$(\'lib\').hidden=true">Close</button></p>'}}
+/* v80: saved list turant dikhao, nayi list peeche se lao */
+let LCACHE=null,LBUSY=null;try{LCACHE=JSON.parse(localStorage.getItem("snc_links"))}catch(_){}
+const libKey=a=>JSON.stringify((a||[]).map(x=>Object.assign({},x,{visits:0})).sort((x,y)=>x.id-y.id));
+function libFetch(){return LBUSY||(LBUSY=rpc("links_list",{}).then(r=>{LCACHE=r||[];try{localStorage.setItem("snc_links",JSON.stringify(LCACHE))}catch(_){}return LCACHE}).finally(()=>{LBUSY=null}))}
+async function openLib(k){LKIND=k;LCAT="";LQ="";LQR="";const l=$("lib");l.hidden=false;const old=LCACHE;if(old){LIB=old;drawLib()}else l.innerHTML="Loading\u2026";
+ try{const r=await libFetch();if(!old||libKey(old)!==libKey(r)){LIB=r;if(!l.hidden)drawLib()}}catch(_){if(!old)l.innerHTML='<p>Could not load. <button onclick="$(\'lib\').hidden=true">Close</button></p>'}}
+window.addEventListener("load",()=>setTimeout(()=>libFetch().catch(()=>{}),1500));
 function libSort(a){return a.slice().sort((x,y)=>(y.visits||0)-(x.visits||0)||String(x.title).localeCompare(String(y.title)))}
 function libVisit(id){const x=LIB.find(l=>l.id==id);if(x)x.visits=(x.visits||0)+1;try{rpc("link_visit",{p_id:id}).catch(()=>{})}catch(_){}setTimeout(()=>{if(!$("lib").hidden)drawLib()},400)}
 function drawLib(){const A=LKIND=="website"?libSort(LIB.filter(x=>x.kind==LKIND)):LIB.filter(x=>x.kind==LKIND),C=[...new Set(A.map(x=>x.category).filter(Boolean))],L=A.filter(x=>(!LCAT||x.category==LCAT)&&(!LQ||(x.title+" "+(x.description||"")+" "+(x.category||"")).toLowerCase().includes(LQ))),fq=document.activeElement&&document.activeElement.id=="lq",cp=fq?document.activeElement.selectionStart:0;
