@@ -1306,9 +1306,10 @@ new MutationObserver(()=>emailCard()).observe($("box"),{childList:true});
 <script>
 /* v75: total visitors (ek browser = din me ek baar) */
 let VIS=null;
-function visShow(){const t=$("top");if(VIS==null||!t||t.querySelector(".n-vis"))return;const s=document.createElement("span");s.className="n-vis";s.style.cssText="order:99;margin-left:auto;white-space:nowrap;font-weight:700;padding:7px 12px;border:1px solid currentColor;border-radius:99px";s.textContent="\u{1F465} Total Visitors: "+VIS.toLocaleString("en-IN");t.appendChild(s)}
+function visShow(){const n=document.querySelector(".nav");if(VIS==null||!n||n.querySelector(".n-vis"))return;const s=document.createElement("span");s.className="n-vis";s.textContent="\u{1F465} Total Visitors: "+VIS.toLocaleString("en-IN");n.appendChild(s)}
 (async()=>{const d=new Date().toDateString();let n=true;try{n=localStorage.getItem("snc_visit")!==d}catch(_){}
  try{const c=await rpc("visit_count",{p_new:n});if(c==null)return;VIS=+c;try{localStorage.setItem("snc_visit",d)}catch(_){}visShow()}catch(_){}})();
 new MutationObserver(visShow).observe($("top"),{childList:true});
 </script>
+<style>.nav .n-vis{order:999;margin-left:auto;flex:none;white-space:nowrap;font-weight:700;font-size:13px;padding:7px 12px;color:#fff;background:#0b2a5b;border:1px solid rgba(255,255,255,.45);border-radius:99px;align-self:center}@media(min-width:900px){.nav{position:relative;padding-right:200px!important}.nav .n-vis{position:absolute;right:10px;top:50%;transform:translateY(-50%)}}</style>
 </body></html>
