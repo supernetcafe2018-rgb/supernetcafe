@@ -1306,10 +1306,14 @@ new MutationObserver(()=>emailCard()).observe($("box"),{childList:true});
 <script>
 /* v75: total visitors (ek browser = din me ek baar) */
 let VIS=null;
-function visShow(){const n=document.querySelector(".nav");if(VIS==null||!n||n.querySelector(".n-vis"))return;const s=document.createElement("span");s.className="n-vis";s.textContent="\u{1F465} Total Visitors: "+VIS.toLocaleString("en-IN");n.appendChild(s)}
+let ORD=null;
+function visShow(){const n=document.querySelector(".nav");if(!n)return;let w=n.querySelector(".n-vis");if(!w){w=document.createElement("span");w.className="n-vis";n.appendChild(w)}
+ const p=(t,x)=>x==null?"":"<b>"+t+": "+(+x).toLocaleString("en-IN")+"</b>",h=p("\u{1F4E6} Online Orders",ORD&&ORD.orders)+p("\u2705 Successful Delivered",ORD&&ORD.delivered)+p("\u{1F465} Total Visitors",VIS);if(w.innerHTML!==h)w.innerHTML=h}
+async function ordLoad(){if(document.hidden)return;try{ORD=await rpc("public_order_counts",{});visShow()}catch(_){}}
+ordLoad();setInterval(ordLoad,30000);document.addEventListener("visibilitychange",ordLoad);
 (async()=>{const d=new Date().toDateString();let n=true;try{n=localStorage.getItem("snc_visit")!==d}catch(_){}
  try{const c=await rpc("visit_count",{p_new:n});if(c==null)return;VIS=+c;try{localStorage.setItem("snc_visit",d)}catch(_){}visShow()}catch(_){}})();
 new MutationObserver(visShow).observe($("top"),{childList:true});
 </script>
-<style>.nav .n-vis{order:999;margin-left:auto;flex:none;white-space:nowrap;font-weight:700;font-size:13px;padding:7px 12px;color:#fff;background:#0b2a5b;border:1px solid rgba(255,255,255,.45);border-radius:99px;align-self:center}@media(min-width:900px){.nav{position:relative;padding-right:200px!important}.nav .n-vis{position:absolute;right:10px;top:50%;transform:translateY(-50%)}}</style>
+<style>.nav{flex-wrap:wrap}.nav .n-vis{order:999;margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-self:center;padding:4px 8px}.nav .n-vis b{white-space:nowrap;font-size:12.5px;color:#fff;background:#0b2a5b;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:7px 11px}</style>
 </body></html>
