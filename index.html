@@ -1292,4 +1292,14 @@ document.addEventListener("pointerout",function(e){var t=e.target.closest&&e.tar
 #lib .lb.lw:hover img{transform:scale(1.05)}
 @media(max-width:600px){#lib .lg{gap:10px}#lib .lb.lw .lwi{height:96px!important}}
 </style>
+<script>
+/* v74: profile me email update (sabhi users) */
+const emTok=()=>ST?STK:DL?DT:CT;
+async function emailCard(){const b=$("box");if(VIEW!="profile"||HOME||!b||$("emcard")||!emTok())return;
+ const c=document.createElement("div");c.id="emcard";c.className="c";c.style.cssText="max-width:860px;margin:14px auto";
+ c.innerHTML='<b>\u2709\uFE0F Email</b><input id="em_new" type="email" maxlength="120" placeholder="aapka@gmail.com" style="margin:8px 0"><button class="full" onclick="emailSave()">Email update karein</button><div class="mu" id="em_msg"></div>';
+ b.appendChild(c);try{const m=await rpc("my_email",{p_token:emTok()});if(m&&$("em_new"))$("em_new").value=m}catch(_){}}
+async function emailSave(){const m=$("em_msg");try{await rpc("my_email_set",{p_token:emTok(),p_email:v("em_new")});m.textContent="Email save ho gaya \u2714"}catch(_){m.textContent="Save nahi hua. Sahi email likhein ya dobara login karein."}}
+new MutationObserver(()=>emailCard()).observe($("box"),{childList:true});
+</script>
 </body></html>
