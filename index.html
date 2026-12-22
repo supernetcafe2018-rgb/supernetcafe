@@ -1302,4 +1302,13 @@ async function emailCard(){const b=$("box");if(VIEW!="profile"||HOME||!b||$("emc
 async function emailSave(){const m=$("em_msg");try{await rpc("my_email_set",{p_token:emTok(),p_email:v("em_new")});m.textContent="Email save ho gaya \u2714"}catch(_){m.textContent="Save nahi hua. Sahi email likhein ya dobara login karein."}}
 new MutationObserver(()=>emailCard()).observe($("box"),{childList:true});
 </script>
+<style>.brand,.snchd-b{cursor:pointer}</style><script>document.addEventListener("click",e=>{if(e.target.closest(".brand,.snchd-b")){closeM();const l=$("lib");if(l)l.hidden=true;showHome();drawTop()}});</script>
+<script>
+/* v75: total visitors (ek browser = din me ek baar) */
+let VIS=null;
+function visShow(){const t=$("top");if(VIS==null||!t||t.querySelector(".n-vis"))return;const s=document.createElement("span");s.className="n-vis";s.style.cssText="order:99;margin-left:auto;white-space:nowrap;font-weight:700;padding:7px 12px;border:1px solid currentColor;border-radius:99px";s.textContent="\u{1F465} Total Visitors: "+VIS.toLocaleString("en-IN");t.appendChild(s)}
+(async()=>{const d=new Date().toDateString();let n=true;try{n=localStorage.getItem("snc_visit")!==d}catch(_){}
+ try{const c=await rpc("visit_count",{p_new:n});if(c==null)return;VIS=+c;try{localStorage.setItem("snc_visit",d)}catch(_){}visShow()}catch(_){}})();
+new MutationObserver(visShow).observe($("top"),{childList:true});
+</script>
 </body></html>
