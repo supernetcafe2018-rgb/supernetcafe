@@ -1,7 +1,7 @@
 /* Super Net Cafe service worker: makes the site installable.
    Network-first for the site's own files (always fresh), cache only as an offline fallback.
    Database / API calls (other domains) are never cached. */
-const CACHE = "snc-v72";
+const CACHE = "snc-v73";
 const CORE = ["./", "index.html", "manage.html", "track.html", "style.css", "app.js", "logout.css", "logout.js", "upload.css", "upload.js", "square.css", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

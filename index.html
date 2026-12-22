@@ -496,7 +496,7 @@ function info(id){const x=CAT.find(p=>p.id==id);if(!x)return;
  '<button class="full" onclick="chg(\''+esc(x.id)+'\',1);closeM()">Add to cart</button>')}
 
 /* ---------- auth ---------- */
-const AU={login:["Welcome <br><em>back.</em>","One sign-in for everyone \u2014 book orders, track your work and see your history.<span class=\"au-r\"><i>\u{1F464} Customer</i><i>\u{1F3EA} Shopkeeper</i><i>\u{1F6E0}\uFE0F Staff</i><i>\u{1F6E1}\uFE0F Admin</i></span>"],signup:["Join <br><em>our shop.</em>","Create your free account in a minute and order printing online."],forgot:["No <br><em>worries.</em>","Send a reset request and the shop will help you get back in."]};
+const AU={login:["Welcome <br><em>back.</em>","One sign-in for everyone \u2014 book orders, track your work and see your history.<span style=\"display:block;margin-top:16px;font-weight:700\">Auto Gmail Sender Gmail Id:<br><span style=\"color:#ffb366;overflow-wrap:anywhere\">supernetcafeweb@gmail.com</span></span>"],signup:["Join <br><em>our shop.</em>","Create your free account in a minute and order printing online."],forgot:["No <br><em>worries.</em>","Get an OTP on your email and set a new password."]};
 function togPw(el){const i=el.parentNode.querySelector("input");i.type=i.type=="password"?"text":"password";el.textContent=i.type=="password"?"\u{1F441}":"\u{1F648}"}
 function auth(tab){if(HOME){HOME=false;render()}
  const eye='<span class="eye" onclick="togPw(this)">\u{1F441}</span>';
