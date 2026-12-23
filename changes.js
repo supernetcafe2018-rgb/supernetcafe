@@ -23,3 +23,15 @@ function quick(){const h=document.querySelector(".bp-h");if(!h||document.querySe
   if((v=="note"||v=="software")&&!admin())return;const b=document.createElement("button");b.textContent=t;b.onclick=()=>go(v);q.append(b)});
  card.before(w);w.append(card,q)}
 new MutationObserver(quick).observe(document.body,{childList:true,subtree:true});
+const FIVE=["New Orders","Online Requests","In Process","Pending Deliveries","Pending Payments"];
+function fiveBoxes(){
+ document.querySelectorAll(".kdg .k").forEach(k=>{const i=FIVE.findIndex(n=>k.innerText.includes(n));k.style.order=i<0?10:i});
+ const side=document.getElementById("side");if(!side||side.querySelector(".five")||!side.querySelector("a"))return;
+ let last=side.querySelector("a");
+ FIVE.forEach(n=>{if(n=="Online Requests")return; /* ye sidebar me pehle se hai */
+  const a=document.createElement("a");a.className="five";a.textContent=n;
+  a.onclick=()=>{go("dash");setTimeout(()=>{const k=[...document.querySelectorAll(".kdg .k")].find(x=>x.innerText.includes(n));if(k)k.click()},50)};
+  last.after(a);last=a});
+}
+new MutationObserver(fiveBoxes).observe(document.body,{childList:true,subtree:true});
+fiveBoxes();
