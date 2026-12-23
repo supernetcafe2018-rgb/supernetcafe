@@ -70,8 +70,7 @@ V.dash=function(){
     ["Is Mahine ki Sales",rs(sumOf(O.filter(o=>o.date.startsWith(m)),o=>o.total)),"dd('month')"]].concat(admin()?[["Monthly Profit",rs(mprofit()),"dd('profit')"]]:[]);
   const qa=[["#16a34a","plus","Add<br>Product","go('stock')"],["#0d6efd","list","View<br>Orders","go('orders')"],
     admin()?["#7c2ae8","chart","Sales<br>Report","go('rep')"]:["#7c2ae8","truck","Delivery","go('deliv')"],["#fd8c00","plus","New<br>Order","go('new')"]];
-  return `<div class="ban">${ic("cart")}<div class="bt"><h2>Super Net Cafe &amp; Printing Press</h2><p>Manage Your Store, Track Orders, Grow Business...</p></div><div class="sl2">बेहतर क्वालिटी,<br>किफायती दाम - यही है हमारी पहचान!</div>${PRN}</div>
-  <div class="sts">${cards.map(c=>`<button class="stc" style="--c:${c[0]}" onclick="${c[5]}"><span class="ci">${ic(c[1])}</span><span class="tx"><span>${c[2]}</span><b>${c[3]}</b><small>${c[4]}</small></span><span class="wm">${ic(c[1])}</span></button>`).join("")}</div>
+  return `<div class="sts">${cards.map(c=>`<button class="stc" style="--c:${c[0]}" onclick="${c[5]}"><span class="ci">${ic(c[1])}</span><span class="tx"><span>${c[2]}</span><b>${c[3]}</b><small>${c[4]}</small></span><span class="wm">${ic(c[1])}</span></button>`).join("")}</div>
   <div class="mins">${minis.map(x=>`<button onclick="${x[2]}"><span>${x[0]}</span><b>${x[1]}</b></button>`).join("")}</div>
   <div class="r2">
     <div class="pn"><div class="ph"><h3>${ic("chart")}Sales Overview</h3><select aria-label="Time range" onchange="adDays(+this.value)">${[7,14,30].map(d=>`<option value="${d}"${DAYS==d?" selected":""}>Last ${d} Days</option>`).join("")}</select></div>${lineChart()}</div>
@@ -95,7 +94,7 @@ function shell(){
   const a=(v,i,label,badge)=>`<a class="${view==v?"on":""}" tabindex="0" onclick="go('${v}')" onkeydown="if(event.key=='Enter')this.click()">${ic(i)}<span>${label}</span>${badge?`<em>${badge}</em>`:""}</a>`;
   const sub=[["att","Attendance"]].concat(admin()?[["staff","Staff"],["dealers","Shopkeepers"],["users","All Users"],["exp","Expenses"],["note","Important Note"],["offers","Offers & Email"],["links","Software & Downloads"],["backup","Backup"]]:[["users","All Users"]]);
   const open=SETOPEN||sub.some(s=>s[0]==view);
-  side.innerHTML=`<div class="br">${ic("cart")}<b>Super Net Cafe<br>&amp; Printing Press</b><span>${admin()?"Admin":"Staff"} Panel</span></div>
+  side.innerHTML=`<div class="br"><span>${admin()?"Admin":"Staff"} Panel</span></div>
   <nav>${a("dash","home","Dashboard")}${a("orders","cart","Orders",pending)}${CLOUD?a("req","web","Online Requests",REQN):""}${a("stock","box","Products")}${a("cust","users","Customers")}${a("new","print","Print Services")}${a("deliv","truck","Delivery")}${admin()?a("rep","chart","Reports"):""}
   <a class="${open?"op":""}" tabindex="0" onclick="adSet()" onkeydown="if(event.key=='Enter')this.click()">${ic("gear")}<span>Settings</span><em class="ar">${open?"▾":"▸"}</em></a>
   ${open?`<div class="sm">${sub.map(s=>`<a class="${view==s[0]?"on":""}" onclick="go('${s[0]}')">${s[1]}</a>`).join("")}<small>Last backup: ${e(S.lastBackup||"never")}</small></div>`:""}
