@@ -1,5 +1,14 @@
-body.li .n-qr,body.li [onclick*="openQR"],.nav .n-vis{display:none!important}
-textarea.desc{min-height:260px;width:100%;resize:vertical}
+body.li .n-qr,body.li [onclick*="openQR"]{display:none!important}
+textarea.desc{height:8em;min-height:0;line-height:1.5;width:100%}
 .lv-i~input[type=search]{max-width:220px}
 *:has(>.lv-i){margin-left:auto;max-width:260px}
 @media(min-width:900px){body.li .nav{transform:none!important;visibility:visible!important;opacity:1!important}body.li #sbt,body.li #sbs{display:none!important}}
+body.li .nav,body.li .nav>a,body.li .nav .top>a,body.li .nav .top>button{border-radius:0!important}
+.sb-u{display:none!important}
+.tb .av{cursor:pointer}
+#lom{position:fixed;right:12px;top:60px;z-index:60;padding:10px 22px}
+.bpq{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:start;margin:12px 0}
+.bpq>*{margin:0;min-width:0}.bpq svg{max-height:160px}
+.bpq button{display:block;width:100%;margin-top:8px}
+@media(max-width:900px){.bpq{grid-template-columns:1fr}}
+@media(min-width:900px){body.li .w{margin-left:250px!important}#side{transform:none!important;visibility:visible!important}#main{margin-left:220px!important}[onclick*="SBO"]{display:none!important}}

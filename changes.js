@@ -10,3 +10,16 @@ function catFilter(){
   if(s)r.style.display=!catSel||(s.cat||"").trim()==catSel?"":"none"});
 }
 new MutationObserver(catFilter).observe(document.body,{childList:true,subtree:true});
+V.users=()=>{const u=S.cust.map(c=>[c.name,c.mobile,c.email,"Customer"])
+ .concat((typeof DLR!="undefined"&&Array.isArray(DLR)?DLR:[]).map(d=>[d.name,d.mobile,d.email,"Shopkeeper"]),S.staff.map(s=>[s.name,s.mobile,s.email,s.role=="admin"?"Admin":"Staff"]));
+ return `<h2>All Users (${u.length})</h2><div class="c" style="overflow-x:auto">${tbl(["Name","Mobile","Email","User type"],u.map(r=>`<tr>${r.map(x=>`<td>${e(x||"-")}</td>`).join("")}</tr>`).join(""))}</div>`};
+document.addEventListener("click",ev=>{const m=document.getElementById("lom");if(m)m.remove();
+ if(ev.target.closest(".tb .av")){const b=document.createElement("button");b.id="lom";b.textContent="Logout";b.onclick=()=>{U=null;render()};document.body.append(b)}
+ if(ev.target.closest(".k")&&/Online Requests/.test(ev.target.closest(".k").innerText)){ev.stopPropagation();go("req")}},true);
+function quick(){const h=document.querySelector(".bp-h");if(!h||document.querySelector(".bpq"))return;
+ const card=h.parentElement,w=document.createElement("div"),q=document.createElement("div");w.className="bpq";q.className="c";
+ q.innerHTML="<h3>Quick Actions</h3>";
+ [["Add Product","stock"],["Important Note","note"],["Software & Downloads","software"],["Attendance","att"]].forEach(([t,v])=>{
+  if((v=="note"||v=="software")&&!admin())return;const b=document.createElement("button");b.textContent=t;b.onclick=()=>go(v);q.append(b)});
+ card.before(w);w.append(card,q)}
+new MutationObserver(quick).observe(document.body,{childList:true,subtree:true});
