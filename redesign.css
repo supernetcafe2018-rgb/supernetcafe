@@ -1,0 +1,20 @@
+/* Manage page ka naya look. Hatana ho to manage.html se iski link hata dein. */
+:root{--navy:#14213d!important;--or:#0f766e!important;--bg:#eef2f4!important;--card:#fff!important;--tx:#17212b!important;--mu:#5d6b78!important;--bd:#dbe2e8!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151b!important;--card:#18222c!important;--tx:#e8eef3!important;--mu:#9badbd!important;--bd:#2b3a48!important;--navy:#0a1120!important}}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,"Noto Sans Devanagari",sans-serif}
+#side{background:var(--navy);border-radius:0}
+#side a{border-radius:6px;padding:10px 12px;border-left:3px solid transparent}
+#side a.on,#side a:hover{background:rgba(255,255,255,.1)!important;border-left-color:#5eead4;color:#fff}
+#main .tb{position:sticky;top:0;z-index:10;background:var(--card);color:var(--tx);border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:12px 16px;margin-bottom:16px;box-shadow:none}
+#main .tb b,#main .tb small{color:inherit}
+#main .c{border-radius:10px;box-shadow:none;border:1px solid var(--bd)}
+.kdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+#main .kdg .k{margin:0;border-left:1px solid var(--bd);border-top:4px solid var(--kc,#0f766e)}
+#main .k b{font-size:28px;font-variant-numeric:tabular-nums}
+#main h2{font-size:22px}
+#main th{background:var(--card);color:var(--mu);border-bottom:2px solid var(--bd);font-size:13px}
+#main td{border-bottom:1px solid var(--bd);padding:10px 8px}
+#main tbody tr:hover{background:rgba(15,118,110,.07)}
+#main button{border-radius:6px}
+#main input,#main select,#main textarea{border:1px solid var(--bd);border-radius:6px;padding:9px 10px;background:var(--card);color:var(--tx)}
+#main :focus-visible{outline:2px solid #0f766e;outline-offset:2px}
