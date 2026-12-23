@@ -168,3 +168,22 @@ body:has(#side) h2,body:has(#side) h3,body:has(#side) h4{color:var(--tx)}
   white-space:nowrap;max-width:100%;
   overflow:hidden;text-overflow:clip;
 }
+
+/* ===== v97: bada description box ===== */
+.cf label.wide{grid-column:1/-1}
+textarea.desc{min-height:130px;resize:vertical;line-height:1.5}
+/* ===== v97: compact Business performance ===== */
+.c.bp{margin-top:14px;padding:12px 14px}
+.bp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.bp-h h3{margin:0;font-size:15px}
+.bp-seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--bd);border-radius:999px}
+.bp-seg button,body:has(#side) .bp-seg button{margin:0;padding:4px 12px;font-size:12px;border:0;border-radius:999px;background:transparent;color:var(--mu);text-transform:capitalize;box-shadow:none}
+.bp-seg button.on,body:has(#side) .bp-seg button.on{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff}
+.bp-sum{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0;font-size:12px;color:var(--mu)}.bp-sum b{color:var(--tx);font-size:14px}
+.bp-sum i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.bp-max{margin-left:auto}
+.bp .bs{background:#38bdf8}.bp .bc{background:#fb923c}
+.bp-ch{display:flex;gap:4px;border-top:1px dashed var(--bd);padding-top:6px}
+.bp-col{flex:1;min-width:0;text-align:center}
+.bp-bars{height:90px;display:flex;align-items:flex-end;justify-content:center;gap:2px;border-bottom:1px solid var(--bd)}
+.bp-bars i{width:40%;max-width:14px;border-radius:3px 3px 0 0}
+.bp-col small{display:block;margin-top:3px;font-size:10px;color:var(--mu);white-space:nowrap;overflow:hidden}
+@media(max-width:560px){.bp-col small{font-size:8px;letter-spacing:-.3px}.bp-ch{gap:2px}}

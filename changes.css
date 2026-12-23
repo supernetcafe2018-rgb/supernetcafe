@@ -1,0 +1,5 @@
+body.li .n-qr,body.li [onclick*="openQR"],.nav .n-vis{display:none!important}
+textarea.desc{min-height:260px;width:100%;resize:vertical}
+.lv-i~input[type=search]{max-width:220px}
+*:has(>.lv-i){margin-left:auto;max-width:260px}
+@media(min-width:900px){body.li .nav{transform:none!important;visibility:visible!important;opacity:1!important}body.li #sbt,body.li #sbs{display:none!important}}

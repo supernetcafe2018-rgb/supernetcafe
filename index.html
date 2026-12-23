@@ -634,11 +634,12 @@ function drawCart(){const b=$("cartbox");if(!b)return;const L=lines();const lay=
 function proceed(other){if(!lines().length&&!other)return;go("details")}
 
 /* ---------- checkout: your details ---------- */
-function vDetails(){const d={name:CU?CU.name:(DL?DL.name:""),mobile:CU?CU.mobile:"",address:CU?CU.address:"",other:"",details:"",deadline:"",payamt:"",utr:""};Object.keys(LASTDET).forEach(k=>{if(LASTDET[k])d[k]=LASTDET[k]});
+function vDetails(){const d={name:CU?CU.name:(DL?DL.name:""),mobile:CU?CU.mobile:"",email:"",address:CU?CU.address:"",other:"",details:"",deadline:"",payamt:"",utr:""};Object.keys(LASTDET).forEach(k=>{if(LASTDET[k])d[k]=LASTDET[k]});
  $("box").innerHTML='<div class="lay"><div class="lc"><div class="c"><b>2. Your details</b><div style="height:8px"></div>'+
  (DL?'<div class="mu" style="margin-bottom:8px">Shopkeeper: '+esc(DL.name)+'. Shopkeeper rates are applied. This request will be saved in “My requests”.</div>':CU?'<div class="mu" style="margin-bottom:8px">Logged in as '+esc(CU.name)+'. This request will be saved in “My requests”.</div>':'<div class="mu" style="margin-bottom:8px">Ordering as guest. <a href="#" onclick="saveDet();auth(\'login\');return false">Login</a> to track your requests.</div>')+
  '<label>Your name *<input id="name" maxlength="80" autocomplete="name" value="'+esc(d.name)+'"></label>'+
  '<label>Mobile number * (10 digits)<input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel" value="'+esc(d.mobile)+'" oninput="pay()"></label>'+
+ '<label>Email Id '+(ST?'(optional)':'*')+'<input id="email" type="email" maxlength="120" autocomplete="email" placeholder="aapka@gmail.com" value="'+esc(d.email)+'"></label>'+
  '<label>Address<input id="address" maxlength="200" autocomplete="street-address" value="'+esc(d.address)+'"></label>'+
  '<label>Attach files (optional) – design, photo, PDF, CorelDRAW etc. Up to 3 files, 20 MB each<input id="fpick" type="file" data-upl-manual="1" data-upl-label="Upload files" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.rar,.cdr,.ai,.psd,.eps,.svg" onchange="pickFiles(this)"></label><div id="flist" style="margin:-4px 0 10px"></div>'+
  '<label>Description<textarea id="details" rows="3" maxlength="1000" placeholder="Size, colour, design and other details">'+esc(d.details)+'</textarea></label>'+
@@ -651,7 +652,9 @@ function vDetails(){const d={name:CU?CU.name:(DL?DL.name:""),mobile:CU?CU.mobile
  '<div style="text-align:center"><div id="qr"></div></div><a class="btn" id="upilink" href="#">Open in UPI app</a>'+
  '<label style="margin-top:12px">UPI transaction ID (after you pay, optional)<input id="utr" maxlength="40" value="'+esc(d.utr)+'"></label>'+
  '<div class="mu" style="font-size:12px">We confirm your payment in our bank app before starting the order.</div></div></div></div></div>';
- payEdited=!!d.payamt;drawSummary();drawFiles()}
+ payEdited=!!d.payamt;drawSummary();drawFiles();fillEmail()}
+/* login wale user ka saved email apne aap bharein */
+async function fillEmail(){if(!emTok()||v("email"))return;try{const m=await rpc("my_email",{p_token:emTok()});if(m&&$("email")&&!$("email").value)$("email").value=m}catch(_){}}
 let FILES=[];const FEXT=["jpg","jpeg","png","webp","gif","pdf","doc","docx","xls","xlsx","ppt","pptx","txt","csv","zip","rar","cdr","ai","psd","eps","svg"],FMAX=20*1024*1024;
 const fsz=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
 function readB64(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=()=>no(r.error);r.readAsDataURL(f)})}
@@ -665,7 +668,7 @@ async function pickFiles(inp){const er=$("err");if(er)er.textContent="";const ms
  inp.value="";drawFiles();if(msgs.length&&$("err"))$("err").textContent=msgs.join(" ");if(FILES.length>n0)uplOk(inp);else uplErr(inp,"Not added")}
 function rmFile(i){FILES.splice(i,1);drawFiles()}
 function drawFiles(){const l=$("flist");if(!l)return;l.innerHTML=FILES.map((f,i)=>'<div class="l" style="display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;padding:3px 0"><span style="word-break:break-all">\u{1F4CE} '+esc(f.name)+' <span class="mu">('+fsz(f.size)+')</span></span><button class="rm" onclick="rmFile('+i+')">Remove</button></div>').join("")}
-function saveDet(){if(!$("name"))return;LASTDET={name:v("name"),mobile:v("mobile"),address:v("address"),other:v("other"),details:v("details"),deadline:v("deadline"),payamt:v("payamt"),utr:v("utr")}}
+function saveDet(){if(!$("name"))return;LASTDET={name:v("name"),mobile:v("mobile"),email:v("email"),address:v("address"),other:v("other"),details:v("details"),deadline:v("deadline"),payamt:v("payamt"),utr:v("utr")}}
 function drawSummary(){const L=lines(),t=total(),s=$("sum");if(!s)return;
  s.innerHTML=(L.length?L.map(x=>'<div class="l" style="align-items:center"><span>'+esc(x.name)+' × '+qin(x.id)+'</span><span data-a="'+esc(x.id)+'">'+inr(x.rate*Q[x.id])+'</span></div>').join("")+'<div class="l" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:6px"><b>Total</b><b data-tot>'+inr(t)+'</b></div>':'<div class="mu">No products in cart. Add a product, or describe your need in Description.</div>')+
  '<button class="ghost sm" style="margin-top:8px" onclick="saveDet();go(\'shop\')">Edit cart</button>';
@@ -679,10 +682,13 @@ function pay(){if(!$("payamt"))return;$("upiwrap").hidden=!isUpi();const t=total
 async function send(){const er=$("err");er.textContent="";const items=lines().map(x=>({id:x.id,qty:Q[x.id]}));
  if(v("name").length<2)return er.textContent="Please enter your name.";
  if(!/^\d{10}$/.test(v("mobile")))return er.textContent="Enter a 10 digit mobile number.";
+ if((v("email")||!ST)&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email")))return er.textContent="Please enter a valid Email Id.";
  if(!items.length&&v("details").length<2&&!FILES.length)return er.textContent="Your cart is empty. Add a product, write a description or attach a file.";
  if(v("website")){$("box").innerHTML='<div class="c"><b>Thank you!</b><p>Your request was received.</p></div>';return}
  saveDet();const t=total(),pn=Math.min(+v("payamt")||0,t),paying=$("paybox").style.display=="block"&&isUpi(),mob=v("mobile");$("btn").disabled=true;
- try{const res=await rpc("submit_order_request4",{p_name:v("name"),p_mobile:v("mobile"),p_address:v("address"),p_details:("[Payment: "+(paying?"UPI":"Cash")+"] "+v("details")).slice(0,1000),p_deadline:v("deadline"),p_items:items,p_other:items.length?"":(v("details")||"See attached files").slice(0,200),p_pay:paying?pn:0,p_utr:paying?v("utr"):"",p_token:CT||DT||null});
+ try{const args={p_name:v("name"),p_mobile:v("mobile"),p_address:v("address"),p_details:("[Payment: "+(paying?"UPI":"Cash")+"] "+v("details")).slice(0,1000),p_deadline:v("deadline"),p_items:items,p_other:items.length?"":(v("details")||"See attached files").slice(0,200),p_pay:paying?pn:0,p_utr:paying?v("utr"):"",p_token:CT||DT||null};
+  /* email_setup.sql abhi nahi chalaya ho to bhi order na ruke */
+  const res=await rpc("submit_order_request5",Object.assign({p_email:v("email")},args)).catch(x=>{if(/PGRST202|Could not find the function/i.test(x.message))return rpc("submit_order_request4",args);throw x});
   const id=res.id,bad=[];let ok=0;
   for(let i=0;i<FILES.length;i++){$("btn").textContent="Uploading file "+(i+1)+" of "+FILES.length+"…";const f=FILES[i];
    try{await rpc("upload_request_file",{p_id:id,p_key:res.key,p_name:f.name,p_mime:f.type,p_data:f.b64});ok++}catch(_){bad.push(f.name)}}
@@ -980,8 +986,8 @@ const box=$("box"),head=document.createElement("div"),dock=document.createElemen
 head.id="clay";dock.id="dock";box.before(head);document.body.append(dock);
 let last="";
 const acts=()=>{const shop=["🛍️","Products",showShop,"shop"],lo=["🚪","Logout",()=>logout(),"logout","lo"],me=["👤","Profile",profile,"profile"],qr=["📲","Dynamic QR",openQR,"qr"];
- return ST?[shop,qr,["🧾","Staff work",()=>go("staff"),"staff"],["🗓️","Attendance",attendance,"att"],["➕","New order",()=>{location.href="manage.html#new"},"neworder","no"],["🧰","Manage",()=>{location.href="manage.html"},"manage"],lo]
- :[shop,qr,["📋","My requests",myReq,"mine"],["🛒","Cart ("+qtyAll()+")",gotoCart,"cart"],me,lo]};
+ return ST?[shop,["🧾","Staff work",()=>go("staff"),"staff"],["🗓️","Attendance",attendance,"att"],["➕","New order",()=>{location.href="manage.html#new"},"neworder","no"],["🧰","Manage",()=>{location.href="manage.html"},"manage"],lo]
+ :[shop,["📋","My requests",myReq,"mine"],["🛒","Cart ("+qtyAll()+")",gotoCart,"cart"],me,lo]};
  const btn=(a,cur)=>{if(a[4]=="lo")return lgoBtn(a[2],"lt sm");const b=document.createElement("button"),i=document.createElement("i");b.type="button";i.textContent=a[0];b.append(i,a[1]);if(a[3]===cur)b.className="on";if(a[4])b.classList.add(a[4]);b.onclick=()=>a[2]();return b};
 function paint(){
  const u=CU||ST||DL;if(!u){head.textContent="";dock.textContent="";last="";return}
@@ -1342,4 +1348,5 @@ new MutationObserver(visShow).observe($("top"),{childList:true});
 @media(max-width:900px){#lib .lg:has(.lw){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:600px){#lib .lg:has(.lw){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
+<link rel="stylesheet" href="changes.css?v=1">
 </body></html>
