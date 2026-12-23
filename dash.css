@@ -1,0 +1,35 @@
+/* Dashboard ka naya look (manage + index). Hatana ho to dono HTML se dash.css ki link hata dein. */
+
+/* Manage: quick action buttons */
+#main .qa.dqa{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#main .dqa button{width:auto;margin:0;padding:10px 16px;border-radius:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none}
+#main .dqa button:first-child{background:#0f766e;border-color:#0f766e;color:#fff;font-weight:700}
+#main .dqa button:hover{border-color:#0f766e}
+
+/* Manage: stat cards, numbers ab saaf padhe jayenge */
+#main .g.kdg{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+#main .g.kdg .k{margin:0;padding:14px 16px;border:1px solid var(--bd);border-left:5px solid var(--kc);border-radius:10px;background:var(--card);outline:0;box-shadow:none;transform:none}
+#main .g.kdg .k::before,#main .g.kdg .k::after{display:none}
+#main .g.kdg .k:hover{background:color-mix(in srgb,var(--kc) 8%,var(--card))}
+#main .g.kdg .k:focus-visible{outline:2px solid var(--kc);outline-offset:2px}
+#main .g.kdg .k small{margin:0 0 8px;gap:8px;color:var(--mu);font-size:13px}
+#main .g.kdg .k .ki{width:28px;height:28px;border:0;border-radius:8px;transform:none;background:color-mix(in srgb,var(--kc) 15%,transparent)}
+#main .g.kdg .k b{display:block;font:700 clamp(18px,13cqi,28px)/1.2 system-ui,sans-serif;color:var(--tx);white-space:nowrap}
+#main h3{font-size:16px}
+#main .tw{overflow-x:auto}
+
+/* Index: customer orders, staff requests, profile */
+#box .mr,#box .rq{border:1px solid var(--bd);border-left:5px solid #0b2a5b;border-radius:12px;background:var(--card);color:var(--tx);padding:14px;margin:12px 0;box-shadow:none;overflow-wrap:anywhere}
+#box .mh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+#box .tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+#box .mu{line-height:1.5}
+#box .c input:not([type=checkbox]):not([type=radio]),#box .c select,#box .c textarea{min-height:44px;border-radius:8px;font-size:16px}
+#box button{min-height:40px}
+#box :focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+
+@media(max-width:600px){
+ #main .g.kdg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #main .g.kdg .k{padding:12px 10px}
+ #main .dqa button{flex:1 1 calc(50% - 8px)}
+ #box .c{padding:12px}
+}
