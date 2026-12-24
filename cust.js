@@ -1,0 +1,102 @@
+/* Login ke baad ka Dashboard (Customer, Shopkeeper, Staff). Sirf index.html me, sabse aakhir me load hota hai. */
+(function(){
+const P={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',bag:'M5 8h14l1 13H4zM9 10V6a3 3 0 016 0v4',heart:'M12 21C5 15 2 12 2 8a5 5 0 0110-2 5 5 0 0110 2c0 4-3 7-10 13z',
+user:'M12 12a5 5 0 100-10 5 5 0 000 10zM3 22c0-5 4-8 9-8s9 3 9 8',pin:'M12 22s7-7 7-13a7 7 0 10-14 0c0 6 7 13 7 13zM12 11a2 2 0 100-4 2 2 0 000 4z',
+cart:'M2 3h3l3 12h11l3-9H7M9 20h.01M18 20h.01',track:'M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20h.01M18 20h.01',help:'M4 14v-2a8 8 0 0116 0v2M4 14h3v6H4zM17 14h3v6h-3zM18 20c0 2-3 2-6 2',
+out:'M10 4H4v16h6M9 12h12M17 8l4 4-4 4',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',cal:'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5',plus:'M12 5v14M5 12h14',
+tool:'M14 6a4 4 0 005 5l-9 9a3 3 0 01-4-4l9-9zM14 6l3-3',rupee:'M6 4h12M6 9h12M6 4h4a5 5 0 010 10H6l8 7',box:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',ok:'M12 2a10 10 0 100 20 10 10 0 000-20zM7 12l3 3 7-7',
+bell:'M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4',phone:'M5 3h4l2 5-3 2a14 14 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z',mail:'M3 5h18v14H3zM3 6l9 7 9-7',shield:'M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8 12l3 3 5-6',menu:'M4 6h16M4 12h16M4 18h16'};
+const ic=n=>'<svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[n]+'"/></svg>';
+let LAND=false,DATA=null,DKEY="",MAIL="",OPEN=false;
+const lg=()=>!!(CU||ST||DL),me=()=>CU||ST||DL,tokn=()=>ST?STK:DL?DT:CT;
+const role=()=>ST?(ST.role==="admin"?"Admin":"Staff"):DL?"Shopkeeper":"Customer";
+const rs=n=>"₹"+(Math.round((+n||0)*100)/100).toLocaleString("en-IN",{maximumFractionDigits:2});
+const day=s=>s?new Date(String(s).length==10?s+"T00:00":s).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"-";
+const key=()=>role()+"|"+(me().login||me().mobile||me().name);
+const onDash=()=>lg()&&HOME&&VIEW=="shop"&&!LAND;
+
+/* wishlist (isi phone/computer me save hoti hai) */
+const wkey=()=>"snc_wish_"+(lg()?key():"");
+const wish=()=>{try{const a=JSON.parse(ls.get(wkey())||"[]");return Array.isArray(a)?a:[]}catch(_){return[]}};
+window.udWish=id=>{const a=wish(),i=a.indexOf(String(id));i<0?a.push(String(id)):a.splice(i,1);ls.set(wkey(),JSON.stringify(a));if(VIEW=="wish")drawWish();else hearts()};
+function hearts(){const g=$("cat");if(!g||!lg())return;const W=wish();g.querySelectorAll(".p[id^=p_]").forEach(p=>{const id=p.id.slice(2);let b=p.querySelector(".udh-w");
+  if(!b){b=document.createElement("button");b.type="button";b.className="udh-w";b.setAttribute("aria-label","Wishlist");b.onclick=()=>udWish(id);p.appendChild(b)}
+  const on=W.includes(id);b.textContent=on?"♥":"♡";b.classList.toggle("on",on)})}
+function drawWish(){const W=wish(),L=CAT.filter(x=>W.includes(String(x.id)));
+  $("box").innerHTML='<div class="udp"><div class="udph"><h3>'+ic("heart")+'My Wishlist</h3></div>'+(L.length?'<div class="udwl">'+L.map(x=>'<div class="udwi">'+(imgsOf(x).length?'<img src="'+esc(imgsOf(x)[0])+'" alt="">':'<span>🖨</span>')+'<b>'+esc(x.name)+'</b><div>'+rs(x.rate)+'</div><button class="udbtn" data-i="'+esc(x.id)+'" onclick="chg(this.dataset.i,1);gotoCart()">Add to cart</button><button class="udbtn o" data-i="'+esc(x.id)+'" onclick="udWish(this.dataset.i)">Remove</button></div>').join("")+'</div>':'<p>'+(LOADING?"Loading…":'Wishlist khali hai. Products me ♡ dabakar jodein.')+'</p>')+'</div>'}
+
+/* data */
+async function fetchData(){
+  const k=key();
+  try{let rows,staged=true;
+    if(ST){const g=await rpc("app_get",{p_token:STK});rows=((g&&g.data&&g.data.orders)||[]).slice().reverse().map(o=>{const last=(o.pay||[]).slice(-1)[0];return{no:o.no,date:o.date,total:+o.total||0,pay:last?last.mode||"Paid":"Unpaid",st:o.status,done:o.status=="Delivered",dead:false,booked:true}})}
+    else{const L=await rpc(DL?"dealer_requests":"customer_requests",{p_token:tokn()});let S={};try{S=await rpc("my_order_stages",{p_token:tokn()})||{}}catch(_){staged=false}
+      rows=(L||[]).map(r=>{const dead=r.status=="Rejected"||r.status=="Cancelled",stage=r.order_no&&S[r.order_no];return{id:r.id,no:r.order_no||"REQ-"+r.id,date:r.created_at,total:+r.total||0,product:r.product,mob:r.mobile,pay:+r.pay_now>0?"UPI":"At shop",ps:r.pay_status,
+        st:dead?r.status:stage||(r.status=="Converted"?"Order booked":r.status=="New"?"Pending":r.status),done:stage=="Delivered",dead,booked:r.status=="Converted"}})}
+    if(!lg()||key()!==k)return;
+    const sig=JSON.stringify([rows,staged]);if(DATA&&DKEY===k&&DATA.sig===sig)return;DATA={rows,staged,sig};DKEY=k;
+  }catch(_){if(!lg()||key()!==k)return;if(DATA&&DKEY===k)return;DATA={err:true,rows:[],sig:""};DKEY=k}
+  drawTopBits();if(onDash())paint();
+}
+async function fetchMail(){const k=key();try{const m=await rpc("my_email",{p_token:tokn()});if(lg()&&key()===k&&(m||"")!==MAIL){MAIL=m||"";if(onDash())paint()}}catch(_){}}
+
+window.udView=i=>{const o=DATA&&DATA.rows[i];if(!o)return;if(ST)return staffOrder(o.no);
+  const l4=String(CU?CU.mobile:o.mob||"").slice(-4);
+  openM('<b>'+esc(o.no)+'</b><p>'+esc(o.product||"")+'</p><p>Date: '+day(o.date)+'<br>Amount: <b>'+rs(o.total)+'</b><br>Status: <b>'+esc(o.st)+'</b>'+(o.pay=="UPI"?'<br>Payment: '+esc(o.ps||"Pending"):'')+'</p><a class="full udbtn" href="track.html?ref='+encodeURIComponent(o.no)+'&l4='+encodeURIComponent(l4)+'">📍 Track</a>'+(o.booked?'<button class="full" style="margin-top:8px" onclick="invoice('+(+o.id)+')">🧾 Invoice</button>':'')+'<button class="full ghost" style="margin-top:8px" onclick="closeM();myReq()">All my orders</button>')};
+window.udSupport=()=>openM('<b>Support / Contact Us</b><p>Super Net Cafe, Sultanpur Road, Para Chauraha, Sultanpur U.P.</p><a class="full udbtn" href="tel:8005007742">📞 800-500-7742</a><a class="full udbtn" style="margin-top:8px" href="https://wa.me/918005007742" target="_blank" rel="noopener">💬 WhatsApp</a><a class="full udbtn o" style="margin-top:8px" href="mailto:supernetcafe2018@gmail.com">✉️ Email</a>');
+
+/* actions */
+const orders=()=>ST?staffPanel():myReq();
+const ACT={dash:()=>{LAND=false;showHome()},orders,wish:()=>go("wish"),profile:()=>profile(),cart:()=>gotoCart(),shop:()=>showShop(),track:()=>{location.href="track.html"},support:()=>udSupport(),
+  att:()=>attendance(),newo:()=>{location.href="manage.html#new"},manage:()=>{location.href="manage.html"},serv:()=>{LAND=true;showHome()},logout:()=>logout()};
+window.udGo=a=>{OPEN=false;document.body.classList.remove("udo");ACT[a]();drawTopBits()};
+window.udMenu=()=>{document.body.classList.toggle("udo")};
+
+/* header + sidebar */
+const hd=document.createElement("header"),sd=document.createElement("aside"),sh=document.createElement("div");
+hd.id="udh";sd.id="udsd";sh.id="udsh";sh.onclick=()=>document.body.classList.remove("udo");document.body.append(hd,sd,sh);
+function drawTopBits(){
+  if(!lg()){hd.innerHTML=sd.innerHTML="";return}
+  const u=me(),n=DATA&&DKEY===key()?DATA.rows.filter(o=>!o.done&&!o.dead).length:0;
+  const cur=VIEW=="wish"?"wish":VIEW=="profile"?"profile":VIEW=="mine"||VIEW=="staff"?"orders":VIEW=="att"?"att":HOME&&VIEW=="shop"?(LAND?"serv":"dash"):"shop";
+  const items=ST?[["dash","home","Dashboard"],["orders","bag","Staff Work"],["att","cal","Attendance"],["newo","plus","New Order"],["manage","tool","Manage"],["shop","cart","Products"],["wish","heart","My Wishlist"],["profile","user","My Profile"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]
+   :[["dash","home","Dashboard"],["orders","bag","My Orders"],["wish","heart","My Wishlist"],["profile","user","My Profile"]].concat(CU?[["profile","pin","Addresses"]]:[],[["cart","cart","Cart ("+qtyAll()+")"],["track","track","Track Order"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]);
+  let seen=false;
+  hd.innerHTML='<button class="udm" onclick="udMenu()" aria-label="Menu">'+ic("menu")+'</button><div class="udn" onclick="udGo(\'dash\')">Super Net Cafe &amp;<b>Printing Press</b></div><div class="udt">***Superior Quality at Affordable Prices***</div>'+
+   '<button class="udbell" onclick="udGo(\'orders\')" aria-label="Pending orders: '+n+'">'+ic("bell")+(n?'<em>'+n+'</em>':'')+'</button><button class="udu" onclick="udGo(\'profile\')"><span>'+ic("user")+'</span><b>'+esc(u.name)+' ▾</b></button>';
+  sd.innerHTML='<nav>'+items.map(x=>{const on=x[0]==cur&&!seen&&(seen=true);return'<button class="'+(on?"on":"")+'" onclick="udGo(\''+x[0]+'\')">'+ic(x[1])+'<span>'+x[2]+'</span></button>'}).join("")+'</nav><div class="udty"><span>🛍️</span><b>Thank You!</b><i>For Shopping With Us</i></div>';
+}
+
+/* dashboard */
+function paint(){
+  const u=me(),has=DATA&&DKEY===key(),R=has?DATA.rows:[],live=R.filter(o=>!o.dead),err=has&&DATA.err,dash=x=>has&&!err?x:"—";
+  const stats=[["#0b6cf0","cart",dash(R.length),"Total Orders"],["#07832f","rupee",dash(live.filter(o=>o.booked).reduce((a,o)=>a+o.total,0).toLocaleString("en-IN")),ST?"Total Sales":"Total Spent"],
+    ["#ff7a00","box",dash(live.filter(o=>!o.done).length),"Pending Orders"],["#7428d9","ok",has&&!err&&DATA.staged?live.filter(o=>o.done).length:"—","Delivered Orders"]];
+  const cls=o=>o.dead?"r":o.done?"g":o.st=="Pending"?"y":"b";
+  const rows=R.slice(0,5).map((o,i)=>'<tr><td>#'+esc(o.no)+'</td><td>'+day(o.date)+'</td><td>'+rs(o.total)+'</td><td><span class="udpay">'+esc(o.pay)+'</span></td><td><span class="uds '+cls(o)+'">'+esc(o.st)+'</span></td><td><button class="udv" onclick="udView('+i+')">👁 View</button></td></tr>').join("")
+    ||'<tr><td colspan="6">'+(!has?"Loading…":err?'Orders load nahi hue. <button class="udv" onclick="udRetry()">Retry</button>':"Abhi koi order nahi hai.")+'</td></tr>';
+  const ql=[["g","bag","Continue Shopping","shop"],["r","heart","My Wishlist","wish"],["b",ST?"tool":"track",ST?"Manage":"Track Order",ST?"manage":"track"],["p","help","Contact Us","support"]];
+  $("box").innerHTML='<div class="udd"><section class="udw"><div><h2>Welcome Back,<b>'+esc(u.name)+' !</b></h2><p class="udpill">Superior Quality at Affordable Prices</p><small>Happy Shopping at Super Net Cafe &amp; Printing Press 🙂</small></div><img src="hero.webp" alt=""></section>'+
+  '<section class="udpr"><div class="udpt"><span>'+ic("user")+'</span><div><b>'+esc(u.name)+'</b>'+role()+'</div></div><p>'+ic("phone")+esc(CU?"+91 "+CU.mobile:DL?DL.login:"Staff account")+'</p>'+(MAIL?'<p>'+ic("mail")+esc(MAIL)+'</p>':'')+'<button class="udbtn o" onclick="udGo(\'profile\')">✏️ '+(CU?"Edit Profile":"View Profile")+'</button></section>'+
+  '<div class="udst">'+stats.map(s=>'<button style="background:'+s[0]+'" onclick="udGo(\'orders\')">'+ic(s[1])+'<span><b>'+s[2]+'</b>'+s[3]+'</span></button>').join("")+'</div>'+
+  '<section class="udp udr"><div class="udph"><h3>'+ic("cart")+'Recent Orders</h3><button class="udbtn" onclick="udGo(\'orders\')">View All Orders →</button></div><div class="udtw"><table><tr><th>Order #</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th><th>Action</th></tr>'+rows+'</table></div></section>'+
+  '<section class="udp udq"><h3>⚡ Quick Links</h3><div>'+ql.map(q=>'<button class="'+q[0]+'" onclick="udGo(\''+q[3]+'\')">'+ic(q[1])+q[2]+'</button>').join("")+'</div></section>'+
+  '<div class="udf"><div>'+ic("track")+'<span><b>Fast &amp; Reliable Delivery</b>Your Orders, Our Priority</span></div><div>'+ic("shield")+'<span><b>Secure Payments</b>Shop with Confidence</span></div><button onclick="udGo(\'shop\')">Happy Shopping! 🙂</button></div></div>';
+}
+window.udRetry=()=>{DATA=null;paint();fetchData()};
+
+/* app ke purane functions ke saath jodna */
+const _top=drawTop;drawTop=function(){_top.apply(this,arguments);const on=lg();document.body.classList.toggle("udb",on);if(!on){DATA=null;DKEY="";MAIL="";LAND=false;document.body.classList.remove("udo")}
+  if(!HOME||VIEW!="shop")LAND=false;document.body.classList.toggle("udl",on&&LAND);drawTopBits()};
+const _render=render;render=function(){
+  if(VIEW=="wish"){if(!lg()){VIEW="shop";HOME=true;return _render()}const L=$("landing");if(L)L.style.display="none";HOME=false;drawTop();drawWish();return}
+  _render();
+  if(onDash()){const L=$("landing");if(L)L.style.display="none";paint();fetchData();fetchMail()}};
+const _cat=drawCat;drawCat=function(){_cat.apply(this,arguments);hearts()};
+const _cart=drawCart;drawCart=function(){_cart.apply(this,arguments);drawTopBits()};
+const _staff=drawStaff;drawStaff=function(){if(VIEW=="staff")_staff.apply(this,arguments)};
+const _home=showHome;showHome=function(sec){if(sec)LAND=true;_home(sec)};
+const _login=doAuth;doAuth=async function(k){const was=lg();await _login(k);if(!was&&lg()&&VIEW!="details"){LAND=false;closeM();showHome();if(CU&&CU.must)forcePw()}};
+document.addEventListener("keydown",e=>{if(e.key=="Escape")document.body.classList.remove("udo")});
+if(lg())render();
+})();
