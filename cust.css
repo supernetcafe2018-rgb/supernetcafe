@@ -125,3 +125,12 @@ html body.udb .udd .udst.five5 button{gap:10px}
 .pcm label:has(:checked){border-color:#07832f;background:rgba(7,131,47,.1)}.pcm input{width:auto!important;margin:0!important}
 #pc_qr{text-align:center;margin:8px 0}#pc_qr svg{max-width:200px;height:auto;background:#fff;border-radius:8px;display:block;margin:0 auto 4px}
 #pc_link{display:block;margin-bottom:10px}
+/* Visiting Card popup: 3 box per line */
+.md:has(>.vc3)>.vc3{max-width:1100px}
+.vc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vc3>*{grid-column:1/-1;min-width:0}
+.vc3>.vc-k{grid-column:auto;margin:0}
+.vc3>.vc-g{display:contents}
+.vc3 .vc-v{min-width:0}
+.vc3>.vc-vh{display:none}
+@media(max-width:700px){.vc3>.vc-k,.vc3 .vc-v{grid-column:1/-1}}

@@ -60,7 +60,7 @@ function drawTopBits(){
   const u=me(),n=DATA&&DKEY===key()?DATA.rows.filter(o=>!o.done&&!o.dead).length:0;
   const cur=VIEW=="wish"?"wish":VIEW=="profile"?"profile":VIEW=="mine"||VIEW=="staff"?"orders":VIEW=="att"?"att":HOME&&VIEW=="shop"?(LAND?"serv":"dash"):"shop";
   const items=ST?[["dash","home","Dashboard"],["orders","bag","Staff Work"],["att","cal","Attendance"],["newo","plus","New Order"],["manage","tool","Manage"],["shop","cart","Products"],["wish","heart","My Wishlist"],["profile","user","My Profile"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]
-   :[["dash","home","Dashboard"],["orders","bag","My Orders"],["wish","heart","My Wishlist"],["profile","user","My Profile"]].concat([["cart","cart","Cart ("+qtyAll()+")"],["track","track","Track Order"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]);
+   :[["dash","home","Dashboard"],["orders","bag","My Orders"],["wish","heart","My Wishlist"]].concat([["shop","plus","Products & Order"],["cart","cart","Cart ("+qtyAll()+")"],["track","track","Track Order"],["serv","grid","Services"],["profile","user","My Profile"],["support","help","Support"],["logout","out","Logout"]]);
   let seen=false;
   const logo=document.querySelector(".hd .brand img"),ins=$("pwaI");
   hd.innerHTML='<button class="udm" onclick="udMenu()" aria-label="Menu">'+ic("menu")+'</button><div class="udn" onclick="udGo(\'dash\')">'+(logo?'<img src="'+logo.src+'" alt="">':'')+'<div>Super <b>Net Cafe</b><small>&amp; Printing Press</small></div></div><div class="udt">Superior Quality at Affordable Prices</div>'+
@@ -140,6 +140,10 @@ window.udConfirm=()=>{const u=pcUpi(),a=u?+$("pc_amt").value||0:0;
   if(u&&!(a>0))return $("pc_err").textContent="Amount likhein.";
   const radio=document.querySelector('input[name=pm][value='+(u?"UPI":"Cash")+']');if(!radio)return closeM();
   radio.checked=true;if(u){payEdited=true;$("payamt").value=a;$("utr").value=$("pc_utr").value.trim()}pay();closeM();_send()};
+/* Visiting Card popup: 1 line me 3 box */
+const _vc=vcInfo;vcInfo=function(){_vc();const w=document.querySelector(".vc");w.classList.add("vc3");
+  const g=w.querySelector(".vc-g");g.previousElementSibling.classList.add("vc-vh");
+  const n=w.querySelectorAll(".vc-k").length;g.querySelectorAll(".vc-v>b").forEach((b,i)=>b.textContent=b.textContent.replace(/^\d+/,n+i+1))};
 document.addEventListener("keydown",e=>{if(e.key=="Escape")document.body.classList.remove("udo")});
 if(lg())render();
 })();
