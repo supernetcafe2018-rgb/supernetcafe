@@ -118,3 +118,10 @@ html body.udb .udd .udst.five5 button{gap:10px}
 @media(max-width:900px){.udst.five5{grid-template-columns:repeat(2,minmax(0,1fr))}.udst.five5>button:last-child{grid-column:1/-1}}
 /* auto logout timer sidebar ke Logout ko na dhake */
 @media(min-width:901px){body.udb #idlebadge{left:240px!important}}
+/* Payment Confirm popup */
+.pctot{margin:8px 0;font-size:15px}.pctot b{font-size:22px;color:#07832f;margin-left:6px}
+.pcm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+.pcm label{display:flex!important;align-items:center;gap:6px;border:2px solid var(--bd);border-radius:12px;padding:10px;font-weight:700;cursor:pointer;margin:0}
+.pcm label:has(:checked){border-color:#07832f;background:rgba(7,131,47,.1)}.pcm input{width:auto!important;margin:0!important}
+#pc_qr{text-align:center;margin:8px 0}#pc_qr svg{max-width:200px;height:auto;background:#fff;border-radius:8px;display:block;margin:0 auto 4px}
+#pc_link{display:block;margin-bottom:10px}
