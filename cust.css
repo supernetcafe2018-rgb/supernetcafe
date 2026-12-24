@@ -76,3 +76,14 @@ html body.udb .udd .udq button.g{background-color:#d8f8df!important}html body.ud
 html body.udb .udd .udq button.b{background-color:#dbeeff!important}html body.udb .udd .udq button.p{background-color:#eee0ff!important}
 html body.udb .udd .udf button{background-color:#ffe21a!important;color:#10207a!important;border-radius:99px!important}
 html body.udb #udsd button{border-radius:10px!important}
+/* Products: ek line me 6 (computer / laptop) */
+@media(min-width:1100px){
+ html body #cat.grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ html body #box .lay:not(.nc){grid-template-columns:minmax(0,1fr) 290px}
+ #cat.grid>.p{min-width:0;overflow-wrap:anywhere}
+ html body #cat.grid>.p button{font-size:12px!important;padding-left:4px!important;padding-right:4px!important}
+}
+@media(min-width:1100px) and (max-width:1499px){
+ html body #box .lay:not(.nc){grid-template-columns:minmax(0,1fr)}
+ html body #box .lay .rc{position:static}
+}
