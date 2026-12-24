@@ -95,3 +95,26 @@ html body #box .lc>.c>:has(>.lv-i),html body #box .lc>.c>:has(>input[type=search
 html body #box .lc>.c>:has(>.lv-i) input{margin:0!important}
 html body #box .lc .ctl{margin-top:0!important;margin-bottom:0!important}
 html body #box .lc .ctl .chips{margin:0}
+/* sabse upar: navy header (logo + naam + peeli patti + Install app) */
+html body.udb #udh{left:6px;right:6px;top:4px;height:76px;background:linear-gradient(100deg,#1b2452,#202c5e 55%,#2a2438);border:1px solid #46507a;border-radius:26px}
+.udn{width:auto;display:flex;align-items:center;gap:10px;text-align:left;font-size:30px;line-height:1.1;white-space:nowrap}
+.udn img{height:46px;background:#fff}.udn b{display:inline;color:#ff7070}.udn small{display:block;font-size:17px;font-weight:800}
+.udt{flex:0 1 auto;margin:0 0 0 auto;background:#facc15;color:#13235c;border:0;border-radius:0;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);padding:11px 22px 11px 32px;font-size:clamp(12px,1.3vw,17px)}
+html body.udb #udh button.udins{background:#1c2547!important;border:1px solid #46507a!important;border-radius:99px!important;padding:9px 14px!important;font-weight:700;font-size:13px;white-space:nowrap}
+@media(max-width:900px){
+ html body.udb{padding-top:104px!important}
+ html body.udb #udh{height:98px;flex-wrap:wrap;align-content:center;gap:6px 8px;border-radius:18px}
+ .udn{font-size:19px;flex:1;min-width:0}.udn img{height:34px}.udn small{font-size:12px}
+ html body.udb #udh button.udins{padding:6px 8px!important;font-size:0}html body.udb #udh button.udins::before{content:"⬇";font-size:14px}
+ .udt{display:block;order:9;flex:1 0 100%;clip-path:none;border-radius:6px;padding:3px 8px;font-size:12px}
+}
+/* staff/admin: Pending Payment box + pending list */
+.udst.five5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.udst.five5 .ui{width:40px;height:40px}.udst.five5 b{font-size:clamp(20px,2vw,30px)}
+html body.udb .udd .udst.five5 button{gap:10px}
+.udl1{grid-column:1/-1}.udl1 table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+.udl1 th{background:#d8f6df;padding:10px 8px;text-align:left}.udl1 td{padding:8px;border-bottom:1px solid #e8eee9;font-weight:600}
+.udl1 td.uddue{color:#c11414;font-weight:800;font-size:16px}
+@media(max-width:900px){.udst.five5{grid-template-columns:repeat(2,minmax(0,1fr))}.udst.five5>button:last-child{grid-column:1/-1}}
+/* auto logout timer sidebar ke Logout ko na dhake */
+@media(min-width:901px){body.udb #idlebadge{left:240px!important}}

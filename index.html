@@ -1331,7 +1331,7 @@ new MutationObserver(()=>emailCard()).observe($("box"),{childList:true});
 let VIS=null;
 let ORD=null;
 function visShow(){const n=document.querySelector(".nav");if(!n)return;let w=n.querySelector(".n-vis");if(!w){w=document.createElement("span");w.className="n-vis";n.appendChild(w)}
- const p=(t,x)=>x==null?"":"<b>"+t+": "+(+x).toLocaleString("en-IN")+"</b>",h=p("\u{1F4E6} Online Orders",ORD&&ORD.orders)+p("\u2705 Successful Delivered",ORD&&ORD.delivered)+p("\u{1F465} Total Visitors",VIS);if(w.innerHTML!==h)w.innerHTML=h}
+ const p=(t,x)=>x==null?"":"<b>"+t+": "+(+x).toLocaleString("en-IN")+"</b>",h=p("\u{1F4E6} Online Orders",ORD&&ORD.orders)+p("\u2705 Successful Delivered",ORD&&ORD.delivered)+p("\u{1F465} Visitors",VIS);if(w.innerHTML!==h)w.innerHTML=h}
 async function ordLoad(){if(document.hidden)return;try{ORD=await rpc("public_order_counts",{});visShow()}catch(_){}}
 ordLoad();setInterval(ordLoad,30000);document.addEventListener("visibilitychange",ordLoad);
 (async()=>{const d=new Date().toDateString();let n=true;try{n=localStorage.getItem("snc_visit")!==d}catch(_){}
@@ -1350,6 +1350,6 @@ new MutationObserver(visShow).observe($("top"),{childList:true});
 </style>
 <link rel="stylesheet" href="changes.css?v=3">
 <link rel="stylesheet" href="dash.css?v=1">
-<link rel="stylesheet" href="cust.css?v=3">
-<script src="cust.js?v=1"></script>
+<link rel="stylesheet" href="cust.css?v=5">
+<script src="cust.js?v=4"></script>
 </body></html>

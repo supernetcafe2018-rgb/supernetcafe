@@ -7,7 +7,6 @@ qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v7h-6M20 17h1',web:'
 rupee:'M6 4h12M6 9h12M6 4h4a5 5 0 010 10H6l8 7',plus:'M12 5v14M5 12h14',list:'M4 6h16M4 12h16M4 18h16',truck:'M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20h.01M18 20h.01',
 cal:'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5',user:'M12 12a5 5 0 100-10 5 5 0 000 10zM3 22c0-5 4-8 9-8s9 3 9 8',bolt:'M13 2L4 14h7l-1 8 10-13h-7z',cup:'M7 3h10v6a5 5 0 01-10 0zM7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5M12 14v4M8 21h8'};
 const ic=n=>`<svg class="ai" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
-const PRN='<svg class="prn" viewBox="0 0 160 110" aria-hidden="true"><path fill="#fff" d="M45 8h70v34H45z"/><rect x="18" y="34" width="124" height="46" rx="8" fill="#1f2937"/><rect x="26" y="40" width="108" height="12" rx="3" fill="#374151"/><circle cx="124" cy="62" r="3" fill="#22c55e"/><path fill="#0b0f19" d="M38 68h84v8H38z"/><path fill="#fff" d="M42 74h76l18 30H24z"/><path fill="#06b6d4" d="M46 79h25l-3 20H34z"/><path fill="#ec4899" d="M74 79h20l5 20H71z"/><path fill="#facc15" d="M97 79h18l11 20h-23z"/></svg>';
 
 let DAYS=7,SETOPEN=false;
 const dayKey=i=>{const d=new Date();d.setDate(d.getDate()-i);return fmt(d)};
@@ -68,8 +67,8 @@ V.dash=function(){
   const minis=[["New Orders",cnt(o=>si(o)==0),"dd('new')"],["In Process",cnt(o=>si(o)>=1&&si(o)<=5),"dd('proc')"],["Pending Deliveries",cnt(o=>si(o)==6||si(o)==7),"dd('pdel')"],
     ["Pending Payments",rs(sumOf(O,bal)),"dd('pend')"],["Aaj ki Collection",rs(O.flatMap(o=>o.pay).filter(p=>p.date==t).reduce((a,p)=>a+p.amt,0)),"go('pay')"],
     ["Is Mahine ki Sales",rs(sumOf(O.filter(o=>o.date.startsWith(m)),o=>o.total)),"dd('month')"]].concat(admin()?[["Monthly Profit",rs(mprofit()),"dd('profit')"]]:[]);
-  const qa=[["#16a34a","plus","Add<br>Product","go('stock')"],["#0d6efd","list","View<br>Orders","go('orders')"],
-    admin()?["#7c2ae8","chart","Sales<br>Report","go('rep')"]:["#7c2ae8","truck","Delivery","go('deliv')"],["#fd8c00","plus","New<br>Order","go('new')"]];
+  const qa=[["#16a34a","plus","Add<br>Product","go('stock')"],["#fd8c00","plus","New<br>Order","go('new')"],["#0d6efd","list","View<br>Orders","go('orders')"],
+    admin()?["#7c2ae8","chart","Sales<br>Report","go('rep')"]:["#7c2ae8","truck","Delivery","go('deliv')"]];
   return `<div class="sts">${cards.map(c=>`<button class="stc" style="--c:${c[0]}" onclick="${c[5]}"><span class="ci">${ic(c[1])}</span><span class="tx"><span>${c[2]}</span><b>${c[3]}</b><small>${c[4]}</small></span><span class="wm">${ic(c[1])}</span></button>`).join("")}</div>
   <div class="mins">${minis.map(x=>`<button onclick="${x[2]}"><span>${x[0]}</span><b>${x[1]}</b></button>`).join("")}</div>
   <div class="r2">
@@ -95,11 +94,10 @@ function shell(){
   const sub=[["att","Attendance"]].concat(admin()?[["staff","Staff"],["dealers","Shopkeepers"],["users","All Users"],["exp","Expenses"],["note","Important Note"],["offers","Offers & Email"],["links","Software & Downloads"],["backup","Backup"]]:[["users","All Users"]]);
   const open=SETOPEN||sub.some(s=>s[0]==view);
   side.innerHTML=`<div class="br"><span>${admin()?"Admin":"Staff"} Panel</span></div>
-  <nav>${a("dash","home","Dashboard")}${a("orders","cart","Orders",pending)}${CLOUD?a("req","web","Online Requests",REQN):""}${a("stock","box","Products")}${a("cust","users","Customers")}${a("new","print","Print Services")}${a("deliv","truck","Delivery")}${admin()?a("rep","chart","Reports"):""}
+  <nav>${a("dash","home","Dashboard")}${a("orders","cart","Orders",pending)}${a("new","plus","Create Order")}${CLOUD?a("req","web","Online Requests",REQN):""}${a("stock","box","Products")}${a("cust","users","Customers")}${a("deliv","truck","Delivery")}${admin()?a("rep","chart","Reports"):""}
   <a class="${open?"op":""}" tabindex="0" onclick="adSet()" onkeydown="if(event.key=='Enter')this.click()">${ic("gear")}<span>Settings</span><em class="ar">${open?"▾":"▸"}</em></a>
   ${open?`<div class="sm">${sub.map(s=>`<a class="${view==s[0]?"on":""}" onclick="go('${s[0]}')">${s[1]}</a>`).join("")}<small>Last backup: ${e(S.lastBackup||"never")}</small></div>`:""}
-  ${a("pay","qr","UPI / Payment")}<a href="index.html">${ic("web")}<span>Website</span></a></nav>${lgoHTML("logoutAll()","lt")}
-  <div class="promo">${PRN}<b>Print More<br><i>Grow More...</i></b></div>`;
+  ${a("pay","qr","UPI / Payment")}<a href="index.html">${ic("web")}<span>Website</span></a></nav>${lgoHTML("logoutAll()","lt")}`;
   const on=navigator.onLine,title=view=="dash"?(admin()?"Admin":"Staff")+" Dashboard":tb.querySelector("b").textContent;
   tb.innerHTML=`<button class="hb" onclick="adMenu()" aria-label="Menu">${ic("list")}</button><h1>${e(title)}</h1><span class="onl${on?"":" off"}">● ${on?"Online":"Offline"}</span>
   <span class="dt">${ic("cal")}${new Date().toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}</span>
