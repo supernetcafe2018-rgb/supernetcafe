@@ -143,3 +143,14 @@ html body.udb .udd .udst.five5 button{gap:10px}
 @media(max-width:700px){.vc3>.vc-k,.vc3 .vc-v{grid-column:1/-1}}
 #pcpage #pc_ok{background:#07832f!important;color:#fff!important}
 #pcpage #pc_back{background:var(--card)!important;color:var(--tx,inherit)!important;border:1px solid var(--bd)!important;box-shadow:none!important}
+/* Insurance popup: 3 box per line */
+.md:has(>.pb .pb3)>.pb{max-width:1100px}
+.pb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pb3>.pb-c{margin:0;min-width:0}.pb3 h4{flex-wrap:wrap}
+@media(max-width:700px){.pb3{grid-template-columns:1fr}}
+/* Insurance WhatsApp form */
+.insh{display:block;margin:12px 0 6px}
+.insr{display:flex;flex-wrap:wrap;gap:8px}
+.insr label{flex:1 1 120px;display:flex!important;align-items:center;gap:6px;border:2px solid var(--bd);border-radius:12px;padding:10px;margin:0;font-weight:700;cursor:pointer}
+.insr label:has(:checked){border-color:#07832f;background:rgba(7,131,47,.1)}.insr input{width:auto!important;margin:0!important}
+.insr+.full{margin-top:14px}

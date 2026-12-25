@@ -476,10 +476,9 @@ function insInfo(){const wa="https://wa.me/918005007742?text="+encodeURIComponen
  DO=["वाहन की RC (Registration Certificate) की कॉपी","पुरानी बीमा पॉलिसी की कॉपी (यदि रिन्यू कराना हो)","वाहन मालिक का आधार कार्ड और पैन कार्ड","मोबाइल नंबर और ईमेल ID"];
  openM('<div class="pb"><div class="pb-h"><span>🛡️</span><h2>बीमा सेवाएँ</h2><p>प्रीमियम भुगतान, रिन्यूअल और नया वाहन बीमा – एक ही जगह</p></div>'+
  '<div class="pb-s">बीमा प्रीमियम भुगतान <small>(Insurance Premium)</small></div><div class="pb-c"><div class="pb-b"><p class="pb-n">प्रीमियम के प्रकार:</p></div><div class="pb-g">'+PR.map(x=>'<div class="pb-v"><div class="pb-i" style="padding:0">'+insArt(x[0])+'</div><b>'+x[1]+' <small>'+x[2]+'</small></b><p>'+x[3]+'</p></div>').join('')+'</div></div>'+
- '<div class="pb-s">दोपहिया एवं चारपहिया वाहन बीमा <small>(Two Wheeler &amp; Four Wheeler Insurance)</small></div><div class="pb-c"><div class="pb-g two" style="padding-top:12px"><div class="pb-v"><div class="pb-i" style="padding:0">'+insArt("bike")+'</div><b>दोपहिया वाहन <small>Two Wheeler</small></b></div><div class="pb-v"><div class="pb-i" style="padding:0">'+insArt("car")+'</div><b>चारपहिया वाहन <small>Four Wheeler</small></b></div></div></div>'+
- '<div class="pb-s">1. वाहन बीमा के मुख्य प्रकार</div>'+TY.map(x=>'<div class="pb-c"><div class="pb-i" style="padding:0">'+insArt(x[0])+'</div><div class="pb-b"><h4>'+x[1]+'<small>'+x[2]+'</small></h4><p class="pb-n" style="color:var(--tx)">'+x[3]+'</p></div></div>').join('')+
- '<div class="pb-s">2. बीमा कराने के मुख्य फायदे</div><div class="pb-c"><div class="pb-b">'+BE.map(x=>'<div class="pb-p '+x[0]+'"><em>'+x[1]+'</em><span>'+x[2]+'</span></div>').join('')+'</div></div>'+
- '<div class="pb-s">3. नया बीमा या रिन्यूअल के लिए ज़रूरी दस्तावेज़</div><div class="pb-c"><div class="pb-i" style="padding:0">'+insArt("docs")+'</div><div class="pb-b">'+DO.map((d,i)=>'<div class="pb-p c'+(i%4+1)+'"><em>'+(i+1)+'</em><span>'+d+'</span></div>').join('')+'</div></div>'+
+ '<div class="pb-s">1. वाहन बीमा के मुख्य प्रकार और ज़रूरी दस्तावेज़</div><div class="pb3">'+TY.map(x=>'<div class="pb-c"><div class="pb-i" style="padding:0">'+insArt(x[0])+'</div><div class="pb-b"><h4>'+x[1]+'<small>'+x[2]+'</small></h4><p class="pb-n" style="color:var(--tx)">'+x[3]+'</p></div></div>').join('')+
+ '<div class="pb-c"><div class="pb-i" style="padding:0">'+insArt("docs")+'</div><div class="pb-b"><h4>ज़रूरी दस्तावेज़<small>नया बीमा / रिन्यूअल</small></h4>'+DO.map((d,i)=>'<div class="pb-p c'+(i%4+1)+'"><em>'+(i+1)+'</em><span>'+d+'</span></div>').join('')+'</div></div></div>'+
+ '<div class="pb-s">2. बीमा कराने के मुख्य फायदे</div><div class="pb3">'+BE.map(x=>'<div class="pb-c"><div class="pb-b"><div class="pb-p '+x[0]+'" style="flex-direction:column"><em>'+x[1]+'</em><span>'+x[2]+'</span></div></div></div>').join('')+'</div>'+
  '<a class="wc-b" href="'+wa+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:14px">💬 WhatsApp पर बीमा की जानकारी लें</a><a class="wc-b" href="tel:+918005007742" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:linear-gradient(135deg,#bfdbfe,#60a5fa);color:#0b2a5b">📞 कॉल करें: 800-500-7742</a></div>')}
 
 function olOrder(){closeM();const k=[...new Set(CAT.map(catOf))].find(c=>/online|service/i.test(c));CATSEL=k||"All";showShop()}
@@ -1350,6 +1349,6 @@ new MutationObserver(visShow).observe($("top"),{childList:true});
 </style>
 <link rel="stylesheet" href="changes.css?v=3">
 <link rel="stylesheet" href="dash.css?v=1">
-<link rel="stylesheet" href="cust.css?v=8">
-<script src="cust.js?v=9"></script>
+<link rel="stylesheet" href="cust.css?v=10">
+<script src="cust.js?v=10"></script>
 </body></html>

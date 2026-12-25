@@ -158,6 +158,19 @@ window.udConfirm=async()=>{const u=pcUpi(),a=u?+$("pc_amt").value||0:0,b=$("pc_o
   if($("pcpage")){b.disabled=false;b.textContent="✅ Submit";$("pc_back").disabled=false;$("pc_err").textContent=$("err")?$("err").textContent:""}};
 /* Send order request button Payment ke neeche */
 const _vd=vDetails;vDetails=function(){_vd();$("paybox").after($("btn").closest(".c"))};
+/* Insurance WhatsApp: pehle gadi ki jaankari */
+const _ins=insInfo;insInfo=function(){_ins();const a=document.querySelector('#mdl .pb a[href^="https://wa.me/"]');if(a)a.onclick=e=>{e.preventDefault();udInsForm()}};
+const insOpt=(n,list)=>'<div class="insr">'+list.map(x=>'<label><input type="radio" name="'+n+'" value="'+x[0]+'">'+x[1]+'</label>').join("")+'</div>';
+window.udInsForm=()=>openM('<b style="font-size:18px">🛡️ वाहन बीमा की जानकारी</b>'+
+  '<label>Gadi Number *<input id="ins_no" maxlength="15" autocapitalize="characters" placeholder="UP44 AB 1234" style="text-transform:uppercase"></label>'+
+  '<b class="insh">Gadi ka prakaar *</b>'+insOpt("ins_v",[["Two Wheeler","🏍️ Two Wheeler"],["Four Wheeler","🚗 Four Wheeler"],["Commercial","🚚 Commercial"]])+
+  '<b class="insh">Beema ka prakaar *</b>'+insOpt("ins_t",[["Third Party","Third Party"],["First Party","First Party (Full)"]])+
+  '<button class="full" onclick="udInsSend()">💬 WhatsApp par bhejein</button><button class="full ghost" style="margin-top:8px" onclick="insInfo()">← Back</button><div class="err" id="ins_err"></div>');
+window.udInsSend=()=>{const no=v("ins_no").toUpperCase(),pick=n=>(document.querySelector('input[name='+n+']:checked')||{}).value,g=pick("ins_v"),t=pick("ins_t"),er=$("ins_err");
+  if(no.replace(/[^A-Z0-9]/g,"").length<6)return er.textContent="Sahi Gadi Number likhein.";
+  if(!g)return er.textContent="Gadi ka prakaar chunein.";
+  if(!t)return er.textContent="Third Party ya First Party chunein.";
+  er.textContent="";window.open("https://wa.me/918005007742?text="+encodeURIComponent("नमस्ते, मुझे बीमा (Insurance) के बारे में जानकारी चाहिए।\nGadi Number: "+no+"\nGadi: "+g+"\nBeema: "+t),"_blank","noopener")};
 /* Visiting Card popup: 1 line me 3 box */
 const _vc=vcInfo;vcInfo=function(){_vc();const w=document.querySelector(".vc");w.classList.add("vc3");
   const g=w.querySelector(".vc-g");g.previousElementSibling.classList.add("vc-vh");
