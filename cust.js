@@ -156,6 +156,8 @@ window.udConfirm=async()=>{const u=pcUpi(),a=u?+$("pc_amt").value||0:0,b=$("pc_o
   await _send();
   /* fail hua to isi page par error dikhayein */
   if($("pcpage")){b.disabled=false;b.textContent="✅ Submit";$("pc_back").disabled=false;$("pc_err").textContent=$("err")?$("err").textContent:""}};
+/* Send order request button Payment ke neeche */
+const _vd=vDetails;vDetails=function(){_vd();$("paybox").after($("btn").closest(".c"))};
 /* Visiting Card popup: 1 line me 3 box */
 const _vc=vcInfo;vcInfo=function(){_vc();const w=document.querySelector(".vc");w.classList.add("vc3");
   const g=w.querySelector(".vc-g");g.previousElementSibling.classList.add("vc-vh");
