@@ -116,30 +116,46 @@ const _prof=vProfile;vProfile=function(){_prof.apply(this,arguments);if(!CU||PPW
   if(PEDIT){const i=$("pf_a");if(!i||i.tagName=="TEXTAREA")return;const t=document.createElement("textarea");t.id="pf_a";t.maxLength=200;t.rows=3;t.value=CU.address||"";t.placeholder="Ghar / dukaan no., gali, mohalla, shahar, PIN code";
     i.parentNode.firstChild.textContent="📍 Address";i.replaceWith(t)}
   else{const first=$("box").querySelector("button.full");if(first){const b=document.createElement("button");b.className="full";b.style.marginTop="8px";b.textContent="📍 "+(CU.address?"Update address":"Add address");b.onclick=udAddr;first.after(b)}}};
-/* Send order request par pehle Payment Confirm */
+/* Send order request ke baad alag page: Order Summary + Payment Confirmation + Submit */
 const _send=send;
 send=async function(){
-  const ok=v("name").length>=2&&/^\d{10}$/.test(v("mobile"))&&((!v("email")&&ST)||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email")))&&!v("website");
-  /* galti ho ya cart me product na ho to purana tarika (error wahi dikhayega) */
-  if(!ok||!lines().length||$("btn").disabled)return _send();
-  $("err").textContent="";const t=total(),upi=isUpi(),amt=Math.min(+v("payamt")||t,t);
-  openM('<b style="font-size:18px">Payment Confirm</b><div class="pctot">Order value <b>'+rs(t)+'</b></div>'+
-   '<div class="pcm"><label><input type="radio" name="pc" value="Cash"'+(upi?'':' checked')+' onchange="udPay()">💵 Cash (dukaan par)</label>'+(UPI?'<label><input type="radio" name="pc" value="UPI"'+(upi?' checked':'')+' onchange="udPay()">📱 UPI (abhi)</label>':'')+'</div>'+
-   '<div id="pc_upi" hidden><label>Amount (₹)<input id="pc_amt" type="number" min="1" step="0.01" value="'+amt+'" oninput="udPay()"></label><div id="pc_qr"></div><a class="full udbtn o" id="pc_link" href="#">Open in UPI app</a><label>UPI transaction ID (optional)<input id="pc_utr" maxlength="40" value="'+esc(v("utr"))+'"></label><div class="mu" style="font-size:12px">Payment ko dukaan apne bank app me check karke confirm karegi.</div></div>'+
-   '<button class="full" id="pc_ok" onclick="udConfirm()"></button><button class="full ghost" style="margin-top:8px" onclick="closeM()">Cancel</button><div class="err" id="pc_err"></div>');
-  udPay();
+  const L=lines();
+  const ok=v("name").length>=2&&/^\d{10}$/.test(v("mobile"))&&((!v("email")&&ST)||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email")))&&!v("website")&&(L.length||v("details").length>=2||FILES.length);
+  /* galti ho to purana tarika (error form par hi dikhega) */
+  if(!ok||$("btn").disabled)return _send();
+  $("err").textContent="";saveDet();
+  const t=total(),upi=!!L.length&&isUpi(),amt=Math.min(+v("payamt")||t,t),form=$("box").querySelector(".lay"),P=document.createElement("div");
+  const row=(k,x)=>x?'<div class="pcr"><span>'+k+'</span><b>'+esc(x)+'</b></div>':'';
+  P.id="pcpage";
+  P.innerHTML='<div class="c"><b class="pch">🧾 Order Summary</b>'+
+    (L.length?'<div class="pctw"><table><tr><th>Product</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>'+L.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+Q[x.id]+'</td><td>'+rs(x.rate)+'</td><td>'+rs(Math.round(Q[x.id]*x.rate*100)/100)+'</td></tr>').join("")+'</table></div><div class="pctot">Total <b>'+rs(t)+'</b></div>':'<div class="mu">Cart me product nahi hai. Amount dukaan batayegi.</div>')+
+    row("Name",v("name"))+row("Mobile",v("mobile"))+row("Email",v("email"))+row("Address",v("address"))+row("Description",v("details"))+row("Needed by",v("deadline"))+row("Files",[...FILES].map(f=>f.name).join(", "))+'</div>'+
+    '<div class="c"><b class="pch">💳 Payment Confirmation</b>'+
+    (L.length?'<div class="pcm"><label><input type="radio" name="pc" value="Cash"'+(upi?'':' checked')+' onchange="udPay(1)">💵 Cash (dukaan par)</label>'+(UPI?'<label><input type="radio" name="pc" value="UPI"'+(upi?' checked':'')+' onchange="udPay(1)">📱 UPI (abhi)</label>':'')+'</div>'+
+     '<div id="pc_upi" hidden><label>Amount (₹)<input id="pc_amt" type="number" min="1" step="0.01" value="'+amt+'" oninput="udPay(1)"></label><div id="pc_qr"></div><a class="full udbtn o" id="pc_link" href="#">Open in UPI app</a><label>UPI transaction ID (optional)<input id="pc_utr" maxlength="40" value="'+esc(v("utr"))+'"></label><div class="mu pcnote">Payment ko dukaan apne bank app me check karke confirm karegi.</div></div>':'')+
+    '<label class="pcchk"><input type="checkbox" id="pc_chk" onchange="udPay()"><span id="pc_txt"></span></label>'+
+    '<button class="full" id="pc_ok" onclick="udConfirm()" disabled>✅ Submit</button><button class="full ghost" id="pc_back" onclick="udBack()">← Back to details</button><div class="err" id="pc_err"></div></div>';
+  form.style.display="none";$("box").appendChild(P);udPay(1);P.scrollIntoView();
 };
 const pcUpi=()=>!!document.querySelector('input[name=pc][value=UPI]:checked');
-window.udPay=()=>{const u=pcUpi(),t=total();$("pc_upi").hidden=!u;$("pc_err").textContent="";
-  $("pc_ok").textContent=u?"✅ Payment kar diya – Confirm & Send":"✅ Cash Confirm & Send";if(!u)return;
+/* reset=1: payment badla, to confirm tick dobara lagana hoga */
+window.udPay=reset=>{const u=pcUpi(),t=total(),c=$("pc_chk");if(reset)c.checked=false;$("pc_ok").disabled=!c.checked;$("pc_err").textContent="";
+  $("pc_txt").textContent=u?"Maine UPI se payment kar diya hai.":lines().length?"Main cash payment dukaan par karunga/karungi.":"Upar di gayi jaankari sahi hai.";
+  if(!$("pc_upi"))return;$("pc_upi").hidden=!u;if(!u)return;
   let a=+$("pc_amt").value||0;if(a>t){a=t;$("pc_amt").value=t}
   const link="upi://pay?pa="+encodeURIComponent(UPI.id)+"&pn="+encodeURIComponent(UPI.name||"")+"&am="+a.toFixed(2)+"&cu=INR&tn="+encodeURIComponent("Order "+v("mobile"));
   $("pc_link").href=link;$("pc_qr").innerHTML="";if(!(a>0))return;
   try{const q=qrcode(0,"M");q.addData(link);q.make();$("pc_qr").innerHTML=q.createSvgTag(5,4)+'<b>Pay '+rs(a)+'</b>'}catch(_){$("pc_qr").textContent="QR not available"}};
-window.udConfirm=()=>{const u=pcUpi(),a=u?+$("pc_amt").value||0:0;
+window.udBack=()=>{$("pcpage").remove();const f=$("box").querySelector(".lay");f.style.display="";f.scrollIntoView()};
+window.udConfirm=async()=>{const u=pcUpi(),a=u?+$("pc_amt").value||0:0,b=$("pc_ok");
+  if(!$("pc_chk").checked||b.disabled)return;
   if(u&&!(a>0))return $("pc_err").textContent="Amount likhein.";
-  const radio=document.querySelector('input[name=pm][value='+(u?"UPI":"Cash")+']');if(!radio)return closeM();
-  radio.checked=true;if(u){payEdited=true;$("payamt").value=a;$("utr").value=$("pc_utr").value.trim()}pay();closeM();_send()};
+  const radio=document.querySelector('input[name=pm][value='+(u?"UPI":"Cash")+']');
+  if(radio){radio.checked=true;if(u){payEdited=true;$("payamt").value=a;$("utr").value=$("pc_utr").value.trim()}pay()}
+  b.disabled=true;b.textContent="Sending…";$("pc_back").disabled=true;
+  await _send();
+  /* fail hua to isi page par error dikhayein */
+  if($("pcpage")){b.disabled=false;b.textContent="✅ Submit";$("pc_back").disabled=false;$("pc_err").textContent=$("err")?$("err").textContent:""}};
 /* Visiting Card popup: 1 line me 3 box */
 const _vc=vcInfo;vcInfo=function(){_vc();const w=document.querySelector(".vc");w.classList.add("vc3");
   const g=w.querySelector(".vc-g");g.previousElementSibling.classList.add("vc-vh");

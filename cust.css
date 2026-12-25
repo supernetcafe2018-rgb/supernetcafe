@@ -118,13 +118,20 @@ html body.udb .udd .udst.five5 button{gap:10px}
 @media(max-width:900px){.udst.five5{grid-template-columns:repeat(2,minmax(0,1fr))}.udst.five5>button:last-child{grid-column:1/-1}}
 /* auto logout timer sidebar ke Logout ko na dhake */
 @media(min-width:901px){body.udb #idlebadge{left:240px!important}}
-/* Payment Confirm popup */
-.pctot{margin:8px 0;font-size:15px}.pctot b{font-size:22px;color:#07832f;margin-left:6px}
+/* Order Summary + Payment Confirmation page */
+#pcpage{max-width:720px;margin:0 auto;padding:4px}#pcpage .c{margin-bottom:12px}
+.pch{display:block;font-size:18px;margin-bottom:10px}
+.pctw{overflow-x:auto}.pctw table{width:100%;border-collapse:collapse;font-size:14px}
+.pctw th,.pctw td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:right}.pctw th:first-child,.pctw td:first-child{text-align:left;word-break:break-word}
+.pctot{margin:10px 0;font-size:15px;text-align:right}.pctot b{font-size:22px;color:#07832f;margin-left:6px}
+.pcr{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}.pcr span{color:var(--mu)}.pcr b{text-align:right;word-break:break-word;min-width:0}
 .pcm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
 .pcm label{display:flex!important;align-items:center;gap:6px;border:2px solid var(--bd);border-radius:12px;padding:10px;font-weight:700;cursor:pointer;margin:0}
-.pcm label:has(:checked){border-color:#07832f;background:rgba(7,131,47,.1)}.pcm input{width:auto!important;margin:0!important}
+.pcm label:has(:checked){border-color:#07832f;background:rgba(7,131,47,.1)}.pcm input,.pcchk input{width:auto!important;margin:0!important}
 #pc_qr{text-align:center;margin:8px 0}#pc_qr svg{max-width:200px;height:auto;background:#fff;border-radius:8px;display:block;margin:0 auto 4px}
-#pc_link{display:block;margin-bottom:10px}
+#pc_link{display:block;margin-bottom:10px}.pcnote{font-size:12px}
+.pcchk{display:flex!important;align-items:center;gap:10px;margin:14px 0 10px;font-weight:700;cursor:pointer}.pcchk input{transform:scale(1.3)}
+#pc_ok:disabled{opacity:.5;cursor:not-allowed}#pc_back{margin-top:8px}
 /* Visiting Card popup: 3 box per line */
 .md:has(>.vc3)>.vc3{max-width:1100px}
 .vc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -134,3 +141,5 @@ html body.udb .udd .udst.five5 button{gap:10px}
 .vc3 .vc-v{min-width:0}
 .vc3>.vc-vh{display:none}
 @media(max-width:700px){.vc3>.vc-k,.vc3 .vc-v{grid-column:1/-1}}
+#pcpage #pc_ok{background:#07832f!important;color:#fff!important}
+#pcpage #pc_back{background:var(--card)!important;color:var(--tx,inherit)!important;border:1px solid var(--bd)!important;box-shadow:none!important}
