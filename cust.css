@@ -154,3 +154,72 @@ html body.udb .udd .udst.five5 button{gap:10px}
 .insr label{flex:1 1 120px;display:flex!important;align-items:center;gap:6px;border:2px solid var(--bd);border-radius:12px;padding:10px;margin:0;font-weight:700;cursor:pointer}
 .insr label:has(:checked){border-color:#07832f;background:rgba(7,131,47,.1)}.insr input{width:auto!important;margin:0!important}
 .insr+.full{margin-top:14px}
+/* Your details page: Order summary, Payment aur Send button bade */
+@media(min-width:900px){html body #box .lay:has(#paybox):not(.nc){grid-template-columns:minmax(0,1fr) 460px}}
+html body #box .lay:has(#paybox) .rc{position:static}
+html body #box .lay .rc>.c{padding:22px}
+html body #box .lay .rc>.c>b{font-size:22px}
+html body #box .lay .rc #sum,html body #box .lay .rc #sum *{font-size:18px}
+html body #box .lay .rc #sum input{width:84px!important;min-height:48px;font-weight:700}
+html body #box .lay .rc #sum button{font-size:16px!important;padding:12px 20px!important}
+html body #box .lay .rc .pm label{font-size:19px!important;font-weight:700;min-height:64px;display:flex;align-items:center;gap:10px}
+html body #box .lay .rc .pm input{width:22px!important;height:22px;margin:0}
+html body #box .lay .rc #btn,html body #box .lay .rc #btn+button{font-size:20px!important;min-height:62px}
+/* Online Services popup: 6 box per line aur header me QR */
+.md:has(>.pb .ol-g)>.pb{max-width:1280px}
+@media(min-width:600px){html body .md .pb .ol-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){html body .md .pb .ol-g{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ol-g>.ol-t{min-width:0;overflow-wrap:anywhere}
+.pb-h:has(.olqr){padding-right:190px;min-height:180px}
+.pb-h .olqr{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:2;background:#fff;border-radius:14px;padding:8px;width:146px;text-align:center;text-decoration:none;box-sizing:border-box}
+.pb-h .olqr svg{display:block;width:130px;height:130px}.pb-h .olqr b{display:block;color:#0b2a5b;font-size:13px;margin-top:4px}
+@media(max-width:560px){.pb-h:has(.olqr){padding-right:16px}.pb-h .olqr{position:static;display:block;transform:none;margin:12px auto 0}}
+/* Carousel QR (Scan & Print) */
+.hqr{display:flex;align-items:center;gap:12px;background:#fff;color:#0b2a5b;border-radius:16px;padding:8px;text-decoration:none;text-align:left;box-sizing:border-box;text-shadow:none;box-shadow:0 12px 28px -8px rgba(0,0,0,.45)}
+.hqr svg{width:112px;height:112px;flex:0 0 auto}
+.hqr b{display:block;font-size:19px;font-weight:900;color:#be123c}
+.hqr small{display:block;font-size:14px;font-weight:700;line-height:1.35;margin-top:3px}
+#landing>.hqr{margin:8px 0;justify-content:center}
+#landing .hero>.hqr{position:absolute;z-index:3;bottom:30px;left:calc(3% + 716px);width:340px}
+#landing .hero.s0>.hqr{left:auto;right:14px;bottom:auto;top:14px;width:150px;flex-direction:column;gap:4px;text-align:center}
+#landing .hero.s0>.hqr svg{width:100px;height:100px}
+#landing .hero.s0>.hqr b{font-size:14px}#landing .hero.s0>.hqr small{font-size:10.5px}
+@media(min-width:900px) and (max-width:1399px){
+ #landing .hero .hs .sl{width:56%}
+ #landing .hero:not(.s0)>.hqr{left:calc(59% + 10px);width:158px;flex-direction:column;gap:4px;text-align:center;bottom:26px}
+ #landing .hero:not(.s0)>.hqr svg{width:92px;height:92px}
+ #landing .hero:not(.s0)>.hqr b{font-size:14px}#landing .hero:not(.s0)>.hqr small{font-size:10.5px}
+ #landing .hero .hs .sa{max-width:17%}
+}
+@media(min-width:900px) and (max-width:1199px){
+ #landing .hero:not(.s0)>.hqr{bottom:20px;padding:6px}
+ #landing .hero:not(.s0)>.hqr svg{width:72px;height:72px}
+ #landing .hero:not(.s0)>.hqr small{font-size:10px;line-height:1.25}
+}
+@media(min-width:1200px) and (max-width:1399px){
+ #landing .hero:not(.s0)>.hqr{left:64%;bottom:22px}
+}
+@media(min-width:900px) and (max-width:1199px){
+ #landing .hero:not(.s0)>.hqr{left:calc(59% + 16px);bottom:16px;width:164px}
+ #landing .hero:not(.s0)>.hqr svg{width:86px;height:86px}
+ #landing .hero:not(.s0)>.hqr b{font-size:13px}
+}
+/* Printing & Photocopy popup: 6 box per line */
+.md:has(>.pb .pp6)>.pb{max-width:1280px}
+.pp6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(min-width:600px){.pp6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.pp6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.pp6>*{min-width:0;margin:0!important;overflow-wrap:anywhere;background:var(--card)}
+.pp6 .pb-q{flex-wrap:wrap}.pp6 .pp-2{flex:1 1 100%}
+.pp6 .pb-b{padding:10px}.pp6 .pp-t{font-size:13px}.pp6 .pp-sz{gap:5px}.pp6 .pp-z{padding:4px 6px;gap:5px}
+.pp6 .pb-p{flex-wrap:wrap}
+.pp6 .pph{display:block;font-size:15px;margin-bottom:4px}
+.pp6 .pb-q .pp-2,.pp6 .pb-q>.pb-th{display:none}.pp6 .pb-q{padding:6px 10px;gap:4px}.pp6 .pb-q b{font-size:13px}
+.pp6 .pp-sz{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pp6 .pp-z{min-height:0;padding:3px 4px;justify-content:center}.pp6 .pp-z i{display:none}.pp6 .pp-z b{font-size:12px}
+.pp6 .pb-p{margin:4px 0}
+/* Posters & Banners popup */
+.pb3>.pb-v{font-size:14px}.pb3>.pb-v b{font-size:16px;padding:12px 14px 4px}.pb3>.pb-v p{padding:0 14px 14px}
+.pb3 .pb-q{flex-direction:column;align-items:stretch;text-align:center;border:0}.pb3 .pb-q .pb-th{width:100%;flex:none}
+.pb3 h4 small{display:block}
+/* aakhri akela tips box beech me */
+@media(min-width:701px){.pb3>.pb-c:last-child:nth-child(3n+1){grid-column:2}}
