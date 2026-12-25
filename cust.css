@@ -223,3 +223,13 @@ html body #box .lay .rc #btn,html body #box .lay .rc #btn+button{font-size:20px!
 .pb3 h4 small{display:block}
 /* aakhri akela tips box beech me */
 @media(min-width:701px){.pb3>.pb-c:last-child:nth-child(3n+1){grid-column:2}}
+/* Staff Work tabs */
+.udtabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:14px auto;padding:0 12px}
+html body #box .udtabs button{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card)!important;color:var(--tx,inherit)!important;border:2px solid var(--bd)!important;border-radius:16px!important;padding:16px 8px;cursor:pointer;font:inherit}
+.udtabs span{font-size:30px}.udtabs b{font-size:16px}.udtabs small{color:var(--mu)}
+html body #box .udtabs button.on{border-color:#07832f!important;background:rgba(7,131,47,.12)!important}
+html body #box .stw.udone{grid-template-columns:minmax(0,1fr);max-width:924px}
+html body #box .stw.udone .ostk{position:static;max-height:none}
+.stw [hidden]{display:none!important}
+.oda{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.oda button{flex:1 1 110px}
+.udsub{padding-left:30px!important;font-size:13px!important}

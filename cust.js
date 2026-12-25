@@ -46,9 +46,9 @@ window.udView=i=>{const o=DATA&&DATA.rows[i];if(!o)return;if(ST)return staffOrde
 window.udSupport=()=>openM('<b>Support / Contact Us</b><p>Super Net Cafe, Sultanpur Road, Para Chauraha, Sultanpur U.P.</p><a class="full udbtn" href="tel:8005007742">📞 800-500-7742</a><a class="full udbtn" style="margin-top:8px" href="https://wa.me/918005007742" target="_blank" rel="noopener">💬 WhatsApp</a><a class="full udbtn o" style="margin-top:8px" href="mailto:supernetcafe2018@gmail.com">✉️ Email</a>');
 
 /* actions */
-const orders=()=>ST?staffPanel():myReq();
+const orders=()=>{STAB="";ST?staffPanel():myReq()};
 const ACT={dash:()=>{FILTER="";LAND=false;showHome()},orders,wish:()=>go("wish"),profile:()=>profile(),cart:()=>gotoCart(),shop:()=>showShop(),track:()=>{location.href="track.html"},support:()=>udSupport(),
-  att:()=>attendance(),newo:()=>{location.href="manage.html#new"},manage:()=>{location.href="manage.html"},serv:()=>{LAND=true;showHome()},logout:()=>logout()};
+  att:()=>attendance(),sreq:()=>{STAB="req";staffPanel()},sord:()=>{STAB="ord";staffPanel()},newo:()=>{location.href="manage.html#new"},manage:()=>{location.href="manage.html"},serv:()=>{LAND=true;showHome()},logout:()=>logout()};
 window.udGo=a=>{OPEN=false;document.body.classList.remove("udo");ACT[a]();drawTopBits()};
 window.udMenu=()=>{document.body.classList.toggle("udo")};
 
@@ -58,14 +58,14 @@ hd.id="udh";sd.id="udsd";sh.id="udsh";sh.onclick=()=>document.body.classList.rem
 function drawTopBits(){
   if(!lg()){hd.innerHTML=sd.innerHTML="";return}
   const u=me(),n=DATA&&DKEY===key()?DATA.rows.filter(o=>!o.done&&!o.dead).length:0;
-  const cur=VIEW=="wish"?"wish":VIEW=="profile"?"profile":VIEW=="mine"||VIEW=="staff"?"orders":VIEW=="att"?"att":HOME&&VIEW=="shop"?(LAND?"serv":"dash"):"shop";
-  const items=ST?[["dash","home","Dashboard"],["orders","bag","Staff Work"],["att","cal","Attendance"],["newo","plus","New Order"],["manage","tool","Manage"],["shop","cart","Products"],["wish","heart","My Wishlist"],["profile","user","My Profile"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]
+  const cur=VIEW=="wish"?"wish":VIEW=="profile"?"profile":VIEW=="staff"&&STAB?(STAB=="req"?"sreq":"sord"):VIEW=="mine"||VIEW=="staff"?"orders":VIEW=="att"?"att":HOME&&VIEW=="shop"?(LAND?"serv":"dash"):"shop";
+  const items=ST?[["dash","home","Dashboard"],["orders","bag","Staff Work"],["sreq","track","Online Order Requests"],["sord","cart","Orders"],["att","cal","Attendance"],["newo","plus","New Order"],["manage","tool","Manage"],["shop","cart","Products"],["wish","heart","My Wishlist"],["profile","user","My Profile"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]
    :[["dash","home","Dashboard"],["orders","bag","My Orders"],["wish","heart","My Wishlist"]].concat([["shop","plus","Products & Order"],["cart","cart","Cart ("+qtyAll()+")"],["track","track","Track Order"],["serv","grid","Services"],["profile","user","My Profile"],["support","help","Support"],["logout","out","Logout"]]);
   let seen=false;
   const logo=document.querySelector(".hd .brand img"),ins=$("pwaI");
   hd.innerHTML='<button class="udm" onclick="udMenu()" aria-label="Menu">'+ic("menu")+'</button><div class="udn" onclick="udGo(\'dash\')">'+(logo?'<img src="'+logo.src+'" alt="">':'')+'<div>Super <b>Net Cafe</b><small>&amp; Printing Press</small></div></div><div class="udt">Superior Quality at Affordable Prices</div>'+
    (ins&&!ins.hidden?'<button class="udins" onclick="pwaInstall()">⬇ Install app</button>':'')+'<button class="udbell" onclick="udGo(\'orders\')" aria-label="Pending orders: '+n+'">'+ic("bell")+(n?'<em>'+n+'</em>':'')+'</button><button class="udu" onclick="udGo(\'profile\')"><span>'+ic("user")+'</span><b>'+esc(u.name)+' ▾</b></button>';
-  sd.innerHTML='<nav>'+items.map(x=>{const on=x[0]==cur&&!seen&&(seen=true);return'<button class="'+(on?"on":"")+'" onclick="udGo(\''+x[0]+'\')">'+ic(x[1])+'<span>'+x[2]+'</span></button>'}).join("")+'</nav><div class="udty"><span>🛍️</span><b>Thank You!</b><i>For Shopping With Us</i></div>';
+  sd.innerHTML='<nav>'+items.map(x=>{const on=x[0]==cur&&!seen&&(seen=true);return'<button class="'+(on?"on":"")+(x[0]=="sreq"||x[0]=="sord"?" udsub":"")+'" onclick="udGo(\''+x[0]+'\')">'+ic(x[1])+'<span>'+x[2]+'</span></button>'}).join("")+'</nav><div class="udty"><span>🛍️</span><b>Thank You!</b><i>For Shopping With Us</i></div>';
 }
 
 /* dashboard */
@@ -91,7 +91,7 @@ function paint(){
   $("box").innerHTML='<div class="udd"><section class="udw"><div><h2>Welcome Back,<b>'+esc(u.name)+' !</b></h2><p class="udpill">Superior Quality at Affordable Prices</p><small>Happy Shopping at Super Net Cafe &amp; Printing Press 🙂</small></div><img src="hero.webp" alt=""></section>'+
   '<section class="udpr"><div class="udpt"><span>'+ic("user")+'</span><div><b>'+esc(u.name)+'</b>'+role()+'</div></div><p>'+ic("phone")+esc(CU?"+91 "+CU.mobile:DL?DL.login:"Staff account")+'</p>'+(MAIL?'<p>'+ic("mail")+esc(MAIL)+'</p>':'')+'<button class="udbtn o" onclick="udGo(\'profile\')">✏️ '+(CU?"Edit Profile":"View Profile")+'</button></section>'+
   '<div class="udst'+(ST?" five5":"")+'">'+stats.map(s=>'<button style="background:'+s[0]+'" onclick="'+(s[4]||"udGo('orders')")+'">'+ic(s[1])+'<span><b>'+s[2]+'</b>'+s[3]+'</span></button>').join("")+'</div>'+
-  '<section class="udp udr"><div class="udph"><h3>'+ic("cart")+'Recent Orders</h3><button class="udbtn" onclick="udGo(\'orders\')">View All Orders →</button></div><div class="udtw"><table><tr><th>Order #</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th><th>Action</th></tr>'+rows+'</table></div></section>'+
+  '<section class="udp udr"><div class="udph"><h3>'+ic("cart")+'Recent Orders</h3><button class="udbtn" onclick="udGo(\''+(ST?"sord":"orders")+'\')">View All Orders →</button></div><div class="udtw"><table><tr><th>Order #</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th><th>Action</th></tr>'+rows+'</table></div></section>'+
   '<section class="udp udq"><h3>⚡ Quick Links</h3><div>'+ql.map(q=>'<button class="'+q[0]+'" onclick="udGo(\''+q[3]+'\')">'+ic(q[1])+q[2]+'</button>').join("")+'</div></section>'+
   '<div class="udf"><div>'+ic("track")+'<span><b>Fast &amp; Reliable Delivery</b>Your Orders, Our Priority</span></div><div>'+ic("shield")+'<span><b>Secure Payments</b>Shop with Confidence</span></div><button onclick="udGo(\'shop\')">Happy Shopping! 🙂</button></div></div>';
 }
@@ -201,6 +201,19 @@ const _pb=pbInfo;pbInfo=function(){_pb();const w=document.querySelector("#mdl .p
   [6,7].forEach((n,i)=>{const h=H[2+i];C[n].querySelector(".pb-b").insertAdjacentHTML("afterbegin",'<h4><div>'+h.innerHTML.replace(/^\d\.\s*/,"")+'</div></h4>');h.remove();main.append(C[n])});
   [...C[5].querySelectorAll(".pb-q")].forEach(x=>{const c=document.createElement("div");c.className="pb-c";c.append(x);tips.append(c)});
   C[5].remove();H[0].after(main);H[1].after(tips)};
+/* Staff Work: Online Order Requests aur Orders alag option; Orders me Status & Invoice */
+let STAB="";
+const _ds=drawStaff;drawStaff=function(){_ds();const w=$("box").querySelector(".stw");if(!w)return;
+  const tab=(k,icon,name,n)=>'<button class="'+(STAB==k?"on":"")+'" onclick="udStab(\''+k+'\')"><span>'+icon+'</span><b>'+name+'</b><small>'+n+'</small></button>';
+  w.insertAdjacentHTML("beforebegin",'<div class="udtabs">'+tab("req","📥","Online Order Requests",SQ.filter(r=>r.status=="New").length+" new"+(RS.length?" · "+RS.length+" password reset":""))+
+    tab("ord","📦","Orders",SORD===null?"—":SORD.filter(o=>o.status!="Delivered").length+" running")+'</div>');
+  w.classList.add("udone");w.querySelector(".stl").hidden=STAB!="req";$("ordbox").hidden=STAB!="ord"};
+window.udStab=k=>{STAB=k;drawStaff();drawTopBits()};
+const _ol=ordList;ordList=function(){_ol();document.querySelectorAll("#ordl .od").forEach(d=>{const no=d.querySelector(".odh b").textContent,a=document.createElement("div");a.className="oda";
+  a.innerHTML='<button class="sm">🔄 Status</button><button class="sm navy">🧾 Invoice</button>';a.children[0].onclick=()=>udStatus(no);a.children[1].onclick=()=>staffOrder(no);d.append(a)})};
+window.udStatus=no=>{const o=(SORD||[]).find(x=>String(x.no)==no);if(!o)return;
+  openM('<b style="font-size:18px">Order status – '+esc(no)+'</b><p>'+esc(o.cust)+'</p><label>Status<select id="os">'+OSTS.map(x=>'<option'+(x==o.status?" selected":"")+'>'+x+'</option>').join("")+'</select></label><button class="full" id="os_b">Update status</button><div class="err" id="ose"></div>');
+  $("os_b").onclick=async()=>{const b=$("os_b");b.disabled=true;try{await rpc("staff_order_status",{p_token:STK,p_no:no,p_status:v("os")});closeM();vStaff()}catch(_){b.disabled=false;$("ose").textContent="Could not update."}}};
 /* Visiting Card popup: 1 line me 3 box */
 const _vc=vcInfo;vcInfo=function(){_vc();const w=document.querySelector(".vc");w.classList.add("vc3");
   const g=w.querySelector(".vc-g");g.previousElementSibling.classList.add("vc-vh");
