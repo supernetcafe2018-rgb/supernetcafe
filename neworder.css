@@ -1,0 +1,32 @@
+/* Create Order page */
+.co h4{margin:10px 0 6px}
+.co-top,.co-bar,.co-r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.co-top h2{margin:0}
+.co-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.co-p{border:1px solid var(--bd);border-radius:8px;padding:12px;margin-top:10px;background:var(--card)}
+.co-p h4{margin-top:0}
+.co .blue{background:color-mix(in srgb,#2563eb 8%,var(--card))}
+.co .green{background:color-mix(in srgb,#16a34a 8%,var(--card))}
+.co-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
+.co-g .all{grid-column:1/-1}
+.co input,.co select,.co textarea{padding:7px 9px;border-radius:6px}
+.co button{width:auto;margin:0}
+.co-add{display:flex;gap:8px;flex-wrap:wrap}
+.co .co-add input{flex:1 1 220px;max-width:360px;margin:0}
+.co .co-add #n_fq{flex:0 0 90px}
+.co-tw{overflow-x:auto;margin:10px 0;background:var(--card);border-radius:6px}
+.co-t{width:100%;min-width:560px;border-collapse:collapse}
+.co-t th,.co-t td{padding:8px;text-align:left;border-bottom:1px solid var(--bd)}
+.co .co-t input{margin:0;max-width:220px}
+.co-t small{display:block;color:var(--ok)}.co-t small.low{color:var(--bad)}
+.co-empty{padding:18px;text-align:center;margin:0}
+.co .co-ck{display:flex;align-items:center;gap:8px}
+.co .co-ck input{width:auto;margin:0}
+.co .co-r{display:flex;margin:6px 0}
+.co-r span{display:flex;gap:6px;width:180px}
+.co .co-r input,.co .co-r select{margin:0}
+.co .co-r select{width:64px}
+.co-big{font-size:20px;font-weight:700}
+.co-bar{position:sticky;bottom:0;z-index:5;margin-top:12px;padding:10px 14px;background:var(--card);border:1px solid var(--bd);border-radius:8px;font-size:18px}
+.co-bar div{display:flex;gap:8px}
+@media(max-width:800px){.co-2{grid-template-columns:1fr}}

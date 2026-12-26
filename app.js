@@ -98,7 +98,7 @@ const HID=["new","stock","att","dealers","staff","note","pay"],IC={dash:"🏠",o
  <div class="sb-f"><div class="sb-p"><small>Last backup</small><b>${S.lastBackup||"never"}</b></div><div class="sb-u"><span class="av">${e(ini)}</span><div><b>${e(U.name)}</b><small>${e(U.role)}</small></div></div></div></div>
  <div id="main"><div class="tb"><div><small>Super Net Cafe · ${admin()?"Admin":"Staff"} dashboard</small><b>${vt}</b></div><div class="tbr"><span class="chip">${nw}</span><span class="av">${e(ini)}</span></div></div>${V[view]()}</div>`;
 }
-function go(x){view=x;q="";if(x=="req")loadReq();if(x=="dealers")loadDealers();if(x=="offers")loadOffers();if(x=="note")loadNote();if(x=="links"){LE=null;PIMG.l="";loadLinks()}if(x=="cust"&&admin())loadBlocked();if(x=="new"){NI=[{sel:"",name:"",qty:1,rate:""}];REQID=null}SBO=false;$("side")&&$("side").classList.remove("open");render()}
+function go(x){view=x;q="";if(x=="req")loadReq();if(x=="dealers")loadDealers();if(x=="offers")loadOffers();if(x=="note")loadNote();if(x=="links"){LE=null;PIMG.l="";loadLinks()}if(x=="cust"&&admin())loadBlocked();if(x=="new"){NI=[];REQID=null}SBO=false;$("side")&&$("side").classList.remove("open");render()}
 let SBO=false;
 function sbt(f){SBO=f===undefined?!SBO:f;const a=$("side"),k=$("sbk");a&&a.classList.toggle("open",SBO);k&&k.classList.toggle("on",SBO)}
 function login(){const s=S.staff.find(x=>x.id==v("lu"));if(s&&s.pin==v("lp")){U=s;render()}else toast("Wrong PIN")}
@@ -148,18 +148,35 @@ dash(){
  <div class="c bp"><div class="bp-h"><h3>📊 Business performance</h3><div class="bp-seg">${["daily","weekly","monthly"].map(x=>`<button class="${cm==x?"on":""}" onclick="cm='${x}';render()">${x}</button>`).join("")}</div></div>${chart()}</div>${mperf()}
  <h3 style="margin-top:14px">Recent orders</h3>${tbl(OH,O.slice(-6).reverse().map(orow))}`},
 new(){
- return `<div class="row"><h2 style="margin:0;flex:1">Book New Order</h2><button class="s" onclick="go('dash')">← Dashboard</button></div><div class="no"><div class="c"><h3>👤 Customer</h3><div class="f">
- <label>Customer name* (select or type)<input id="n_c" list="cl" autocomplete="off" oninput="fillN()"></label><datalist id="cl">${S.cust.map(c=>`<option value="${e(c.name)}">${e(c.mobile)}</option>`).join("")}</datalist>
- <label>Mobile*<input id="n_m" inputmode="numeric" maxlength="10" oninput="if(this.value.length==10)fillC()" onchange="fillC()"></label><label>Email Id (optional)<input id="n_em" type="email" maxlength="120" autocomplete="off"></label><label>Address<input id="n_a"></label><div id="n_due" style="grid-column:1/-1"></div>
- 
- </div></div><div class="c"><h3>🛒 Items</h3><div class="f"><div id="n_items" style="grid-column:1/-1">${itemsHtml()}</div><div style="grid-column:1/-1;margin-bottom:8px"><button type="button" class="s" onclick="addItem()">+ Add another item</button><label style="display:inline-flex;gap:8px;align-items:center;color:var(--tx);margin:0 0 0 10px"><input type="checkbox" id="n_ded" checked style="width:auto">Deduct stock automatically</label></div></div></div><div class="c"><h3>🧾 Job &amp; payment</h3><div class="f">
- <label>Sides<select id="n_sd"><option>Single Side</option><option>Double Side</option></select></label><label>Design required<select id="n_d"><option>No</option><option>Yes</option></select></label>
- <label>Priority<select id="n_p"><option>Normal</option><option>Urgent</option></select></label><label>Deadline<input id="n_dl" type="date"></label>
- <label>Discount (₹)<input id="n_ds" type="number" min="0" step="0.01" value="0" oninput="calc()"></label><label>GST % (optional)<input id="n_g" type="number" min="0" step="0.01" value="0" oninput="calc()"></label>
- <label>Advance (₹)<input id="n_adv" type="number" min="0" step="0.01" value="0" oninput="calc()"></label><label>Advance mode<select id="n_pm" onchange="calc()">${MODES.map(c=>`<option>${c}</option>`).join("")}</select></label>
- <label>Assigned employee<select id="n_e">${S.staff.map(s=>`<option>${e(s.name)}</option>`).join("")}</select></label></div>
- <label>Description<textarea id="n_ds2" rows="2"></textarea></label>
- <div id="n_qr" style="margin-bottom:10px"></div></div></div><div class="bar"><div class="tot"><b>Total: <span id="n_t">₹0.00</span></b><b>Remaining: <span id="n_b">₹0.00</span></b></div><button class="big" onclick="book()">✔ Book Order</button></div>`},
+ return `<div class="no co">
+<div class="co-top"><h2>Create Order</h2><button class="s" onclick="go('dash')">← Dashboard</button></div>
+<div class="co-2">
+ <section class="co-p blue"><h4>Select customer</h4><div class="co-g">
+  <label>Customer name*<input id="n_c" list="cl" autocomplete="off" placeholder="Search or type name" oninput="fillN()"></label><datalist id="cl">${S.cust.map(c=>`<option value="${e(c.name)}">${e(c.mobile)}</option>`).join("")}</datalist>
+  <label>Mobile*<input id="n_m" inputmode="numeric" maxlength="10" oninput="if(this.value.length==10)fillC()" onchange="fillC()"></label>
+  <label>Email (optional)<input id="n_em" type="email" maxlength="120" autocomplete="off"></label><label>Address<input id="n_a"></label></div><div id="n_due"></div></section>
+ <section class="co-p grey"><div class="co-g">
+  <label>Order date<input id="n_date" type="date" value="${d0()}"></label><label>Due date<input id="n_dl" type="date"></label>
+  <label class="all">Reference<input id="n_ref" placeholder="PO number, sales person etc. (optional)"></label></div></section>
+</div>
+<h4>Products &amp; services</h4>
+<section class="co-p blue">
+ <div class="co-add"><input id="n_find" list="pl" autocomplete="off" placeholder="Search products or type a new name" onkeydown="if(event.key=='Enter')addItem()"><datalist id="pl">${S.stock.map(s=>`<option value="${e(s.name)}">${s.qty} ${e(s.unit)}</option>`).join("")}</datalist><input id="n_fq" type="number" min="1" placeholder="Qty" onkeydown="if(event.key=='Enter')addItem()"><button type="button" onclick="addItem()">+ Add to Bill</button></div>
+ <div class="co-tw" id="n_items">${itemsHtml()}</div>
+ <label class="co-ck"><input type="checkbox" id="n_ded" checked>Deduct stock automatically</label>
+</section>
+<div class="co-2">
+ <div><section class="co-p grey"><label>Notes / description<textarea id="n_ds2" rows="4" placeholder="Thank you for choosing Super Net Cafe"></textarea></label></section>
+  <section class="co-p grey"><h4>Job details</h4><div class="co-g"><label>Sides<select id="n_sd"><option>Single Side</option><option>Double Side</option></select></label><label>Design required<select id="n_d"><option>No</option><option>Yes</option></select></label><label>Priority<select id="n_p"><option>Normal</option><option>Urgent</option></select></label><label>Assigned employee<select id="n_e">${S.staff.map(s=>`<option>${e(s.name)}</option>`).join("")}</select></label></div></section></div>
+ <div><section class="co-p green">
+   <label class="co-r">Extra discount<span><select id="n_dt" onchange="calc()"><option value="r">₹</option><option value="p">%</option></select><input id="n_dv" type="number" min="0" step="0.01" value="0" oninput="calc()"></span></label><input id="n_ds" type="hidden" value="0">
+   <label class="co-r">GST %<span><input id="n_g" type="number" min="0" step="0.01" value="0" oninput="calc()"></span></label>
+   <div class="co-r">Subtotal<b id="n_sub">₹0.00</b></div><div class="co-r co-big">Total amount<b id="n_t">₹0.00</b></div><div class="co-r">Remaining<b id="n_b">₹0.00</b></div></section>
+  <section class="co-p green"><h4>Add payment</h4><label class="co-ck"><input type="checkbox" id="n_full" onchange="calc()">Mark as fully paid</label><div class="co-g">
+   <label>Amount (₹)<input id="n_adv" type="number" min="0" step="0.01" value="0" oninput="$('n_full').checked=false;calc()"></label><label>Payment date<input id="n_pd" type="date" value="${d0()}"></label>
+   <label>Payment mode<select id="n_pm" onchange="calc()">${MODES.map(c=>`<option>${c}</option>`).join("")}</select></label></div><div id="n_qr"></div></section></div>
+</div>
+<div class="co-bar"><b>Total <span id="n_t2">₹0.00</span></b><div><button type="button" class="s" onclick="bookPrint()">Save and Print</button><button type="button" onclick="book()">Save →</button></div></div></div>`},
 orders(){const L=olist();
  return `<h2>Orders</h2><input placeholder="Search order no, customer, mobile, status…" value="${e(q)}" oninput="q=this.value;rl()" style="margin-bottom:10px">${schips()}${ofil()}<div id="rl">${osum(L)}${ocards(L)}</div>`},
 cust(){const L=S.cust.filter(c=>!q||(c.name+c.mobile).toLowerCase().includes(q.toLowerCase()));
@@ -236,15 +253,17 @@ function autoOc(){const b=$("n_oc");if(!b||b.dataset.m)return;const s=S.stock.fi
 function pname(){return v("n_sel")=="_other"?v("n_i"):v("n_sel")}
 function pSel(){$("n_i").style.display=v("n_sel")=="_other"?"block":"none";fillP();calc()}
 function fillP(){const n=pname().toLowerCase(),s=S.stock.find(x=>x.name.toLowerCase()==n),o=S.orders.slice().reverse().find(x=>x.item.toLowerCase()==n),r=s&&s.sell>0?s.sell:o?o.rate:null;if(r!=null){$("n_r").value=r;calc()}}
-let NI=[{sel:"",name:"",qty:1,rate:""}];
+let NI=[];
 const its=o=>o.items||[{item:o.item,qty:o.qty,rate:o.rate}];
 const sub=o=>r2(its(o).reduce((a,x)=>a+r2((+x.qty||0)*(+x.rate||0)),0));
 const nm=x=>x.sel&&x.sel!="_other"?x.sel:(x.name||"").trim();
-function itemsHtml(){return NI.map((x,i)=>`<div class="c" style="margin-bottom:8px;padding:10px"><div class="f"><label>Product ${NI.length>1?(i+1)+" ":""}* (from stock)<select onchange="selP(${i},this.value)"><option value="">— Select product —</option>${S.stock.map(s=>`<option value="${e(s.name)}" ${x.sel==s.name?"selected":""}>${e(s.name)} (${s.qty} ${e(s.unit)})${s.sell>0?" · "+inr(s.sell):""}</option>`).join("")}<option value="_other" ${x.sel=="_other"?"selected":""}>Other (type name)</option></select>${x.sel=="_other"?`<input placeholder="Type product name" value="${e(x.name)}" oninput="NI[${i}].name=this.value" style="margin-top:4px">`:""}</label><label>Quantity*<input type="number" min="1" value="${e(x.qty)}" oninput="NI[${i}].qty=this.value;calc()"></label><label>Rate (₹)*<input type="number" min="0" step="0.01" value="${e(x.rate)}" oninput="NI[${i}].rate=this.value;calc()"></label><label>Amount<input id="ia${i}" value="${inr((+x.qty||0)*(+x.rate||0))}" disabled></label></div>${NI.length>1?`<button type="button" class="d" onclick="NI.splice(${i},1);rItems()">Remove item</button>`:""}</div>`).join("")}
+function itemsHtml(){if(!NI.length)return `<p class="co-empty">No products yet. Search above and press Add to Bill.</p>`;
+ return `<table class="co-t"><thead><tr><th>Product name</th><th>Quantity</th><th>Unit price (₹)</th><th>Total</th><th></th></tr></thead><tbody>${NI.map((x,i)=>{const s=S.stock.find(z=>z.name==x.sel);return `<tr><td>${s?`<b>${e(s.name)}</b><small${s.qty>0?"":" class=\"low\""}>Stock: ${s.qty} ${e(s.unit)}</small>`:`<input aria-label="Product name" value="${e(x.name)}" oninput="NI[${i}].name=this.value">`}</td><td><input aria-label="Quantity" type="number" min="1" value="${e(x.qty)}" oninput="NI[${i}].qty=this.value;calc()"></td><td><input aria-label="Unit price" type="number" min="0" step="0.01" value="${e(x.rate)}" oninput="NI[${i}].rate=this.value;calc()"></td><td><output id="ia${i}">${inr((+x.qty||0)*(+x.rate||0))}</output></td><td><button type="button" class="d" aria-label="Remove item" onclick="NI.splice(${i},1);rItems()">✕</button></td></tr>`}).join("")}</tbody></table>`}
 function rItems(){$("n_items").innerHTML=itemsHtml();calc()}
 function selP(i,val){const x=NI[i];x.sel=val;if(val&&val!="_other"){const s=S.stock.find(z=>z.name==val),o=S.orders.slice().reverse().find(z=>its(z).some(y=>y.item==val)),r=s&&s.sell>0?s.sell:o?(its(o).find(y=>y.item==val)||{}).rate:null;if(r!=null&&r!=="")x.rate=r}rItems()}
-function addItem(){NI.push({sel:"",name:"",qty:1,rate:""});rItems()}
-function calc(){const a=sub({items:NI.map(x=>({qty:+x.qty||0,rate:+x.rate||0}))});NI.forEach((x,i)=>{const z=$("ia"+i);if(z)z.value=inr((+x.qty||0)*(+x.rate||0))});const t=r2((a-(+v("n_ds")||0))*(1+(+v("n_g")||0)/100));$("n_t").textContent=inr(t);$("n_b").textContent=inr(t-(+v("n_adv")||0));nqr()}
+function addItem(){const t=v("n_find").trim();if(!t)return toast("Product ka naam likhein");const s=S.stock.find(z=>z.name.toLowerCase()==t.toLowerCase());NI.push({sel:"",name:t,qty:+v("n_fq")||1,rate:""});if(s)selP(NI.length-1,s.name);else{NI[NI.length-1].sel="_other";rItems()}$("n_find").value=$("n_fq").value="";$("n_find").focus()}
+function calc(){const a=sub({items:NI.map(x=>({qty:+x.qty||0,rate:+x.rate||0}))});NI.forEach((x,i)=>{const z=$("ia"+i);if(z)z.value=inr((+x.qty||0)*(+x.rate||0))});const dv=+v("n_dv")||0;$("n_ds").value=v("n_dt")=="p"?r2(a*dv/100):dv;const t=r2((a-(+v("n_ds")||0))*(1+(+v("n_g")||0)/100));if($("n_full").checked)$("n_adv").value=t;$("n_sub").textContent=inr(a);$("n_t").textContent=$("n_t2").textContent=inr(t);$("n_b").textContent=inr(t-(+v("n_adv")||0));nqr()}
+function bookPrint(){const n=S.orders.length;book();if(S.orders.length>n)showInv(S.orders[S.orders.length-1].id)}
 function showDue(m){const b=$("n_due");if(!b)return;const os=S.orders.filter(o=>o.mobile==m),d=r2(os.reduce((a,o)=>a+bal(o),0)),col=d>0?"var(--bad)":"var(--ok)";b.innerHTML=m&&os.length?`<div class="c" style="margin-bottom:8px;border-left:4px solid ${col}">Previous orders: <b>${os.length}</b> · Outstanding due: <b style="color:${col}">${inr(d)}</b></div>`:""}
 function fillC(){const c=S.cust.find(c=>c.mobile==v("n_m"));if(c){$("n_c").value=c.name;$("n_a").value=c.addr;$("n_em").value=c.email||""}showDue(v("n_m"))}
 function fillN(){const n=v("n_c").toLowerCase(),L=S.cust.filter(c=>c.name.toLowerCase()==n);if(L.length==1){const c=L[0];$("n_m").value=c.mobile;$("n_a").value=c.addr;$("n_em").value=c.email||"";showDue(c.mobile)}}
@@ -252,6 +271,7 @@ function book(){
  const n=v("n_c"),m=v("n_m"),ds=+v("n_ds")||0,g=+v("n_g")||0,adv=+v("n_adv")||0;
  if(!n)return toast("Enter customer name");if(!/^\d{10}$/.test(m))return toast("Mobile must be 10 digits");
  const items=NI.map(x=>({item:nm(x),qty:+x.qty,rate:+x.rate,stock:x.sel&&x.sel!="_other"?x.sel:""}));
+ if(!items.length)return toast("Kam se kam ek product add karein");
  for(let i=0;i<items.length;i++){const x=items[i],k=items.length>1?"Item "+(i+1)+": ":"";if(!x.item)return toast(k+"Select or type the product name");if(!(x.qty>0))return toast(k+"Quantity must be at least 1");if(String(NI[i].rate)===""||!(x.rate>=0))return toast(k+"Enter rate")}
  const em=v("n_em").toLowerCase();if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return toast("Email Id sahi likhein ya khali chhod dein");
  const amt=sub({items}),ded=$("n_ded").checked;if(ds<0||ds>amt)return toast("Invalid discount");const total=r2((amt-ds)*(1+g/100));if(adv<0||adv>total)return toast("Advance cannot exceed total");
@@ -259,11 +279,11 @@ function book(){
  items.forEach(x=>{const s=x.stock&&S.stock.find(z=>z.name==x.stock);if(s&&!(s.qty>0))zero[x.stock]=(zero[x.stock]||0)+x.qty});
  for(const k in need){if(zero[k])continue;const s=S.stock.find(z=>z.name==k);if(s&&need[k]>s.qty)return toast("Only "+s.qty+" "+s.unit+" of "+s.name+" in stock. Reduce quantity or untick auto deduct")}
  let c=S.cust.find(c=>c.mobile==m);if(!c)S.cust.push(c={id:uid(),mobile:m});Object.assign(c,{name:n,wa:c.wa||m,addr:v("n_a")});if(em)c.email=em;
- const one=items.length==1,d=d0(),o={id:uid(),no:"SNC-"+String(++S.seq.o).padStart(4,"0"),date:d,cust:n,mobile:m,email:em,item:one?items[0].item:items.map(x=>x.item+" ×"+x.qty).join(", "),cat:"",desc:v("n_ds2"),size:"",qty:items.reduce((a,x)=>a+x.qty,0),rate:one?items[0].rate:0,items:items.map(x=>({item:x.item,qty:x.qty,rate:x.rate})),sides:v("n_sd"),design:v("n_d"),notes:"",prio:v("n_p"),deadline:v("n_dl"),disc:ds,gst:g,total,emp:v("n_e"),status:ST[0],pay:[],mats:[],hist:[{s:ST[0],at:now(),rem:"Order booked",by:U.name}]};
- if(adv>0)o.pay.push({id:uid(),date:d,amt:adv,mode:v("n_pm"),note:"Advance",rc:"RC-"+String(++S.seq.r).padStart(4,"0")});
+ const one=items.length==1,d=v("n_date")||d0(),o={id:uid(),no:"SNC-"+String(++S.seq.o).padStart(4,"0"),date:d,cust:n,mobile:m,email:em,item:one?items[0].item:items.map(x=>x.item+" ×"+x.qty).join(", "),cat:"",desc:v("n_ds2"),size:"",qty:items.reduce((a,x)=>a+x.qty,0),rate:one?items[0].rate:0,items:items.map(x=>({item:x.item,qty:x.qty,rate:x.rate})),sides:v("n_sd"),design:v("n_d"),notes:v("n_ref"),prio:v("n_p"),deadline:v("n_dl"),disc:ds,gst:g,total,emp:v("n_e"),status:ST[0],pay:[],mats:[],hist:[{s:ST[0],at:now(),rem:"Order booked",by:U.name}]};
+ if(adv>0)o.pay.push({id:uid(),date:v("n_pd")||d,amt:adv,mode:v("n_pm"),note:"Advance",rc:"RC-"+String(++S.seq.r).padStart(4,"0")});
  const low=[];if(ded)items.forEach(x=>{const s=x.stock&&S.stock.find(z=>z.name==x.stock);if(s&&!zero[x.stock]){s.qty=r2(s.qty-x.qty);o.mats.push({sid:s.id,name:s.name,qty:x.qty,cost:r2(x.qty*s.rate)});o.hist.push({s:"Stock deducted: "+s.name+" ×"+x.qty,at:now(),rem:"Auto at booking",by:U.name});if(s.qty<=s.min&&!low.includes(s.name))low.push(s.name)}});
  const poN=Object.keys(zero).map(k=>{const s=S.stock.find(z=>z.name==k);S.po=S.po||[];const p=S.po.find(z=>z.sid==s.id);if(p){p.qty=r2(p.qty+zero[k]);p.orders.push(o.no);p.date=d}else S.po.push({id:uid(),sid:s.id,name:s.name,unit:s.unit,qty:zero[k],orders:[o.no],date:d});return s.name+" ×"+zero[k]});
- S.orders.push(o);if(REQID){const rid=REQID;REQID=null;sr("staff_set_request",{p_id:rid,p_status:"Converted",p_order_no:o.no}).then(()=>loadReq()).catch(()=>{})}NI=[{sel:"",name:"",qty:1,rate:""}];view="orders";commit("Order "+o.no+" booked"+(Object.keys(need).length?" · stock deducted"+(low.length?" (LOW: "+low.join(", ")+")":""):"")+(poN.length?" · Purchase order added: "+poN.join(", "):""));
+ S.orders.push(o);if(REQID){const rid=REQID;REQID=null;sr("staff_set_request",{p_id:rid,p_status:"Converted",p_order_no:o.no}).then(()=>loadReq()).catch(()=>{})}NI=[];view="orders";commit("Order "+o.no+" booked"+(Object.keys(need).length?" · stock deducted"+(low.length?" (LOW: "+low.join(", ")+")":""):"")+(poN.length?" · Purchase order added: "+poN.join(", "):""));
 }
 function openCust(id){const c=S.cust.find(x=>x.id==id),os=S.orders.filter(o=>o.mobile==c.mobile);
  $("md").style.display="block";$("md").innerHTML=`<div class="c"><div class="row"><h3 style="margin:0">${e(c.name)} · ${e(c.mobile)}</h3><button class="s" onclick="cls()">Close</button></div><p>Pending balance: <b>${inr(os.reduce((a,o)=>a+bal(o),0))}</b></p>${tbl(OH,os.map(o=>orow(o).replace("onclick=\"","onclick=\"cls();")))}</div>`}
