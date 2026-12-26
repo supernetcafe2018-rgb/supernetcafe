@@ -35,3 +35,9 @@
 .co-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .co-2>*{min-width:0}
 @media(max-width:1000px){.co-2{grid-template-columns:minmax(0,1fr)}}
+/* fill the screen height; keep the save bar clear of the chatbot and logout timer */
+.no.co{display:flex;flex-direction:column;gap:0;min-height:calc(100vh - 90px);min-height:calc(100dvh - 90px)}
+.co>.co-p.blue{flex:1 0 auto}
+#main:has(.co){padding-bottom:0}
+.co .co-bar{bottom:0;padding:12px 120px 44px 14px;border-radius:8px 8px 0 0}
+@media(max-width:600px){.co .co-bar{flex-wrap:wrap;padding-right:90px}}
