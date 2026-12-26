@@ -30,3 +30,8 @@
 .co-bar{position:sticky;bottom:0;z-index:5;margin-top:12px;padding:10px 14px;background:var(--card);border:1px solid var(--bd);border-radius:8px;font-size:18px}
 .co-bar div{display:flex;gap:8px}
 @media(max-width:800px){.co-2{grid-template-columns:1fr}}
+/* style.css makes .no an auto-fit grid; this page needs full-width stacked rows */
+.no.co{display:block;width:100%;max-width:none}
+.co-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.co-2>*{min-width:0}
+@media(max-width:1000px){.co-2{grid-template-columns:minmax(0,1fr)}}
