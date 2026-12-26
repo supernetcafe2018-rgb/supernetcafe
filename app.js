@@ -365,7 +365,7 @@ function markAtt(sid,st){const d=admin()&&attD?attD:d0(),s=S.staff.find(x=>x.id=
  commit("Attendance saved"+(amt>0?" – "+inr(amt)+" added to Expenses":""))}
 function chPin(id){ask("New PIN (4+ digits)",p=>{if(p&&p.length>=4){S.staff.find(s=>s.id==id).pin=p;commit("PIN changed")}else toast("PIN too short")},1)}
 /* reports */
-const RN={daily:"Daily Sales",monthly:"Monthly Sales",yearly:"Yearly Sales",profit:"Order-wise Profit",cust:"Customer-wise Sales",pend:"Pending Orders",deliv:"Delivered Orders",ppay:"Pending Payments",stock:"Stock Report",purch:"Purchase Report",exp:"Expenses",coll:"Cash / UPI / Bank / Card Collection"};
+const RN={daily:"Daily Sales",monthly:"Monthly Sales",yearly:"Yearly Sales",prodw:"Product-wise Sales & Purchase",profit:"Order-wise Profit",cust:"Customer-wise Sales",pend:"Pending Orders",deliv:"Delivered Orders",ppay:"Pending Payments",stock:"Stock Report",purch:"Purchase Report",exp:"Expenses",coll:"Cash / UPI / Bank / Card Collection"};
 function grp(list,kf,vf){const m={};list.forEach(x=>{const k=kf(x);(m[k]=m[k]||[]).push(x)});return Object.keys(m).sort().map(k=>[k,m[k]])}
 function report(){const m=rp.m,y=m.slice(0,4),O=S.orders,P=O.flatMap(o=>o.pay.map(p=>({o,p}))),sum=(a,f)=>r2(a.reduce((s,x)=>s+f(x),0)),mo=O.filter(o=>o.date.startsWith(m));
  const sales=(g)=>grp(O.filter(o=>o.date.startsWith(g)),o=>o.date.slice(0,g=="".length?4:g.length==4?7:10)); 
@@ -373,6 +373,11 @@ function report(){const m=rp.m,y=m.slice(0,4),O=S.orders,P=O.flatMap(o=>o.pay.ma
  case"daily":return{h:["Date","Orders","Sales","Collected"],r:grp(mo,o=>o.date).map(([k,a])=>[k,a.length,inr(sum(a,o=>o.total)),inr(sum(P.filter(x=>x.p.date==k),x=>x.p.amt))])};
  case"monthly":return{h:["Month","Orders","Sales"],r:grp(O.filter(o=>o.date.startsWith(y)),o=>o.date.slice(0,7)).map(([k,a])=>[k,a.length,inr(sum(a,o=>o.total))])};
  case"yearly":return{h:["Year","Orders","Sales"],r:grp(O,o=>o.date.slice(0,4)).map(([k,a])=>[k,a.length,inr(sum(a,o=>o.total))])};
+ case"prodw":{const M={},row=n=>{const k=String(n).trim().toLowerCase();return M[k]=M[k]||{n:String(n).trim(),s:0,p:0,a:0}};
+  mo.forEach(o=>its(o).forEach(x=>{if(!x.item)return;const z=row(x.item);z.s+=+x.qty||0;z.a+=(+x.qty||0)*(+x.rate||0)}));
+  S.purch.filter(p=>p.date.startsWith(m)).forEach(p=>{row(p.name).p+=+p.qty||0});
+  const L=Object.values(M).sort((a,b)=>a.n.localeCompare(b.n));
+  return{h:["Product","Unit","Sale Qty","Purchase Qty","Sale Amount"],r:L.map(z=>[z.n,(S.stock.find(x=>x.name.toLowerCase()==z.n.toLowerCase())||{}).unit||"",r2(z.s),r2(z.p),inr(r2(z.a))]).concat([["Total","","","",inr(sum(L,z=>z.a))]])}}
  case"profit":return{h:["Order","Customer","Total","Material cost","Profit"],r:mo.map(o=>[o.no,o.cust,inr(o.total),inr(cost(o)),inr(o.total-cost(o))])};
  case"cust":return{h:["Customer","Mobile","Orders","Sales","Paid","Due"],r:grp(O,o=>o.mobile).map(([k,a])=>[a[0].cust,k,a.length,inr(sum(a,o=>o.total)),inr(sum(a,paid)),inr(sum(a,bal))])};
  case"pend":return{h:["Order","Customer","Status","Deadline","Total"],r:O.filter(o=>si(o)<8).map(o=>[o.no,o.cust,o.status,o.deadline,inr(o.total)])};
