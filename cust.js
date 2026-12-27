@@ -43,6 +43,38 @@ async function fetchMail(){const k=key();try{const m=await rpc("my_email",{p_tok
 window.udView=i=>{const o=DATA&&DATA.rows[i];if(!o)return;if(ST)return staffOrder(o.no);
   const l4=String(CU?CU.mobile:o.mob||"").slice(-4);
   openM('<b>'+esc(o.no)+'</b><p>'+esc(o.product||"")+'</p><p>Date: '+day(o.date)+'<br>Amount: <b>'+rs(o.total)+'</b><br>Status: <b>'+esc(o.st)+'</b>'+(o.pay=="UPI"?'<br>Payment: '+esc(o.ps||"Pending"):'')+'</p><a class="full udbtn" href="track.html?ref='+encodeURIComponent(o.no)+'&l4='+encodeURIComponent(l4)+'">📍 Track</a>'+(o.booked?'<button class="full" style="margin-top:8px" onclick="invoice('+(+o.id)+')">🧾 Invoice</button>':'')+'<button class="full ghost" style="margin-top:8px" onclick="closeM();myReq()">All my orders</button>')};
+/* Payment Accept (sirf staff/admin): taaza data lekar usi order me payment jodte hain */
+window.udAccept=i=>{const o=ST&&DATA&&DATA.rows[i];if(!o||!(o.due>0))return;
+  const no=o.no,pid=Math.random().toString(36).slice(2,9);
+  openM('<b style="font-size:18px">Payment Accept – '+esc(no)+'</b><p>'+esc(o.cust||"-")+'<br>Baaki amount: <b>'+rs(o.due)+'</b></p><label>Amount (₹)<input id="pa_a" type="number" min="1" step="0.01" value="'+o.due+'"></label><label>Mode<select id="pa_m">'+["Cash","UPI","Bank Transfer","Card"].map(m=>'<option>'+m+'</option>').join("")+'</select></label><label>Reference / Note (optional)<input id="pa_n" maxlength="60"></label><button class="full" id="pa_b">✅ Accept Payment</button><div class="err" id="pa_e"></div>');
+  $("pa_b").onclick=()=>savePay(no,pid)};
+async function savePay(no,pid){
+  const b=$("pa_b"),er=$("pa_e"),amt=Math.round((+v("pa_a")||0)*100)/100,mode=v("pa_m"),note=v("pa_n")||"Payment";
+  er.textContent="";if(!(amt>0))return er.textContent="Amount likhein.";
+  b.disabled=true;b.textContent="Saving…";
+  const fail=m=>{er.textContent=m;b.disabled=false;b.textContent="✅ Accept Payment"};
+  const sum=o=>Math.round((o.pay||[]).reduce((a,p)=>a+(+p.amt||0),0)*100)/100;
+  try{
+    const g=await rpc("app_get",{p_token:STK}),S=g&&g.data,o=S&&(S.orders||[]).find(x=>String(x.no)===String(no));
+    if(!o)return fail("Order nahi mila.");
+    o.pay=o.pay||[];
+    if(!o.pay.some(p=>p.id===pid)){ /* dobara dabane par payment do baar na jude */
+      const due=Math.round((o.total-sum(o))*100)/100;
+      if(amt>due)return fail(due>0?"Amount baaki "+rs(due)+" se zyada hai.":"Is order ka payment pehle hi ho chuka hai.");
+      const d=new Date(),today=d.toLocaleDateString("en-CA");
+      S.seq.r=(+S.seq.r||0)+1;
+      o.pay.push({id:pid,date:today,amt,mode,note,rc:"RC-"+String(S.seq.r).padStart(4,"0")});
+      (o.hist=o.hist||[]).push({s:"Payment "+rs(amt)+" ("+mode+")",at:today+" "+d.toTimeString().slice(0,5),rem:"",by:ST.name});
+      await rpc("app_put",{p_token:STK,p_data:S});
+    }
+    /* customer ke Track page par bhi paid amount update */
+    let synced=true;
+    if(o.tk)try{await rpc("sync_status",{p_token:STK,p_rows:[{order_no:o.no,status:o.status,delivery_date:(o.delivery&&o.delivery.date)||null,token:o.tk,last4:String(o.mobile||"").replace(/\D/g,"").slice(-4)||null,total:o.total,paid:sum(o),updated_at:new Date().toISOString()}]})}catch(_){synced=false}
+    const rc=o.pay.find(p=>p.id===pid);
+    openM('<b style="font-size:18px">✅ Payment accept ho gaya</b><p>'+esc(no)+' · '+esc(o.cust||"")+'<br>Mila: <b>'+rs(rc.amt)+'</b> ('+esc(rc.mode)+')<br>Receipt: <b>'+esc(rc.rc)+'</b><br>Baaki: <b>'+rs(o.total-sum(o))+'</b></p>'+(synced?'':'<p class="err">Track page abhi update nahi hua.</p>')+'<button class="full" onclick="closeM()">OK</button>');
+    fetchData();
+  }catch(_){fail("Save nahi hua. Internet check karke dobara try karein.")}
+}
 window.udSupport=()=>openM('<b>Support / Contact Us</b><p>Super Net Cafe, Sultanpur Road, Para Chauraha, Sultanpur U.P.</p><a class="full udbtn" href="tel:8005007742">📞 800-500-7742</a><a class="full udbtn" style="margin-top:8px" href="https://wa.me/918005007742" target="_blank" rel="noopener">💬 WhatsApp</a><a class="full udbtn o" style="margin-top:8px" href="mailto:supernetcafe2018@gmail.com">✉️ Email</a>');
 
 /* actions */
@@ -85,13 +117,13 @@ function paint(){
     ["#ff7a00","box",dash(live.filter(o=>!o.done).length),"Pending Orders"],["#7428d9","ok",has&&!err&&DATA.staged?live.filter(o=>o.done).length:"—","Delivered Orders"]];
   if(ST){stats[2][4]="udFilter('ord')";stats.splice(3,0,["#d31f3c","rupee",dash(rs(R.reduce((a,o)=>a+(o.due||0),0))),"Pending Payment","udFilter('pay')"])}
   const cls=o=>o.dead?"r":o.done?"g":o.st=="Pending"?"y":"b";
-  const rows=R.slice(0,5).map((o,i)=>'<tr><td>#'+esc(o.no)+'</td><td>'+day(o.date)+'</td><td>'+rs(o.total)+'</td><td><span class="udpay">'+esc(o.pay)+'</span></td><td><span class="uds '+cls(o)+'">'+esc(o.st)+'</span></td><td><button class="udv" onclick="udView('+i+')">👁 View</button></td></tr>').join("")
-    ||'<tr><td colspan="6">'+(!has?"Loading…":err?'Orders load nahi hue. <button class="udv" onclick="udRetry()">Retry</button>':"Abhi koi order nahi hai.")+'</td></tr>';
+  const rows=R.slice(0,5).map((o,i)=>'<tr><td>#'+esc(o.no)+'</td>'+(ST?'<td class="udcn" title="'+esc(o.cust||"")+'">'+esc(o.cust||"-")+'</td>':'')+'<td>'+day(o.date)+'</td><td>'+rs(o.total)+'</td><td><span class="udpay">'+esc(o.pay)+'</span></td><td><span class="uds '+cls(o)+'">'+esc(o.st)+'</span></td>'+(ST?'<td>'+(o.due>0?'<button class="udacc" onclick="udAccept('+i+')">₹ Accept '+rs(o.due)+'</button>':'<span class="uds g">✔ Paid</span>')+'</td>':'')+'<td><button class="udv" onclick="udView('+i+')">👁 View</button></td></tr>').join("")
+    ||'<tr><td colspan="'+(ST?8:6)+'">'+(!has?"Loading…":err?'Orders load nahi hue. <button class="udv" onclick="udRetry()">Retry</button>':"Abhi koi order nahi hai.")+'</td></tr>';
   const ql=[["g","bag","Continue Shopping","shop"],["r","heart","My Wishlist","wish"],["b",ST?"tool":"track",ST?"Manage":"Track Order",ST?"manage":"track"],["p","help","Contact Us","support"]];
   $("box").innerHTML='<div class="udd"><section class="udw"><div><h2>Welcome Back,<b>'+esc(u.name)+' !</b></h2><p class="udpill">Superior Quality at Affordable Prices</p><small>Happy Shopping at Super Net Cafe &amp; Printing Press 🙂</small></div><img src="hero.webp" alt=""></section>'+
   '<section class="udpr"><div class="udpt"><span>'+ic("user")+'</span><div><b>'+esc(u.name)+'</b>'+role()+'</div></div><p>'+ic("phone")+esc(CU?"+91 "+CU.mobile:DL?DL.login:"Staff account")+'</p>'+(MAIL?'<p>'+ic("mail")+esc(MAIL)+'</p>':'')+'<button class="udbtn o" onclick="udGo(\'profile\')">✏️ '+(CU?"Edit Profile":"View Profile")+'</button></section>'+
   '<div class="udst'+(ST?" five5":"")+'">'+stats.map(s=>'<button style="background:'+s[0]+'" onclick="'+(s[4]||"udGo('orders')")+'">'+ic(s[1])+'<span><b>'+s[2]+'</b>'+s[3]+'</span></button>').join("")+'</div>'+
-  '<section class="udp udr"><div class="udph"><h3>'+ic("cart")+'Recent Orders</h3><button class="udbtn" onclick="udGo(\''+(ST?"sord":"orders")+'\')">View All Orders →</button></div><div class="udtw"><table><tr><th>Order #</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th><th>Action</th></tr>'+rows+'</table></div></section>'+
+  '<section class="udp udr"><div class="udph"><h3>'+ic("cart")+'Recent Orders</h3><button class="udbtn" onclick="udGo(\''+(ST?"sord":"orders")+'\')">View All Orders →</button></div><div class="udtw"><table><tr><th>Order #</th>'+(ST?'<th>Customer Name</th>':'')+'<th>Date</th><th>Amount</th><th>Payment</th><th>Status</th>'+(ST?'<th>Payment Accept</th>':'')+'<th>Action</th></tr>'+rows+'</table></div></section>'+
   '<section class="udp udq"><h3>⚡ Quick Links</h3><div>'+ql.map(q=>'<button class="'+q[0]+'" onclick="udGo(\''+q[3]+'\')">'+ic(q[1])+q[2]+'</button>').join("")+'</div></section>'+
   '<div class="udf"><div>'+ic("track")+'<span><b>Fast &amp; Reliable Delivery</b>Your Orders, Our Priority</span></div><div>'+ic("shield")+'<span><b>Secure Payments</b>Shop with Confidence</span></div><button onclick="udGo(\'shop\')">Happy Shopping! 🙂</button></div></div>';
 }
