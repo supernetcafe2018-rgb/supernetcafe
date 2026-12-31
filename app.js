@@ -399,10 +399,20 @@ function chPin(id){ask("New PIN (4+ digits)",p=>{if(p&&p.length>=4){S.staff.find
 /* reports */
 const RN={daily:"Daily Sales",monthly:"Monthly Sales",yearly:"Yearly Sales",prodw:"Product-wise Sales & Purchase",profit:"Order-wise Profit",cust:"Customer-wise Sales",pend:"Pending Orders",deliv:"Delivered Orders",ppay:"Pending Payments",stock:"Stock Report",purch:"Purchase Report",exp:"Expenses",coll:"Cash / UPI / Bank / Card Collection"};
 function grp(list,kf,vf){const m={};list.forEach(x=>{const k=kf(x);(m[k]=m[k]||[]).push(x)});return Object.keys(m).sort().map(k=>[k,m[k]])}
-/* Balance Qty = stock in hand now (+green). Only when stock is zero: minus the qty still to be purchased for booked orders (-red) */
-const balQty=n=>{const s=S.stock.find(x=>String(x.name).trim().toLowerCase()==n.toLowerCase());if(!s)return "-";if(s.qty>0)return signed(s.qty);
- return signed(-(S.po||[]).filter(p=>p.sid==s.id).reduce((a,p)=>a+(+p.qty||0),0))};
+/* Product-wise report: Opening Qty + Purchase Qty - Sale Qty = Balance Qty.
+   Balance of the current month = stock in hand now (when stock is zero: minus the qty still to be purchased).
+   For an older month, later purchases are taken out and later sales added back. Opening is worked out from these. */
 const signed=n=>{n=r2(n);return n>0?"+"+n:String(n)};
+function prodRep(m){const M={},key=n=>String(n).trim().toLowerCase(),
+  row=n=>M[key(n)]=M[key(n)]||{n:String(n).trim(),s:0,p:0,a:0,ls:0,lp:0};
+ S.stock.forEach(x=>row(x.name));
+ S.orders.forEach(o=>{const ym=(o.date||"").slice(0,7);if(ym<m)return;its(o).forEach(x=>{if(!x.item)return;const z=row(x.item),q=+x.qty||0;if(ym==m){z.s+=q;z.a+=q*(+x.rate||0)}else z.ls+=q})});
+ S.purch.forEach(p=>{const ym=(p.date||"").slice(0,7);if(ym<m)return;const st=S.stock.find(x=>x.id==p.sid),z=row(st?st.name:p.name),q=+p.qty||0;if(ym==m)z.p+=q;else z.lp+=q});
+ const L=Object.values(M).filter(z=>z.s||z.p||S.stock.some(x=>key(x.name)==key(z.n))).sort((a,b)=>a.n.localeCompare(b.n));
+ const r=L.map(z=>{const st=S.stock.find(x=>key(x.name)==key(z.n));let op="-",bl="-";
+  if(st){const now=st.qty>0?+st.qty:-(S.po||[]).filter(p=>p.sid==st.id).reduce((a,p)=>a+(+p.qty||0),0),end=r2(now-z.lp+z.ls);op=r2(end-z.p+z.s);bl=signed(end)}
+  return[z.n,st?st.unit||"":"",op,r2(z.p),r2(z.s),bl,inr(r2(z.a))]});
+ return{h:["Product","Unit","Opening Qty","Purchase Qty","Sale Qty","Balance Qty","Sale Amount"],r:r.concat([["Total","","","","","",inr(r2(L.reduce((a,z)=>a+z.a,0)))]])}}
 const repCell=(h,c)=>`<td${h=="Balance Qty"&&+c?` style="font-weight:700;color:${+c>0?"#15803d":"#b91c1c"}"`:""}>${e(c)}</td>`;
 function report(){const m=rp.m,y=m.slice(0,4),O=S.orders,P=O.flatMap(o=>o.pay.map(p=>({o,p}))),sum=(a,f)=>r2(a.reduce((s,x)=>s+f(x),0)),mo=O.filter(o=>o.date.startsWith(m));
  const sales=(g)=>grp(O.filter(o=>o.date.startsWith(g)),o=>o.date.slice(0,g=="".length?4:g.length==4?7:10)); 
@@ -410,11 +420,7 @@ function report(){const m=rp.m,y=m.slice(0,4),O=S.orders,P=O.flatMap(o=>o.pay.ma
  case"daily":return{h:["Date","Orders","Sales","Collected"],r:grp(mo,o=>o.date).map(([k,a])=>[k,a.length,inr(sum(a,o=>o.total)),inr(sum(P.filter(x=>x.p.date==k),x=>x.p.amt))])};
  case"monthly":return{h:["Month","Orders","Sales"],r:grp(O.filter(o=>o.date.startsWith(y)),o=>o.date.slice(0,7)).map(([k,a])=>[k,a.length,inr(sum(a,o=>o.total))])};
  case"yearly":return{h:["Year","Orders","Sales"],r:grp(O,o=>o.date.slice(0,4)).map(([k,a])=>[k,a.length,inr(sum(a,o=>o.total))])};
- case"prodw":{const M={},row=n=>{const k=String(n).trim().toLowerCase();return M[k]=M[k]||{n:String(n).trim(),s:0,p:0,a:0}};
-  mo.forEach(o=>its(o).forEach(x=>{if(!x.item)return;const z=row(x.item);z.s+=+x.qty||0;z.a+=(+x.qty||0)*(+x.rate||0)}));
-  S.purch.filter(p=>p.date.startsWith(m)).forEach(p=>{row(p.name).p+=+p.qty||0});
-  const L=Object.values(M).sort((a,b)=>a.n.localeCompare(b.n));
-  return{h:["Product","Unit","Sale Qty","Purchase Qty","Balance Qty","Sale Amount"],r:L.map(z=>[z.n,(S.stock.find(x=>x.name.toLowerCase()==z.n.toLowerCase())||{}).unit||"",r2(z.s),r2(z.p),balQty(z.n),inr(r2(z.a))]).concat([["Total","","","","",inr(sum(L,z=>z.a))]])}}
+ case"prodw":return prodRep(m);
  case"profit":return{h:["Order","Customer","Total","Material cost","Profit"],r:mo.map(o=>[o.no,o.cust,inr(o.total),inr(cost(o)),inr(o.total-cost(o))])};
  case"cust":return{h:["Customer","Mobile","Orders","Sales","Paid","Due"],r:grp(O,o=>o.mobile).map(([k,a])=>[a[0].cust,k,a.length,inr(sum(a,o=>o.total)),inr(sum(a,paid)),inr(sum(a,bal))])};
  case"pend":return{h:["Order","Customer","Status","Deadline","Total"],r:O.filter(o=>si(o)<8).map(o=>[o.no,o.cust,o.status,o.deadline,inr(o.total)])};
