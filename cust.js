@@ -90,8 +90,8 @@ hd.id="udh";sd.id="udsd";sh.id="udsh";sh.onclick=()=>document.body.classList.rem
 function drawTopBits(){
   if(!lg()){hd.innerHTML=sd.innerHTML="";return}
   const u=me(),n=DATA&&DKEY===key()?DATA.rows.filter(o=>!o.done&&!o.dead).length:0;
-  const cur=VIEW=="wish"?"wish":VIEW=="profile"?"profile":VIEW=="staff"&&STAB?(STAB=="req"?"sreq":STAB=="cl"?"scl":"sord"):VIEW=="mine"||VIEW=="staff"?"orders":VIEW=="att"?"att":HOME&&VIEW=="shop"?(LAND?"serv":"dash"):"shop";
-  const items=ST?[["dash","home","Dashboard"],["orders","bag","Staff Work"],["sreq","track","Online Order Requests"],["sord","cart","Orders"],["att","cal","Attendance"],...(ST.role==="admin"?[["scl","user","Customer Logins"]]:[]),["newo","plus","New Order"],["manage","tool","Manage"],["shop","cart","Products"],["wish","heart","My Wishlist"],["profile","user","My Profile"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]
+  const cur=VIEW=="wish"?"wish":VIEW=="profile"?"profile":VIEW=="staff"&&STAB?(STAB=="cl"?"scl":"orders"):VIEW=="mine"||VIEW=="staff"?"orders":VIEW=="att"?"att":HOME&&VIEW=="shop"?(LAND?"serv":"dash"):"shop";
+  const items=ST?[["dash","home","Dashboard"],["orders","bag","Staff Work"],["att","cal","Attendance"],...(ST.role==="admin"?[["scl","user","Customer Logins"]]:[]),["newo","plus","New Order"],["manage","tool","Manage"],["shop","cart","Products"],["wish","heart","My Wishlist"],["profile","user","My Profile"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]
    :[["dash","home","Dashboard"],["orders","bag","My Orders"],["wish","heart","My Wishlist"]].concat([["shop","plus","Products & Order"],["cart","cart","Cart ("+qtyAll()+")"],["track","track","Track Order"],["serv","grid","Services"],["profile","user","My Profile"],["support","help","Support"],["logout","out","Logout"]]);
   let seen=false;
   const logo=document.querySelector(".hd .brand img"),ins=$("pwaI");
