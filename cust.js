@@ -29,7 +29,7 @@ function drawWish(){const W=wish(),L=CAT.filter(x=>W.includes(String(x.id)));
 async function fetchData(){
   const k=key();
   try{let rows,staged=true;
-    if(ST){const g=await rpc("app_get",{p_token:STK});rows=((g&&g.data&&g.data.orders)||[]).slice().reverse().map(o=>{const last=(o.pay||[]).slice(-1)[0];return{no:o.no,cust:o.cust,mob:o.mobile,due:Math.max(0,Math.round((o.total-(o.pay||[]).reduce((a,p)=>a+(+p.amt||0),0))*100)/100),date:o.date,total:+o.total||0,pay:last?last.mode||"Paid":"Unpaid",st:o.status,done:o.status=="Delivered",dead:false,booked:true}})}
+    if(ST){const g=await rpc("app_get",{p_token:STK});rows=((g&&g.data&&g.data.orders)||[]).slice().reverse().map(o=>{const last=(o.pay||[]).slice(-1)[0];return{no:o.no,cust:o.cust,due:Math.max(0,Math.round((o.total-(o.pay||[]).reduce((a,p)=>a+(+p.amt||0),0))*100)/100),date:o.date,total:+o.total||0,pay:last?last.mode||"Paid":"Unpaid",st:o.status,done:o.status=="Delivered",dead:false,booked:true}})}
     else{const L=await rpc(DL?"dealer_requests":"customer_requests",{p_token:tokn()});let S={};try{S=await rpc("my_order_stages",{p_token:tokn()})||{}}catch(_){staged=false}
       rows=(L||[]).map(r=>{const dead=r.status=="Rejected"||r.status=="Cancelled",stage=r.order_no&&S[r.order_no];return{id:r.id,no:r.order_no||"REQ-"+r.id,date:r.created_at,total:+r.total||0,product:r.product,mob:r.mobile,pay:+r.pay_now>0?"UPI":"At shop",ps:r.pay_status,
         st:dead?r.status:stage||(r.status=="Converted"?"Order booked":r.status=="New"?"Pending":r.status),done:stage=="Delivered",dead,booked:r.status=="Converted"}})}
@@ -110,17 +110,6 @@ function pendList(){
   $("box").innerHTML='<div class="udd"><section class="udp udl1"><div class="udph"><h3>'+ic(pay?"rupee":"box")+(pay?"Pending Payment":"Pending Orders")+' ('+L.length+')'+(pay?' · Total '+rs(sum):'')+'</h3><button class="udbtn" onclick="udFilter(\'\')">← Dashboard</button></div><div class="udtw"><table><tr>'+head.map(h=>'<th>'+h+'</th>').join("")+'</tr>'+body+'</table></div></section></div>';
 }
 window.udFilter=f=>{FILTER=f;paint();window.scrollTo(0,0)};
-/* admin/staff: sabse zyada kharid wale 10 customers (mobile se jode hue; mobile na ho to naam se) */
-function topCust(R,has,err){
-  const M=new Map();
-  R.forEach(o=>{const k=String(o.mob||"").trim()||String(o.cust||"").trim().toLowerCase();if(!k)return;
-    const c=M.get(k)||{name:o.cust,mob:o.mob,n:0,total:0,due:0,last:o.date};
-    c.n++;c.total+=o.total;c.due+=o.due||0;if(String(o.date)>String(c.last)){c.last=o.date;c.name=o.cust}M.set(k,c)});
-  const L=[...M.values()].sort((a,b)=>b.total-a.total||b.n-a.n).slice(0,10);
-  const body=L.map((c,i)=>'<tr><td>'+(i+1)+'</td><td class="udcn" title="'+esc(c.name||"")+'">'+esc(c.name||"-")+'</td><td>'+(c.mob?'<a href="tel:'+esc(c.mob)+'">'+esc(c.mob)+'</a>':"-")+'</td><td>'+c.n+'</td><td>'+rs(c.total)+'</td><td'+(c.due>0.004?' class="uddue"':'')+'>'+rs(c.due)+'</td><td>'+day(c.last)+'</td></tr>').join("")
-    ||'<tr><td colspan="7">'+(!has?"Loading…":err?"Customers load nahi hue.":"Abhi koi customer nahi hai.")+'</td></tr>';
-  return '<section class="udp udr" style="grid-column:1/-1"><div class="udph"><h3>'+ic("user")+'Top 10 Customers</h3></div><div class="udtw"><table><tr>'+["#","Customer Name","Mobile","Orders","Total Amount","Pending","Last Order"].map(h=>'<th>'+h+'</th>').join("")+'</tr>'+body+'</table></div></section>';
-}
 function paint(){
   if(FILTER&&ST)return pendList();FILTER="";
   const u=me(),has=DATA&&DKEY===key(),R=has?DATA.rows:[],live=R.filter(o=>!o.dead),err=has&&DATA.err,dash=x=>has&&!err?x:"—";
@@ -134,7 +123,7 @@ function paint(){
   $("box").innerHTML='<div class="udd"><section class="udw"><div><h2>Welcome Back,<b>'+esc(u.name)+' !</b></h2><p class="udpill">Superior Quality at Affordable Prices</p><small>Happy Shopping at Super Net Cafe &amp; Printing Press 🙂</small></div><img src="hero.webp" alt=""></section>'+
   '<section class="udpr"><div class="udpt"><span>'+ic("user")+'</span><div><b>'+esc(u.name)+'</b>'+role()+'</div></div><p>'+ic("phone")+esc(CU?"+91 "+CU.mobile:DL?DL.login:"Staff account")+'</p>'+(MAIL?'<p>'+ic("mail")+esc(MAIL)+'</p>':'')+'<button class="udbtn o" onclick="udGo(\'profile\')">✏️ '+(CU?"Edit Profile":"View Profile")+'</button></section>'+
   '<div class="udst'+(ST?" five5":"")+'">'+stats.map(s=>'<button style="background:'+s[0]+'" onclick="'+(s[4]||"udGo('orders')")+'">'+ic(s[1])+'<span><b>'+s[2]+'</b>'+s[3]+'</span></button>').join("")+'</div>'+
-  '<section class="udp udr"><div class="udph"><h3>'+ic("cart")+'Recent Orders</h3><button class="udbtn" onclick="udGo(\''+(ST?"sord":"orders")+'\')">View All Orders →</button></div><div class="udtw"><table><tr><th>Order #</th>'+(ST?'<th>Customer Name</th>':'')+'<th>Date</th><th>Amount</th><th>Payment</th><th>Status</th>'+(ST?'<th>Payment Accept</th>':'')+'<th>Action</th></tr>'+rows+'</table></div></section>'+(ST?topCust(R,has,err):"")+
+  '<section class="udp udr"><div class="udph"><h3>'+ic("cart")+'Recent Orders</h3><button class="udbtn" onclick="udGo(\''+(ST?"sord":"orders")+'\')">View All Orders →</button></div><div class="udtw"><table><tr><th>Order #</th>'+(ST?'<th>Customer Name</th>':'')+'<th>Date</th><th>Amount</th><th>Payment</th><th>Status</th>'+(ST?'<th>Payment Accept</th>':'')+'<th>Action</th></tr>'+rows+'</table></div></section>'+
   '<section class="udp udq"><h3>⚡ Quick Links</h3><div>'+ql.map(q=>'<button class="'+q[0]+'" onclick="udGo(\''+q[3]+'\')">'+ic(q[1])+q[2]+'</button>').join("")+'</div></section>'+
   '<div class="udf"><div>'+ic("track")+'<span><b>Fast &amp; Reliable Delivery</b>Your Orders, Our Priority</span></div><div>'+ic("shield")+'<span><b>Secure Payments</b>Shop with Confidence</span></div><button onclick="udGo(\'shop\')">Happy Shopping! 🙂</button></div></div>';
 }
