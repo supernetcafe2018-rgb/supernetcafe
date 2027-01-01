@@ -772,7 +772,22 @@ function drawStaff(){const open=r=>r.status!="Converted"&&r.status!="Rejected",p
   '<a style="padding:7px 10px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-size:13px;font-weight:700" target="_blank" rel="noopener" href="https://wa.me/91'+esc(r.mobile)+'">WhatsApp</a>'+
   (open(r)?'<button class="ghost sm" onclick="setReq('+r.id+',\'Rejected\')">Reject</button>':r.status=="Rejected"?'<button class="ghost sm" onclick="setReq('+r.id+',\'New\')">Reopen</button>':'')+'</div></div>').join(""):'<p class="mu">No requests yet.</p>')+
  '<p class="mu" style="margin-top:12px">To turn a request into an order, open the <a href="manage.html">management app</a> → Online Requests → Create order.</p></div>';
- $("box").innerHTML='<div class="stw"><div class="stl">'+LEFT+'</div>'+ordAside()+'</div>';ordList()}
+ $("box").innerHTML='<div class="stw"><div class="stl">'+LEFT+'</div>'+ordAside()+custBox()+'</div>';ordList();custLoad()}
+
+/* ---------- admin: customer login delete ---------- */
+let CL=null,CLQ="",CLERR="";
+const isAdm=()=>!!(ST&&ST.role==="admin");
+function custBox(){return isAdm()?'<div class="c" id="clbox" style="max-width:860px;margin:14px auto"><b>\u{1F464} Customer logins</b><input id="clq" type="search" autocomplete="off" placeholder="Search name / mobile / email" value="'+esc(CLQ)+'" oninput="CLQ=this.value;custList()"><div id="cll"><p class="mu">Loading\u2026</p></div></div>':''}
+async function custLoad(){if(!isAdm())return;CLERR="";
+ try{CL=((await rpc("staff_user_list",{p_token:STK}))||[]).filter(a=>a.type=="Customer")}catch(x){CL=null;CLERR="List load nahi hui. Supabase me latest setup.sql chalayein, phir page refresh karein."}
+ custList()}
+function custList(){const el=$("cll");if(!el)return;if(CL===null){el.innerHTML='<p class="mu">'+(CLERR||"Loading\u2026")+'</p>';return}
+ const q=CLQ.trim().toLowerCase(),L=CL.map((c,i)=>({c,i})).filter(x=>!q||(String(x.c.name)+" "+x.c.username+" "+(x.c.email||"")).toLowerCase().includes(q));
+ el.innerHTML=(L.length?L.slice(0,40).map(x=>'<div class="rq" style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-left-width:1px;padding:10px"><div style="min-width:0;overflow-wrap:anywhere"><b>'+esc(x.c.name||"-")+'</b> · '+esc(x.c.username)+(x.c.email?'<div class="mu">'+esc(x.c.email)+'</div>':'')+'</div><button class="sm" style="background:#b91c1c;flex:none" onclick="custDel('+x.i+')">Delete</button></div>').join(""):'<p class="mu">Koi customer login nahi mila.</p>')+(L.length>40?'<p class="mu">Pehle 40 dikh rahe hain ('+L.length+' me se). Search karein.</p>':'')}
+async function custDel(i){const c=CL&&CL[i];if(!c||!isAdm())return;
+ if(!confirm("Delete customer login "+(c.name||"")+" ("+c.username+")?\nYe customer is account se login nahi kar payega. Purane orders safe rahenge."))return;
+ try{await rpc("staff_customer_delete",{p_token:STK,p_mobile:c.username});CL=CL.filter(a=>a!==c);custList()}
+ catch(x){alert("Delete nahi hua: "+x.message)}}
 
 const OSTS=["Order Received","Design Pending","Design Approval Pending","Design Approved","Printing Pending","Printing in Process","Order Completed","Ready for Delivery","Delivered"];
 function ordBal(o){return Math.round(((+o.total||0)-(o.pay||[]).reduce((a,p)=>a+(+p.amt||0),0))*100)/100}
@@ -1397,5 +1412,5 @@ new MutationObserver(visShow).observe($("top"),{childList:true});
 <link rel="stylesheet" href="changes.css?v=3">
 <link rel="stylesheet" href="dash.css?v=1">
 <link rel="stylesheet" href="cust.css?v=17">
-<script src="cust.js?v=15"></script>
+<script src="cust.js?v=16"></script>
 </body></html>

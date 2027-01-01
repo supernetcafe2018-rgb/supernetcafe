@@ -80,7 +80,7 @@ window.udSupport=()=>openM('<b>Support / Contact Us</b><p>Super Net Cafe, Sultan
 /* actions */
 const orders=()=>{STAB="";ST?staffPanel():myReq()};
 const ACT={dash:()=>{FILTER="";LAND=false;showHome()},orders,wish:()=>go("wish"),profile:()=>profile(),cart:()=>gotoCart(),shop:()=>showShop(),track:()=>{location.href="track.html"},support:()=>udSupport(),
-  att:()=>attendance(),sreq:()=>{STAB="req";staffPanel()},sord:()=>{STAB="ord";staffPanel()},newo:()=>{location.href="manage.html#new"},manage:()=>{location.href="manage.html"},serv:()=>{LAND=true;showHome()},logout:()=>logout()};
+  att:()=>attendance(),sreq:()=>{STAB="req";staffPanel()},sord:()=>{STAB="ord";staffPanel()},scl:()=>{STAB="cl";staffPanel()},newo:()=>{location.href="manage.html#new"},manage:()=>{location.href="manage.html"},serv:()=>{LAND=true;showHome()},logout:()=>logout()};
 window.udGo=a=>{OPEN=false;document.body.classList.remove("udo");ACT[a]();drawTopBits()};
 window.udMenu=()=>{document.body.classList.toggle("udo")};
 
@@ -90,8 +90,8 @@ hd.id="udh";sd.id="udsd";sh.id="udsh";sh.onclick=()=>document.body.classList.rem
 function drawTopBits(){
   if(!lg()){hd.innerHTML=sd.innerHTML="";return}
   const u=me(),n=DATA&&DKEY===key()?DATA.rows.filter(o=>!o.done&&!o.dead).length:0;
-  const cur=VIEW=="wish"?"wish":VIEW=="profile"?"profile":VIEW=="staff"&&STAB?(STAB=="req"?"sreq":"sord"):VIEW=="mine"||VIEW=="staff"?"orders":VIEW=="att"?"att":HOME&&VIEW=="shop"?(LAND?"serv":"dash"):"shop";
-  const items=ST?[["dash","home","Dashboard"],["orders","bag","Staff Work"],["sreq","track","Online Order Requests"],["sord","cart","Orders"],["att","cal","Attendance"],["newo","plus","New Order"],["manage","tool","Manage"],["shop","cart","Products"],["wish","heart","My Wishlist"],["profile","user","My Profile"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]
+  const cur=VIEW=="wish"?"wish":VIEW=="profile"?"profile":VIEW=="staff"&&STAB?(STAB=="req"?"sreq":STAB=="cl"?"scl":"sord"):VIEW=="mine"||VIEW=="staff"?"orders":VIEW=="att"?"att":HOME&&VIEW=="shop"?(LAND?"serv":"dash"):"shop";
+  const items=ST?[["dash","home","Dashboard"],["orders","bag","Staff Work"],["sreq","track","Online Order Requests"],["sord","cart","Orders"],["att","cal","Attendance"],...(ST.role==="admin"?[["scl","user","Customer Logins"]]:[]),["newo","plus","New Order"],["manage","tool","Manage"],["shop","cart","Products"],["wish","heart","My Wishlist"],["profile","user","My Profile"],["serv","grid","Services"],["support","help","Support"],["logout","out","Logout"]]
    :[["dash","home","Dashboard"],["orders","bag","My Orders"],["wish","heart","My Wishlist"]].concat([["shop","plus","Products & Order"],["cart","cart","Cart ("+qtyAll()+")"],["track","track","Track Order"],["serv","grid","Services"],["profile","user","My Profile"],["support","help","Support"],["logout","out","Logout"]]);
   let seen=false;
   const logo=document.querySelector(".hd .brand img"),ins=$("pwaI");
@@ -238,8 +238,8 @@ let STAB="";
 const _ds=drawStaff;drawStaff=function(){_ds();const w=$("box").querySelector(".stw");if(!w)return;
   const tab=(k,icon,name,n)=>'<button class="'+(STAB==k?"on":"")+'" onclick="udStab(\''+k+'\')"><span>'+icon+'</span><b>'+name+'</b><small>'+n+'</small></button>';
   w.insertAdjacentHTML("beforebegin",'<div class="udtabs">'+tab("req","📥","Online Order Requests",SQ.filter(r=>r.status=="New").length+" new"+(RS.length?" · "+RS.length+" password reset":""))+
-    tab("ord","📦","Orders",SORD===null?"—":SORD.filter(o=>o.status!="Delivered").length+" running")+'</div>');
-  w.classList.add("udone");w.querySelector(".stl").hidden=STAB!="req";$("ordbox").hidden=STAB!="ord"};
+    tab("ord","📦","Orders",SORD===null?"—":SORD.filter(o=>o.status!="Delivered").length+" running")+(isAdm()?tab("cl","👤","Customer Logins","Delete login"):"")+'</div>');
+  w.classList.add("udone");w.querySelector(".stl").hidden=STAB!="req";$("ordbox").hidden=STAB!="ord";const c=$("clbox");if(c)c.hidden=STAB!="cl"};
 window.udStab=k=>{STAB=k;drawStaff();drawTopBits()};
 const _ol=ordList;ordList=function(){_ol();document.querySelectorAll("#ordl .od").forEach(d=>{const no=d.querySelector(".odh b").textContent,a=document.createElement("div");a.className="oda";
   a.innerHTML='<button class="sm">🔄 Status</button><button class="sm navy">🧾 Invoice</button>';a.children[0].onclick=()=>udStatus(no);a.children[1].onclick=()=>staffOrder(no);d.append(a)})};
