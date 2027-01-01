@@ -237,8 +237,8 @@ const _pb=pbInfo;pbInfo=function(){_pb();const w=document.querySelector("#mdl .p
 let STAB="";
 const _ds=drawStaff;drawStaff=function(){_ds();const w=$("box").querySelector(".stw");if(!w)return;
   const tab=(k,icon,name,n)=>'<button class="'+(STAB==k?"on":"")+'" onclick="udStab(\''+k+'\')"><span>'+icon+'</span><b>'+name+'</b><small>'+n+'</small></button>';
-  w.insertAdjacentHTML("beforebegin",'<div class="udtabs">'+tab("req","📥","Online Order Requests",SQ.filter(r=>r.status=="New").length+" new"+(RS.length?" · "+RS.length+" password reset":""))+
-    tab("ord","📦","Orders",SORD===null?"—":SORD.filter(o=>o.status!="Delivered").length+" running")+(isAdm()?tab("cl","👤","Customer Logins","Delete login"):"")+'</div>');
+  if(STAB!="cl")w.insertAdjacentHTML("beforebegin",'<div class="udtabs">'+tab("req","📥","Online Order Requests",SQ.filter(r=>r.status=="New").length+" new"+(RS.length?" · "+RS.length+" password reset":""))+
+    tab("ord","📦","Orders",SORD===null?"—":SORD.filter(o=>o.status!="Delivered").length+" running")+'</div>');
   w.classList.add("udone");w.querySelector(".stl").hidden=STAB!="req";$("ordbox").hidden=STAB!="ord";const c=$("clbox");if(c)c.hidden=STAB!="cl"};
 window.udStab=k=>{STAB=k;drawStaff();drawTopBits()};
 const _ol=ordList;ordList=function(){_ol();document.querySelectorAll("#ordl .od").forEach(d=>{const no=d.querySelector(".odh b").textContent,a=document.createElement("div");a.className="oda";
